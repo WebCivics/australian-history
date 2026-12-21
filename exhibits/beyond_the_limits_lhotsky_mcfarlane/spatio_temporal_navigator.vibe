@@ -1,0 +1,222 @@
+// =============================================================================
+// history.civics.au — 4D Spatio-Temporal Story Navigator Choreography (WP-05)
+// Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0 -> Permissive Commons)
+// Runtime: QualiaPortal / Webizen Plenum (.q42 + .10d v2 HOLO 0x0306 + .m64)
+// =============================================================================
+
+import "vibe:0.3/nquin" as nquin;
+import "vibe:0.3/safety" as safety;
+
+// --- 1. Mandatory Photosensitive Safety & Multi-Clock Constants ---
+
+let MAX_FLASH_HZ = safety::clamp_flash_hz(2.5);
+let FLICKS_PER_SECOND = 705600000;
+
+let EPOCH_MIN_YEAR = 1827;
+let EPOCH_MAX_YEAR = 2026;
+let EPOCH_MILESTONES = [1827, 1834, 1835, 1836, 1840, 1843, 1844, 1848, 1850, 1852, 1860, 1866, 2026];
+
+// --- 2. Canonical Read-Only .q42 Vault Bindings (Never Duplicate Raw Archives) ---
+
+let Q42_VAULTS = {
+    core_claims: "../../04_semantic_geometry/australian_history_core_v1.q42",
+    georef_plates: "../../04_semantic_geometry/georef_plates_v1.q42",
+    stories_registry: "./stories_registry_v1.q42"
+};
+
+// --- 3. Fail-Closed ICIP Custody Gate ---
+
+fn evaluate_icip_gate(icip_flag, custodian_approval_vc) {
+    if icip_flag == "contains_cultural_material_requires_icip_review" {
+        if custodian_approval_vc == null || custodian_approval_vc.verified != true {
+            return {
+                allowed_full_fidelity: false,
+                visual_mode: "Symbolic_Origami_Silhouette",
+                audio_muted: true,
+                banner: "ICIP Custody Gate Active — Pending Traditional Custodian Co-Curation",
+                fail_closed: true
+            };
+        }
+    }
+    return {
+        allowed_full_fidelity: true,
+        visual_mode: "Documentary_PBR_HOLO",
+        audio_muted: false,
+        banner: null,
+        fail_closed: false
+    };
+}
+
+// --- 4. 4D Atlas & Epoch Timeline Scrubber (1827 -> 2026) ---
+
+let mut navigator_state = {
+    active_year: 1834,
+    story_clock_flicks: 0,
+    active_story_id: "story:beyond_the_limits_1834_1866",
+    active_track_id: "unified_trunk",
+    free_roam_enabled: false,
+    epistemic_lens_open: true,
+    audience_profile: "CivicsGeneralPublic",
+    diptych_split_enabled: false,
+    active_nexus_id: "nexus:limestone_kembery",
+    max_flash_hz: MAX_FLASH_HZ
+};
+
+fn compute_hydrology_blend(year) {
+    // CSIRO TR 43/01 Chains of Ponds .m64 temporal blend:
+    // 0.0 = intact 1834 unincised Poa/sedge swampy meadows & deep oval ponds
+    // 1.0 = post-1846-49 drought & 1852 gold-rush bedrock gully incision
+    if year <= 1835 {
+        return 0.0;
+    }
+    if year >= 1860 {
+        return 1.0;
+    }
+    return (year - 1835) / 25.0;
+}
+
+fn scrub_epoch(target_year) {
+    let clamped_year = if target_year < EPOCH_MIN_YEAR {
+        EPOCH_MIN_YEAR
+    } else if target_year > EPOCH_MAX_YEAR {
+        EPOCH_MAX_YEAR
+    } else {
+        target_year
+    };
+
+    navigator_state.active_year = clamped_year;
+    let erosion_factor = compute_hydrology_blend(clamped_year);
+
+    return {
+        year: clamped_year,
+        m64_chains_of_ponds_incision: erosion_factor,
+        show_1829_limits_of_location: clamped_year >= 1829 && clamped_year < 1848,
+        show_1834_thirty_monaro_runs: clamped_year >= 1834 && clamped_year < 1848,
+        show_1848_twenty_eight_counties: clamped_year >= 1848,
+        show_1850_nsw_vic_border: clamped_year >= 1850,
+        pulse_hz: safety::clamp_flash_hz(1.2)
+    };
+}
+
+// --- 5. Story / Mission Selector Pulses & Free-Roam Toggle ---
+
+let STORY_PORTALS = [
+    {
+        id: "story:beyond_the_limits_1834_1866",
+        code: "STORY-01",
+        title: "Beyond the Limits — Lhotsky, McFarlane & Omeo (1834–1866)",
+        epoch_start: 1834,
+        epoch_end: 1866,
+        entry_nexus: "nexus:limestone_kembery",
+        icip_flag: "references_first_peoples_history",
+        pulse_hz: safety::clamp_flash_hz(1.5)
+    },
+    {
+        id: "story:twofold_bay_bourke_border_1829_1850",
+        code: "STORY-02",
+        title: "Twofold Bay, Bourke's Despatches & the 1850 Southern Border (1829–1850)",
+        epoch_start: 1829,
+        epoch_end: 1850,
+        entry_nexus: "nexus:twofold_bay_bilgalera",
+        icip_flag: "references_first_peoples_history",
+        pulse_hz: safety::clamp_flash_hz(1.5)
+    },
+    {
+        id: "story:bundian_way_chains_of_ponds",
+        code: "STORY-03",
+        title: "The Bundian Way & Chains of Ponds (2000 BCE – 2026)",
+        epoch_start: -2000,
+        epoch_end: 2026,
+        entry_nexus: "nexus:twofold_bay_bilgalera",
+        icip_flag: "contains_cultural_material_requires_icip_review",
+        pulse_hz: safety::clamp_flash_hz(1.0)
+    }
+];
+
+fn select_story(story_id, custodian_approval_vc) {
+    let mut selected = null;
+    for s in STORY_PORTALS {
+        if s.id == story_id {
+            selected = s;
+        }
+    }
+    if selected == null {
+        return { ok: false, error: "unknown_story_id" };
+    }
+    let icip_decision = evaluate_icip_gate(selected.icip_flag, custodian_approval_vc);
+    navigator_state.active_story_id = selected.id;
+    navigator_state.active_nexus_id = selected.entry_nexus;
+    navigator_state.free_roam_enabled = false;
+    return {
+        ok: true,
+        story: selected,
+        icip: icip_decision
+    };
+}
+
+fn toggle_free_roam(enabled, semantic_url) {
+    navigator_state.free_roam_enabled = enabled;
+    return {
+        free_roam_enabled: navigator_state.free_roam_enabled,
+        active_year: navigator_state.active_year,
+        semantic_url: semantic_url
+    };
+}
+
+// --- 6. Pass Britannia Two-Track Fork (Track A Lhotsky vs. Track B McFarlane) ---
+
+fn engage_pass_britannia_fork(choice, enable_diptych) {
+    // choice: "track:btl_track_a_lhotsky" | "track:btl_track_b_mcfarlane" | "diptych_both"
+    navigator_state.active_nexus_id = "nexus:pass_britannia";
+    navigator_state.active_track_id = choice;
+    navigator_state.diptych_split_enabled = enable_diptych || choice == "diptych_both";
+    return {
+        nexus: "nexus:pass_britannia",
+        active_track: navigator_state.active_track_id,
+        diptych_split_enabled: navigator_state.diptych_split_enabled,
+        convergence_target: "scene:btl_13_civics_convergence",
+        transition_pulse_hz: safety::clamp_flash_hz(1.8)
+    };
+}
+
+// --- 7. Live .q42 Subjective Logic (b, d, u) Epistemic Lens HUD ---
+
+fn render_epistemic_lens_card(claim_iri, modality, belief, disbelief, uncertainty, witness_locator, icip_flag, custodian_approval_vc) {
+    let icip_decision = evaluate_icip_gate(icip_flag, custodian_approval_vc);
+    let bdu_sum = belief + disbelief + uncertainty;
+    return {
+        vault: Q42_VAULTS.core_claims,
+        claim_iri: claim_iri,
+        modality_badge: modality,
+        subjective_logic: {
+            b: belief,
+            d: disbelief,
+            u: uncertainty,
+            normalized_check: bdu_sum
+        },
+        witness_locator: witness_locator,
+        hmc_pdf_stream_id: "0x10",
+        icip_gate: icip_decision,
+        audience_profile: navigator_state.audience_profile,
+        hud_refresh_hz: safety::clamp_flash_hz(2.5)
+    };
+}
+
+// --- 8. Exported Navigator Manifest Descriptor for QualiaPortal ---
+
+let navigator_descriptor = {
+    id: "urn:civics:history:navigator:spatio-temporal-4d-v1",
+    vaults: Q42_VAULTS,
+    epoch_milestones: EPOCH_MILESTONES,
+    flicks_per_second: FLICKS_PER_SECOND,
+    max_flash_hz: MAX_FLASH_HZ,
+    stories: STORY_PORTALS,
+    nexus_portals: [
+        "nexus:limestone_kembery",
+        "nexus:kariwon_currawang",
+        "nexus:pass_britannia",
+        "nexus:lake_omeo",
+        "nexus:twofold_bay_bilgalera"
+    ],
+    initial_state: navigator_state
+};

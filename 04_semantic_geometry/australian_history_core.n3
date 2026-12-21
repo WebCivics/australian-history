@@ -1,0 +1,366 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix geo:      <http://www.opengis.net/ont/geosparql#> .
+@prefix bio:      <https://ns.webcivics.net/bio#> .
+@prefix episteme: <https://ns.webcivics.net/plenum/episteme#> .
+@prefix civics:   <https://history.civics.au/ns#> .
+@prefix claim:    <https://history.civics.au/claim/> .
+@prefix dossier:  <https://history.civics.au/dossier/> .
+@prefix person:   <https://history.civics.au/person/> .
+@prefix place:    <https://history.civics.au/place/> .
+@prefix plate:    <https://history.civics.au/plate/> .
+
+# ==============================================================================
+# Australian History Commons (history.civics.au) — Canonical Semantic Geometry
+# Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0 -> Permissive Commons)
+# ==============================================================================
+
+# --- 1. Core Natural Persons & Custodial Communities (bio:NaturalPersonShape) ---
+
+person:john_lhotsky a bio:NaturalPerson ;
+    rdfs:label "Dr. Johann (John) Lhotsky (1795-1866)"@en ;
+    civics:role "Naturalist, mineralogist, botanist, civic writer; leader of Jan-Apr 1834 Australian Alps expedition" ;
+    civics:birthYear "1795"^^xsd:gYear ;
+    civics:deathYear "1866"^^xsd:gYear .
+
+person:james_macfarlane a bio:NaturalPerson ;
+    rdfs:label "James Macfarlane / McFarlane (1796-1860)"@en ;
+    civics:role "Arrochybeg-born pastoral pioneer (Triton 1824); Currawang (Kariwon) & Omeo B / Lake Omeo station holder; Goulburn Sub-Committee (1836)" ;
+    civics:birthYear "1796"^^xsd:gYear ;
+    civics:deathYear "1860"^^xsd:gYear .
+
+person:richard_bourke a bio:NaturalPerson ;
+    rdfs:label "Sir Richard Bourke (1777-1855)"@en ;
+    civics:role "Governor of New South Wales (1831-1837)" .
+
+person:james_atkinson a bio:NaturalPerson ;
+    rdfs:label "James Atkinson (1795-1834)"@en ;
+    civics:role "Oldbury proprietor; author of 1834 Ulster Twofold Bay settlement letter" .
+
+person:william_verner a bio:NaturalPerson ;
+    rdfs:label "Colonel William Verner (1782-1871)"@en ;
+    civics:role "County Armagh landowner & MP; co-sponsor of 1834 Ulster Twofold Bay scheme (250 families / ~1,000 persons)" .
+
+person:john_lambie a bio:NaturalPerson ;
+    rdfs:label "John Lambie"@en ;
+    civics:role "Commissioner of Crown Lands for Maneroo District (Cooma)" .
+
+person:robert_campbell_sr a bio:NaturalPerson ;
+    rdfs:label "Robert Campbell Sr (1769-1846)"@en ;
+    civics:role "Sydney merchant & Monaro pastoral proprietor (Limestone Plains, Waterholes, Delegate from c. 1827)" .
+
+person:paul_strzelecki a bio:NaturalPerson ;
+    rdfs:label "Count Paul Edmund de Strzelecki (1797-1873)"@en ;
+    civics:role "Geologist & explorer; 12 March 1840 ascent of Mt Kosciuszko and Gippsland traverse" .
+
+person:stewart_ryrie_jr a bio:NaturalPerson ;
+    rdfs:label "Stewart Ryrie Jr (1812-1882)"@en ;
+    civics:role "Explorer & surveyor; 15 Feb 1840 Rams Head ascent; 30 Mar 1840 arrival at McFarlane's Carrwang" .
+
+person:budginbro a bio:NaturalPerson ;
+    rdfs:label "Budginbro (fl. 1843-1847)"@en ;
+    civics:role "Senior Custodian of Twofold Bay Country; guided Oswald Brierly from Twofold Bay to Monaro" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+person:al_mil_gong a bio:NaturalPerson ;
+    rdfs:label "Al.mil.gong (fl. August 1844)"@en ;
+    civics:role "Alpine Custodian who walked from Omeo to Bilgalera (Twofold Bay) on 14 August 1844" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+person:ngarigu_community a bio:CustodialCommunity ;
+    rdfs:label "Ngarigu (Menero) Traditional Custodians"@en ;
+    civics:country "Monaro Tableland & Snowy Mountains, NSW" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+person:jaithmathang_community a bio:CustodialCommunity ;
+    rdfs:label "Jaithmathang (Yaitmathang) Traditional Custodians"@en ;
+    civics:country "Omeo Plains & Lake Omeo (Margongono), Victoria" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+# --- 2. Georeferenced Spatio-Temporal Places & Pathways ---
+
+place:limestone_kembery a civics:HistoricalPlace ;
+    rdfs:label "Limestone Plains / Kembery (Canberra, ACT)"@en ;
+    civics:archaicNames "Limestone, Kembery, Giribombery" ;
+    civics:lat "-35.2809"^^xsd:decimal ;
+    civics:lon "149.1300"^^xsd:decimal .
+
+place:kariwon_currawang a civics:HistoricalPlace ;
+    rdfs:label "Kariwon / Plato's Plains / Currawang (Carrwang)"@en ;
+    civics:archaicNames "Kariwon, Plato's Plains, Carrwang, Currawang, Corrowang" ;
+    civics:lat "-36.9800"^^xsd:decimal ;
+    civics:lon "148.8500"^^xsd:decimal .
+
+place:lake_omeo a civics:HistoricalPlace ;
+    rdfs:label "Lake Omeo (Margongono / Benambra, Victoria)"@en ;
+    civics:archaicNames "Omeo, Margongono, Stanley's Plains, Strath Downie, McFarlins Sn" ;
+    civics:lat "-36.9552"^^xsd:decimal ;
+    civics:lon "147.7034"^^xsd:decimal .
+
+place:twofold_bay_bilgalera a civics:HistoricalPlace ;
+    rdfs:label "Twofold Bay / Tullemullerer / Bilgalera / Eden, NSW"@en ;
+    civics:archaicNames "Tullemullerer, Bilgalera, Twofold Bay, East Boyd, Eden" ;
+    civics:lat "-37.0800"^^xsd:decimal ;
+    civics:lon "149.9000"^^xsd:decimal .
+
+place:cape_howe a civics:HistoricalPlace ;
+    rdfs:label "Cape Howe (NSW-Victoria Coastal Border Anchor)"@en ;
+    civics:lat "-37.5050"^^xsd:decimal ;
+    civics:lon "149.9780"^^xsd:decimal .
+
+place:bundian_way a civics:CulturalPathway ;
+    rdfs:label "The Bundian Way (Targangal to Bilgalera, 265 km)"@en ;
+    civics:connects place:twofold_bay_bilgalera ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+# --- 3. Staged Archival Dossiers ---
+
+dossier:bourke_1834_despatch59 a civics:ProcessedDossier ;
+    dcterms:title "Governor Bourke Despatch No. 59 (4 July 1834): Atkinson-Verner Ulster Twofold Bay Plan & Monaro Squatting" ;
+    civics:archiveSeries "HRA Series I Vol. XVII pp. 468-470" ;
+    civics:icipFlag "none" .
+
+dossier:hra_vol18_twofold_bay a civics:ProcessedDossier ;
+    dcterms:title "HRA Series I Vol. XVIII (July 1835-June 1837): Bourke Despatch No. 99, Glenelg Approval, Macfarlane & Lhotsky" ;
+    civics:archiveSeries "HRA Series I Vol. XVIII" ;
+    civics:icipFlag "none" .
+
+dossier:hra_vols19_26 a civics:ProcessedDossier ;
+    dcterms:title "HRA Series I Vols. XIX-XXVI (July 1837-Dec 1848): Border Police, Lambie 1847 Census, 28 Counties & H3 Audit" ;
+    civics:archiveSeries "HRA Series I Vols. XIX-XXVI" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+dossier:lhotsky_1834_alps_corpus a civics:ProcessedDossier ;
+    dcterms:title "Dr. John Lhotsky 1833-1839 Primary Corpus: Mining Prospectus, MS Notes, 1834 30-Station Menero Return & Press" ;
+    civics:archiveSeries "BL Add. MS / Trove / Geological Society of London" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+dossier:mcfarlane_omeo_cartography a civics:ProcessedDossier ;
+    dcterms:title "James Macfarlane, Currawang, 1835-1840 Opening of Omeo & Gippsland, and Georeferenced Maps" ;
+    civics:archiveSeries "HoC Paper 120 (1841) / Arrowsmith 1842 / Andrews 1979 / Cooma-Monaro Shire 2007" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+dossier:bundian_way_ecology a civics:ProcessedDossier ;
+    dcterms:title "Bundian Way Survey, CSIRO TR 43/01 Chains of Ponds Hydrology & Strzelecki Alpine Geology" ;
+    civics:archiveSeries "Eden LALC (2011) / CSIRO TR 43/01 (2001) / Branagan (1986)" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+dossier:menero_women_song_icip a civics:ProcessedDossier ;
+    dcterms:title "A Song of the Women of the Menero Tribe, Near the Australian Alps (Nov 1834) — ICIP Heritage Dossier" ;
+    civics:archiveSeries "NLA nla.mus-an9331227-s1-e / Moyle (1966) / Skinner (2011)" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+# --- 4. Epistemic Claims with Subjective Logic (b, d, u) Evaluations ---
+
+claim:BOURKE1834-C01 a civics:EpistemicClaim ;
+    dcterms:source dossier:bourke_1834_despatch59 ;
+    civics:proposition "In mid-1834, James Atkinson and Col. William Verner proposed settling 250 Ulster farming families (~1,000 individuals) over 5 years at Twofold Bay at 3s. 6d./acre without auction." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "4th_july_1834_Already_in_southern_Country.pdf, PDF p. 1, HRA S1 Vol. XVII p. 468" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; missing_enclosure_uncertainty" ;
+    civics:belief "0.92"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.07"^^xsd:decimal .
+
+claim:BOURKE1834-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:bourke_1834_despatch59 ;
+    civics:proposition "The H3 hypothesis of settling ~10,000 assisted Irish immigrants inland from Twofold Bay is a probable 10x numerical inflation or conflation of the 1834 Atkinson-Verner scheme for ~1,000 Ulster individuals." ;
+    civics:epistemicModality episteme:Inferential ;
+    civics:witnessLocator "HRA S1 Vol. XVII p. 468; corroborated by Vol. XVIII & Vols. XIX-XXVI negative audits" ;
+    civics:sourceCriticism "cross_archival_synthesis; absence_is_uncertainty" ;
+    civics:belief "0.85"^^xsd:decimal ; civics:disbelief "0.03"^^xsd:decimal ; civics:uncertainty "0.12"^^xsd:decimal .
+
+claim:BOURKE1834-C03 a civics:EpistemicClaim ;
+    dcterms:source dossier:bourke_1834_despatch59 ;
+    civics:proposition "By July 1834, two years before the 1836 Squatting Act, colonial sheep and cattle occupied Monaro Plains in great numbers and were reported roaming as far south as Cape Howe." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "HRA S1 Vol. XVII p. 468; corroborated by lhotsky003.pdf p. 169" ;
+    civics:sourceCriticism "official_synthesis; independently_corroborated" ;
+    civics:belief "0.95"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.04"^^xsd:decimal .
+
+claim:BOURKE1834-C06 a civics:EpistemicClaim ;
+    dcterms:source dossier:bourke_1834_despatch59 ;
+    civics:proposition "Colonial legal characterization of Monaro and Twofold Bay as 'vacant Crown Land' is factually refuted by contemporaneous 1834-1847 records of continuous First Peoples Custodianship and pathways." ;
+    civics:epistemicModality episteme:Allegorical ;
+    civics:witnessLocator "HRA S1 Vol. XVII p. 469 (refuted by Lhotsky 1834, Lambie 1847, Bundian Survey)" ;
+    civics:sourceCriticism "colonial_gaze_distortion; refuted_legal_fiction" ;
+    civics:belief "0.00"^^xsd:decimal ; civics:disbelief "0.97"^^xsd:decimal ; civics:uncertainty "0.03"^^xsd:decimal .
+
+claim:HRA18-C01 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vol18_twofold_bay ;
+    civics:proposition "On 10 Oct 1835 (Despatch No. 99), Bourke proposed townships at both Twofold Bay and Port Phillip; on 13 Apr 1836 Glenelg approved both and noted impending Scottish emigrants and capital for Port Phillip." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "historicalrecord00v18aust.pdf, PDF pp. 191-193, 415-417 (printed pp. 155-157, 379-381)" ;
+    civics:sourceCriticism "eyewitness_contemporaneous" ;
+    civics:belief "0.99"^^xsd:decimal ; civics:disbelief "0.00"^^xsd:decimal ; civics:uncertainty "0.01"^^xsd:decimal .
+
+claim:HRA18-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vol18_twofold_bay ;
+    civics:proposition "Across all 968 pages of HRA Series I Vol. XVIII (July 1835-June 1837), zero despatches mention a 10,000-person Irish settlement at Eden/Twofold Bay, closing the 1829-1848 HRA Series I audit." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "historicalrecord00v18aust.pdf, full 968-page audit" ;
+    civics:sourceCriticism "official_return; absence_is_uncertainty_for_CO201" ;
+    civics:belief "0.94"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.05"^^xsd:decimal .
+
+claim:HRA18-C03 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vol18_twofold_bay ;
+    civics:proposition "In August 1836, James Macfarlane served on the Goulburn Sub-Committee alongside William Bradley, Andrew Gibson, Duncan Mackellar, and Capt. F. N. Rossi." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "historicalrecord00v18aust.pdf, PDF p. 510, printed p. 474" ;
+    civics:sourceCriticism "official_return" ;
+    civics:belief "0.97"^^xsd:decimal ; civics:disbelief "0.00"^^xsd:decimal ; civics:uncertainty "0.03"^^xsd:decimal .
+
+claim:HRA18-C04 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vol18_twofold_bay ;
+    civics:proposition "On 2 May 1836, Dr. John Lhotsky petitioned Downing Street directly for remuneration for his interior NSW discoveries; on 10 Nov 1836 Glenelg deferred decision pending Bourke's report." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "historicalrecord00v18aust.pdf, PDF p. 622, printed p. 586 (Despatch No. 227)" ;
+    civics:sourceCriticism "eyewitness_contemporaneous" ;
+    civics:belief "0.99"^^xsd:decimal ; civics:disbelief "0.00"^^xsd:decimal ; civics:uncertainty "0.01"^^xsd:decimal .
+
+claim:HRA1926-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vols19_26 ;
+    civics:proposition "Commissioner John Lambie's 31 Dec 1847 Manero Aboriginal census recorded ~622 printed total (341M/270F row sum discrepancy vs 378M/244F printed total) alongside large-scale seasonal movement to Gippsland and 5 influenza deaths." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "34919_SOURCE12_3_A.pdf, HRA S1 Vol. XXVI pp. 402-403" ;
+    civics:sourceCriticism "official_return; under_enumeration_bias; arithmetic_column_discrepancy" ;
+    civics:belief "0.68"^^xsd:decimal ; civics:disbelief "0.04"^^xsd:decimal ; civics:uncertainty "0.28"^^xsd:decimal .
+
+claim:HRA1926-C03 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vols19_26 ;
+    civics:proposition "No official despatch in HRA Series I Vols. XIX-XXVI (July 1837-Dec 1848) proposes settling ~10,000 assisted Irish immigrants inland from Eden/Twofold Bay." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "34912.pdf-34919.pdf & Vol. XXV-XXVI Indexes" ;
+    civics:sourceCriticism "official_return; exhaustive_8_volume_audit" ;
+    civics:belief "0.86"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.13"^^xsd:decimal .
+
+claim:HRA1926-C05 a civics:EpistemicClaim ;
+    dcterms:source dossier:hra_vols19_26 ;
+    civics:proposition "Earl Grey's Despatch No. 83 (24 May 1848) authorized proclamation of 28 New Counties under the 9 March 1847 Order-in-Council ahead of Victoria's 5 August 1850 statutory separation (13 & 14 Vict., c. 59)." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "34919_SOURCE12_3_A.pdf, HRA S1 Vol. XXVI pp. 426-427" ;
+    civics:sourceCriticism "official_return" ;
+    civics:belief "0.97"^^xsd:decimal ; civics:disbelief "0.00"^^xsd:decimal ; civics:uncertainty "0.03"^^xsd:decimal .
+
+claim:LHOTSKY-C01 a civics:EpistemicClaim ;
+    dcterms:source dossier:lhotsky_1834_alps_corpus ;
+    civics:proposition "By July 1833, Dr. John Lhotsky publicly asserted Australia held vestiges of precious metals, critiqued Crown mineral reservations, and proposed exploring the Australian Alps west of Twofold Bay." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "mining_Lhostsky.pdf, PDF p. 2 / Sydney Gazette 8 Aug 1833 p. 3" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; polemical_advocacy" ;
+    civics:belief "0.96"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.03"^^xsd:decimal .
+
+claim:LHOTSKY-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:lhotsky_1834_alps_corpus ;
+    civics:proposition "By Jan-Feb 1834, at least 30 pastoral runs carrying >=22,950 cattle and >=39,800 sheep operated on Monaro beyond the Limits, dating back to c. 1827 (Robert Campbell Sr) and c. 1828 (Richard Brooks)." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "lhotsky003.pdf, PDF p. 1, printed p. 169" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; legal_jeopardy_omission_lower_bound" ;
+    civics:belief "0.91"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.08"^^xsd:decimal .
+
+claim:LHOTSKY-C04 a civics:EpistemicClaim ;
+    dcterms:source dossier:lhotsky_1834_alps_corpus ;
+    civics:proposition "Lhotsky's March 1834 knowledge of Omeo and Lake Omeo derived directly from an indigenous Ngarigu (Menero) informant, proving pre-colonial First Peoples alpine geography." ;
+    civics:epistemicModality episteme:CulturalTradition ;
+    civics:witnessLocator "lhotsky002.pdf, PDF pp. 2, 4 / printed pp. 202-203" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; colonial_gaze_distortion" ;
+    civics:belief "0.93"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.06"^^xsd:decimal .
+
+claim:LHOTSKY-C05 a civics:EpistemicClaim ;
+    dcterms:source dossier:lhotsky_1834_alps_corpus ;
+    civics:proposition "On 10 March 1834, Lhotsky rode 20 miles from Mutong to Kariwon or Plato's Plains, linking John McLaren's late-1833 station with the Ngarigu name Kariwon (Currawang), later James Macfarlane's base." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "lhotsky001.pdf PDF p. 15 / p. 197; lhotsky003.pdf p. 169" ;
+    civics:sourceCriticism "eyewitness_contemporaneous" ;
+    civics:belief "0.94"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.05"^^xsd:decimal .
+
+claim:MCFAR-C01 a civics:EpistemicClaim ;
+    dcterms:source dossier:mcfarlane_omeo_cartography ;
+    civics:proposition "By 1840, James Macfarlane held an established station at Lake Omeo (engraved McFarlins Sn / McFarlanes on HoC Paper 120 1841 & Arrowsmith 1842) while holding Carrwang (Currawang) visited by Stewart Ryrie Jr on 30 March 1840." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "My_Places.kmz/State_library_Map.jpg (9 Mar 1841); explorermap.jpg (1842); mcfarlane_Lhotsky.pdf p. 51" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; independent_cartographic_witnesses" ;
+    civics:belief "0.98"^^xsd:decimal ; civics:disbelief "0.00"^^xsd:decimal ; civics:uncertainty "0.02"^^xsd:decimal .
+
+claim:MCFAR-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:mcfarlane_omeo_cartography ;
+    civics:proposition "James Macfarlane accompanied George MacKillop's 1835 expedition to Omeo Plains and alongside Hyland and the Pendergasts moved the first European livestock overland into Omeo in spring 1835/36." ;
+    civics:epistemicModality episteme:Inferential ;
+    civics:witnessLocator "mcfarlane_Lhotsky.pdf pp. 51-52; Arrochybeg-to-Australia-Part-One.pdf p. 2" ;
+    civics:sourceCriticism "retrospective; legal_jeopardy_omission" ;
+    civics:belief "0.86"^^xsd:decimal ; civics:disbelief "0.02"^^xsd:decimal ; civics:uncertainty "0.12"^^xsd:decimal .
+
+claim:MCFAR-C05 a civics:EpistemicClaim ;
+    dcterms:source dossier:mcfarlane_omeo_cartography ;
+    civics:proposition "The GroundOverlay in My Places.kmz for State_library_Map.jpg compresses the full 34.5S-39S Yass-to-Melbourne map into a local Omeo box and must be re-registered to its engraved graticule before 3D Plenum ingestion." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "My_Places.kmz/doc.kml & files/State_library_Map.jpg" ;
+    civics:sourceCriticism "physical_proxy; technical_qa_catch" ;
+    civics:belief "0.99"^^xsd:decimal ; civics:disbelief "0.00"^^xsd:decimal ; civics:uncertainty "0.01"^^xsd:decimal .
+
+claim:ECOL-C01 a civics:EpistemicClaim ;
+    dcterms:source dossier:bundian_way_ecology ;
+    civics:proposition "Prior to colonial pastoral stocking in the late 1820s-1830s, Southern Tablelands and Monaro valley floors consisted of unincised tussock/sedge swampy meadows and spring-fed chains of ponds rather than bedrock-incised gullies." ;
+    civics:epistemicModality episteme:Empirical ;
+    civics:witnessLocator "tr43-01.pdf PDF pp. 10-16 / printed pp. 9-15" ;
+    civics:sourceCriticism "physical_proxy; eyewitness_contemporaneous" ;
+    civics:belief "0.97"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.02"^^xsd:decimal .
+
+claim:ECOL-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:bundian_way_ecology ;
+    civics:proposition "Early European road and pastoral alignments linking Twofold Bay, Monaro, Moyangul, and Omeo followed pre-existing First Peoples pathways (the Bundian Way), including Budginbro's 1843 guidance of Oswald Brierly." ;
+    civics:epistemicModality episteme:CulturalTradition ;
+    civics:witnessLocator "Bundian_Survey_Public.pdf PDF pp. 4, 7, 12-17, 20" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; custodial_ground_survey" ;
+    civics:belief "0.95"^^xsd:decimal ; civics:disbelief "0.01"^^xsd:decimal ; civics:uncertainty "0.04"^^xsd:decimal .
+
+claim:SONG1834-C01 a civics:EpistemicClaim ;
+    dcterms:source dossier:menero_women_song_icip ;
+    civics:proposition "A Song of the Women of the Menero Tribe (7 Nov 1834) derives from an authentic vocal performance by Ngarigu women witnessed by Lhotsky in Feb-Mar 1834, filtered through European pianoforte harmonization." ;
+    civics:epistemicModality episteme:CulturalTradition ;
+    civics:witnessLocator "Song_nla.mus-an9331227-s1-e.jpg; ga-skinner-2011-thesis.pdf pp. 112, 115, 439" ;
+    civics:sourceCriticism "eyewitness_contemporaneous; colonial_gaze_distortion; icip_protected" ;
+    civics:belief "0.88"^^xsd:decimal ; civics:disbelief "0.03"^^xsd:decimal ; civics:uncertainty "0.09"^^xsd:decimal .
+
+claim:SONG1834-C02 a civics:EpistemicClaim ;
+    dcterms:source dossier:menero_women_song_icip ;
+    civics:proposition "Lhotsky's four-line English verse ('Unprotected race of people...') is an allegorical humanitarian gloss rather than a verified lexical translation of the Ngarigu lyrics." ;
+    civics:epistemicModality episteme:Allegorical ;
+    civics:witnessLocator "m53501_1_22_11_a.pdf PDF p. 3; Song_nla.mus-an9331227-s1-e.jpg" ;
+    civics:sourceCriticism "polemical_advocacy; colonial_gaze_distortion" ;
+    civics:belief "0.90"^^xsd:decimal ; civics:disbelief "0.02"^^xsd:decimal ; civics:uncertainty "0.08"^^xsd:decimal .
+
+# --- 5. Staged Map & Archival Plates (with BLAKE3 Digests) ---
+
+plate:arrowsmith1842_omeo_twofold a civics:CartographicPlate ;
+    rdfs:label "Arrowsmith 1842 SE Australia — Alps, Moneroo, Omeo & Twofold Bay"@en ;
+    dcterms:source dossier:mcfarlane_omeo_cartography ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p1_arrowsmith1842_omeo_twofold.png" ;
+    civics:blake3 "7dc5c4270691" .
+
+plate:strzelecki1840_mcfarlins_sn a civics:CartographicPlate ;
+    rdfs:label "Strzelecki 1840 / HoC Paper 120 (9 Mar 1841) — McFarlins Sn at L. Omeo"@en ;
+    dcterms:source dossier:mcfarlane_omeo_cartography ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p1_strzelecki1840_mcfarlins_sn.png" ;
+    civics:blake3 "3e1eed6f559d" ;
+    civics:georefQaStatus "needs_reanchor_to_engraved_graticule" .
+
+plate:monaro_runs_1848_1850 a civics:CartographicPlate ;
+    rdfs:label "Monaro Squatting Runs 1848-1850 with NSW-Victoria Border"@en ;
+    dcterms:source dossier:mcfarlane_omeo_cartography ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p18_monaro_runs_1848_1850.png" ;
+    civics:blake3 "bd04d046d61c" .
+
+plate:bundian_route_maps a civics:CartographicPlate ;
+    rdfs:label "Bundian Way Touring & Heritage Route (Targangal to Bilgalera)"@en ;
+    dcterms:source dossier:bundian_way_ecology ;
+    civics:filename "bundian_way_and_chains_of_ponds_ecology_p3_bundian_route_maps.png" ;
+    civics:blake3 "6ac7a2d5bacc" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+plate:stat_return_1834 a civics:ArchivalPlate ;
+    rdfs:label "Lhotsky Beginning-of-1834 30-Station Menero Statistical Return"@en ;
+    dcterms:source dossier:lhotsky_1834_alps_corpus ;
+    civics:filename "lhotsky_1834_alps_expedition_corpus_p1_stat_return_1834.png" ;
+    civics:blake3 "3660bf485849" .

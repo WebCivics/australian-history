@@ -1,0 +1,440 @@
+// Copyright (c) 2026 Timothy Charles Holborn
+// License: CC-BY-NC-ND-4.0 during development, transitioning to Permissive Commons (PC-PAYDOWN-1.0)
+// Exhibit: Beyond the Limits — Dr. John Lhotsky & James McFarlane (1834)
+// Scene 08: Kariwon (Currawang / Plato's Plains), 10 March 1834 — Open-World Clearing Diorama v0
+//
+// Modular Open-Master Entity Citations (composed into unified realized HOLO 0x0306 .10d v2 + .hmc):
+//   1. 1834 Monaro Slab-and-Bark Hut:      https://qualia.poiesis.org/entities/monaro-slab-hut-1834
+//      (source: C:\github\poiesis\monaro-slab-hut-1834\monaro_slab_hut_prototype.vibe)
+//   2. Lhotsky's 1834 "Threemaster" Cart:  https://qualia.poiesis.org/entities/lhotsky-1834-cart
+//      (source: C:\github\poiesis\lhotsky-1834-cart\lhotsky_cart_prototype.vibe)
+//   3. Eucalyptus pulvigera (x4 woodland): https://ecopunk.org/entity/taxa/eucalyptus-pulvigera
+//      (source: C:\github\eco-intent\eucalyptus-pulvigera\eucalyptus_pulvigera_prototype.vibe)
+
+requires [capability("capability.invoke")];
+
+// === SHARED REVOLVED PRIMITIVES ===
+let cyl = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.5],
+    [1.0, -0.5],
+    [1.0, 0.5],
+    [0.001, 0.5]
+  ],
+  segments: 12,
+  caps: true
+});
+
+let barrel = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.26],
+    [0.145, -0.26],
+    [0.185, -0.13],
+    [0.200, 0.0],
+    [0.185, 0.13],
+    [0.145, 0.26],
+    [0.001, 0.26]
+  ],
+  segments: 16,
+  caps: true
+});
+
+let tapered_limb = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.50],
+    [1.00, -0.50],
+    [0.92, -0.15],
+    [0.80, 0.20],
+    [0.66, 0.50],
+    [0.001, 0.50]
+  ],
+  segments: 10,
+  caps: true
+});
+
+let root_bole = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.50],
+    [1.42, -0.50],
+    [1.02, -0.28],
+    [0.74, 0.08],
+    [0.60, 0.50],
+    [0.001, 0.50]
+  ],
+  segments: 12,
+  caps: true
+});
+
+let canopy_puff = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.44],
+    [0.44, -0.38],
+    [0.86, -0.20],
+    [1.00, 0.00],
+    [0.88, 0.24],
+    [0.56, 0.42],
+    [0.001, 0.50]
+  ],
+  segments: 10,
+  caps: true
+});
+
+let terrain_mound = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, 0.0],
+    [1.00, 0.0],
+    [0.92, 0.35],
+    [0.74, 0.78],
+    [0.45, 0.96],
+    [0.001, 1.00]
+  ],
+  segments: 20,
+  caps: true
+});
+
+let tussock = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, 0.0],
+    [0.65, 0.0],
+    [1.00, 0.45],
+    [0.78, 0.85],
+    [0.25, 1.00],
+    [0.001, 1.00]
+  ],
+  segments: 8,
+  caps: true
+});
+
+// === MATERIAL PALETTES ===
+// Monaro Highland Terrain & Tussock Grass
+let grass_base = [0.53, 0.51, 0.33, 1.0];
+let grass_rise = [0.49, 0.48, 0.31, 1.0];
+let grass_tussock = [0.64, 0.59, 0.36, 1.0];
+let grass_tussock_b = [0.56, 0.54, 0.34, 1.0];
+let track_dirt = [0.58, 0.48, 0.36, 1.0];
+let track_rut = [0.46, 0.37, 0.27, 1.0];
+
+// Monaro Slab Hut Palette
+let slab_a = [0.46, 0.38, 0.29, 1.0];
+let slab_b = [0.39, 0.32, 0.24, 1.0];
+let sapling = [0.51, 0.43, 0.34, 1.0];
+let clay = [0.62, 0.54, 0.41, 1.0];
+let bark = [0.43, 0.30, 0.20, 1.0];
+let bark_dark = [0.35, 0.24, 0.16, 1.0];
+let stone = [0.46, 0.44, 0.40, 1.0];
+let stone_dark = [0.36, 0.34, 0.30, 1.0];
+let door_wood = [0.42, 0.33, 0.23, 1.0];
+let iron = [0.16, 0.16, 0.17, 1.0];
+let interior = [0.07, 0.06, 0.05, 1.0];
+let earth = [0.55, 0.47, 0.36, 1.0];
+
+// Lhotsky Cart & Camp Palette
+let wood = [0.43, 0.31, 0.21, 1.0];
+let wood_dark = [0.30, 0.21, 0.14, 1.0];
+let canvas = [0.85, 0.81, 0.71, 1.0];
+let canvas_rib = [0.79, 0.74, 0.64, 1.0];
+let chest_mahogany = [0.46, 0.23, 0.12, 1.0];
+let chest_oak = [0.54, 0.37, 0.22, 1.0];
+let brass = [0.74, 0.59, 0.24, 1.0];
+let ash = [0.30, 0.29, 0.28, 1.0];
+let ember = [0.88, 0.36, 0.10, 1.0];
+let char_wood = [0.18, 0.15, 0.13, 1.0];
+
+// Eucalyptus pulvigera Palette
+let bark_cream = [0.74, 0.69, 0.61, 1.0];
+let bark_grey = [0.64, 0.60, 0.54, 1.0];
+let bark_ochre = [0.58, 0.44, 0.32, 1.0];
+let foliage_silver = [0.60, 0.67, 0.65, 1.0];
+let foliage_glaucous = [0.50, 0.59, 0.57, 1.0];
+let foliage_sage = [0.42, 0.51, 0.49, 1.0];
+let foliage_pale = [0.67, 0.73, 0.71, 1.0];
+
+// Hut origin (north-west rise): hx = -3.40, hy = 0.24, hz = -1.60
+// Cart origin (east clearing, shafts toward +Z track): cx = 3.20, cy = 0.00, cz = 0.50
+
+let scene = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+  title: "Kariwon (Currawang / Plato's Plains) 10 March 1834 Camp Diorama v0",
+  parts: [
+    // =========================================================================
+    // 1. MONARO TUSSOCK-GRASS CLEARING PLINTH & DIRT WHEEL-TRACK PAD
+    // =========================================================================
+    { key: "plinth_base", shape: "box", width: 22.0, height: 0.42, depth: 18.0, translation: [0.0, -0.21, -0.5], color: grass_base, roughness: 0.96, metallic: 0.0 },
+    { key: "plinth_edge_skirt", shape: "box", width: 22.04, height: 0.16, depth: 18.04, translation: [0.0, -0.34, -0.5], color: track_rut, roughness: 0.97, metallic: 0.0 },
+
+    // Gentle rolling rises (north-west rise for hut, rear woodland swell, east rise)
+    { key: "rise_nw_hut", mesh: terrain_mound, scale: [6.4, 0.25, 5.2], translation: [-3.4, 0.0, -1.6], color: grass_rise, roughness: 0.96, metallic: 0.0, shading: "smooth" },
+    { key: "rise_rear_n", mesh: terrain_mound, scale: [8.2, 0.36, 4.4], translation: [-0.8, 0.0, -6.2], color: grass_base, roughness: 0.96, metallic: 0.0, shading: "smooth" },
+    { key: "rise_ne", mesh: terrain_mound, scale: [5.4, 0.28, 4.2], translation: [6.4, 0.0, -4.2], color: grass_rise, roughness: 0.96, metallic: 0.0, shading: "smooth" },
+
+    // Dirt wheel-track pad running east-west along the south clearing edge (z ~ +3.6..+5.4)
+    { key: "track_pad_main", shape: "box", width: 21.8, height: 0.05, depth: 2.30, translation: [0.0, 0.01, 4.45], color: track_dirt, roughness: 0.96, metallic: 0.0 },
+    { key: "track_pad_turnout", shape: "box", width: 6.4, height: 0.05, depth: 2.80, translation: [2.8, 0.01, 2.55], color: track_dirt, roughness: 0.96, metallic: 0.0 },
+    { key: "wheel_rut_n", shape: "box", width: 21.8, height: 0.03, depth: 0.28, translation: [0.0, 0.032, 3.85], color: track_rut, roughness: 0.97, metallic: 0.0 },
+    { key: "wheel_rut_s", shape: "box", width: 21.8, height: 0.03, depth: 0.28, translation: [0.0, 0.032, 5.10], color: track_rut, roughness: 0.97, metallic: 0.0 },
+
+    // Monaro snow-grass tussocks (Poa sieberiana) dotting clearing edges
+    { key: "tussock_01", mesh: tussock, scale: [0.42, 0.34, 0.42], translation: [-7.8, 0.0, 2.8], color: grass_tussock, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_02", mesh: tussock, scale: [0.36, 0.28, 0.36], translation: [-6.4, 0.0, 6.2], color: grass_tussock_b, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_03", mesh: tussock, scale: [0.46, 0.36, 0.44], translation: [-2.2, 0.0, 6.5], color: grass_tussock, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_04", mesh: tussock, scale: [0.40, 0.30, 0.38], translation: [4.8, 0.0, 6.4], color: grass_tussock_b, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_05", mesh: tussock, scale: [0.44, 0.34, 0.42], translation: [8.4, 0.0, 2.2], color: grass_tussock, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_06", mesh: tussock, scale: [0.38, 0.32, 0.38], translation: [7.6, 0.0, -0.6], color: grass_tussock_b, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_07", mesh: tussock, scale: [0.42, 0.30, 0.40], translation: [-0.2, 0.08, -3.6], color: grass_tussock, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_08", mesh: tussock, scale: [0.36, 0.28, 0.36], translation: [3.4, 0.06, -4.4], color: grass_tussock_b, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_09", mesh: tussock, scale: [0.48, 0.36, 0.46], translation: [-8.6, 0.04, -1.2], color: grass_tussock, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "tussock_10", mesh: tussock, scale: [0.40, 0.30, 0.40], translation: [9.2, 0.0, 6.0], color: grass_tussock, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+
+    // =========================================================================
+    // 2. 1834 MONARO SLAB-AND-BARK HUT (NW rise: [-3.40, 0.24, -1.60])
+    //    Entity: https://qualia.poiesis.org/entities/monaro-slab-hut-1834
+    // =========================================================================
+    { key: "hut_earth_pad", shape: "box", width: 6.40, height: 0.14, depth: 4.50, translation: [-3.65, 0.30, -1.45], color: earth, roughness: 0.96, metallic: 0.0 },
+    { key: "hut_sill_f", mesh: cyl, scale: [0.11, 4.90, 0.11], translation: [-3.40, 0.43, -0.04], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hut_sill_b", mesh: cyl, scale: [0.11, 4.90, 0.11], translation: [-3.40, 0.43, -3.16], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hut_sill_r", mesh: cyl, scale: [0.11, 3.25, 0.11], translation: [-1.04, 0.43, -1.60], rotation: [1.5708, 0.0, 0.0], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hut_sill_l", mesh: cyl, scale: [0.11, 3.25, 0.11], translation: [-5.76, 0.43, -1.60], rotation: [1.5708, 0.0, 0.0], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hut_wall_core", shape: "box", width: 4.60, height: 2.04, depth: 2.98, translation: [-3.40, 1.46, -1.60], color: clay, roughness: 0.94, metallic: 0.0 },
+
+    // Corner posts & wall plates
+    { key: "hut_post_fl", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [-5.74, 1.48, -0.06], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_post_fr", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [-1.06, 1.48, -0.06], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_post_bl", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [-5.74, 1.48, -3.14], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_post_br", mesh: cyl, scale: [0.105, 2.24, 0.105], translation: [-1.06, 1.48, -3.14], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_plate_f", mesh: cyl, scale: [0.09, 4.96, 0.09], translation: [-3.40, 2.50, -0.06], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_plate_b", mesh: cyl, scale: [0.09, 4.96, 0.09], translation: [-3.40, 2.50, -3.14], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // Front vertical split slabs
+    { key: "hut_fs0", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-5.46, 1.46, -0.08], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_fs1", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-5.18, 1.46, -0.08], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_fs2", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-4.90, 1.46, -0.08], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_fs3", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-4.62, 1.46, -0.08], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_fs4", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-4.34, 1.46, -0.08], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_fs5", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-4.06, 1.46, -0.08], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_fs6", shape: "box", width: 0.22, height: 2.02, depth: 0.10, translation: [-3.79, 1.46, -0.08], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_fs7", shape: "box", width: 0.24, height: 2.02, depth: 0.11, translation: [-2.52, 1.46, -0.08], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_fs8", shape: "box", width: 0.24, height: 2.02, depth: 0.10, translation: [-1.34, 1.46, -0.08], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_fsw_b", shape: "box", width: 0.72, height: 0.90, depth: 0.10, translation: [-1.94, 0.90, -0.08], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_fsw_a", shape: "box", width: 0.72, height: 0.36, depth: 0.10, translation: [-1.94, 2.28, -0.08], color: slab_b, roughness: 0.88, metallic: 0.0 },
+
+    // Back & right gable vertical slabs
+    { key: "hut_bs0", shape: "box", width: 0.92, height: 2.02, depth: 0.10, translation: [-5.14, 1.46, -3.12], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_bs1", shape: "box", width: 0.92, height: 2.02, depth: 0.11, translation: [-4.16, 1.46, -3.12], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_bs2", shape: "box", width: 0.92, height: 2.02, depth: 0.10, translation: [-3.18, 1.46, -3.12], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_bs3", shape: "box", width: 0.92, height: 2.02, depth: 0.11, translation: [-2.20, 1.46, -3.12], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_bs4", shape: "box", width: 0.62, height: 2.02, depth: 0.10, translation: [-1.42, 1.46, -3.12], color: slab_a, roughness: 0.86, metallic: 0.0 },
+
+    { key: "hut_rs0", shape: "box", width: 0.10, height: 2.02, depth: 0.44, translation: [-1.08, 1.46, -2.80], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_rs1", shape: "box", width: 0.11, height: 2.02, depth: 0.44, translation: [-1.08, 1.46, -2.32], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_rs2", shape: "box", width: 0.10, height: 2.02, depth: 0.44, translation: [-1.08, 1.46, -1.84], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_rs3", shape: "box", width: 0.11, height: 2.02, depth: 0.44, translation: [-1.08, 1.46, -1.36], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_rs4", shape: "box", width: 0.10, height: 2.02, depth: 0.44, translation: [-1.08, 1.46, -0.88], color: slab_a, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_rs5", shape: "box", width: 0.11, height: 2.02, depth: 0.44, translation: [-1.08, 1.46, -0.40], color: slab_b, roughness: 0.88, metallic: 0.0 },
+
+    // Doorway, ledged slab door, iron hinges & shuttered window
+    { key: "hut_door_rec", shape: "box", width: 0.90, height: 1.88, depth: 0.10, translation: [-3.16, 1.40, -0.09], color: interior, roughness: 0.95, metallic: 0.0 },
+    { key: "hut_door_leaf", shape: "box", width: 0.78, height: 1.80, depth: 0.06, translation: [-3.16, 1.36, -0.06], color: door_wood, roughness: 0.84, metallic: 0.02 },
+    { key: "hut_door_jl", shape: "box", width: 0.09, height: 1.92, depth: 0.14, translation: [-3.60, 1.42, -0.05], color: slab_b, roughness: 0.85, metallic: 0.0 },
+    { key: "hut_door_jr", shape: "box", width: 0.09, height: 1.92, depth: 0.14, translation: [-2.72, 1.42, -0.05], color: slab_b, roughness: 0.85, metallic: 0.0 },
+    { key: "hut_door_lin", shape: "box", width: 1.00, height: 0.10, depth: 0.15, translation: [-3.16, 2.37, -0.05], color: slab_b, roughness: 0.85, metallic: 0.0 },
+    { key: "hut_hinge_t", shape: "box", width: 0.42, height: 0.055, depth: 0.03, translation: [-3.34, 1.96, -0.02], color: iron, roughness: 0.50, metallic: 0.82 },
+    { key: "hut_hinge_b", shape: "box", width: 0.42, height: 0.055, depth: 0.03, translation: [-3.34, 0.78, -0.02], color: iron, roughness: 0.50, metallic: 0.82 },
+    { key: "hut_win_rec", shape: "box", width: 0.60, height: 0.66, depth: 0.12, translation: [-1.94, 1.70, -0.08], color: interior, roughness: 0.96, metallic: 0.0 },
+    { key: "hut_win_sill", shape: "box", width: 0.70, height: 0.07, depth: 0.16, translation: [-1.94, 1.36, -0.04], color: slab_b, roughness: 0.86, metallic: 0.0 },
+    { key: "hut_win_shut", shape: "box", width: 0.54, height: 0.62, depth: 0.05, translation: [-1.36, 1.70, 0.00], color: door_wood, roughness: 0.84, metallic: 0.02 },
+
+    // Gable infills & pitched stringybark roof with sapling riders
+    { key: "hut_gl0", shape: "box", width: 0.12, height: 0.30, depth: 2.70, translation: [-5.70, 2.62, -1.60], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gl1", shape: "box", width: 0.12, height: 0.30, depth: 2.00, translation: [-5.70, 2.90, -1.60], color: slab_a, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gl2", shape: "box", width: 0.12, height: 0.30, depth: 1.25, translation: [-5.70, 3.18, -1.60], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gl3", shape: "box", width: 0.12, height: 0.28, depth: 0.55, translation: [-5.70, 3.44, -1.60], color: slab_a, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gr0", shape: "box", width: 0.12, height: 0.30, depth: 2.70, translation: [-1.10, 2.62, -1.60], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gr1", shape: "box", width: 0.12, height: 0.30, depth: 2.00, translation: [-1.10, 2.90, -1.60], color: slab_a, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gr2", shape: "box", width: 0.12, height: 0.30, depth: 1.25, translation: [-1.10, 3.18, -1.60], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "hut_gr3", shape: "box", width: 0.12, height: 0.28, depth: 0.55, translation: [-1.10, 3.44, -1.60], color: slab_a, roughness: 0.88, metallic: 0.0 },
+
+    { key: "hut_roof_f", shape: "box", width: 5.26, height: 0.10, depth: 2.36, translation: [-3.40, 3.02, -0.64], rotation: [0.606, 0.0, 0.0], color: bark, roughness: 0.91, metallic: 0.0 },
+    { key: "hut_roof_b", shape: "box", width: 5.26, height: 0.10, depth: 2.36, translation: [-3.40, 3.02, -2.56], rotation: [-0.606, 0.0, 0.0], color: bark_dark, roughness: 0.91, metallic: 0.0 },
+    { key: "hut_ridge", shape: "box", width: 5.30, height: 0.12, depth: 0.26, translation: [-3.40, 3.68, -1.60], color: bark_dark, roughness: 0.92, metallic: 0.0 },
+
+    { key: "hut_rid_f1", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-5.15, 3.10, -0.68], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_rid_f2", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-3.95, 3.10, -0.68], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_rid_f3", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-2.75, 3.10, -0.68], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_rid_f4", mesh: cyl, scale: [0.045, 2.52, 0.045], translation: [-1.55, 3.10, -0.68], rotation: [-0.965, 0.0, 0.0], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_wp_f1", mesh: cyl, scale: [0.04, 5.34, 0.04], translation: [-3.40, 2.66, -0.04], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "hut_wp_f2", mesh: cyl, scale: [0.04, 5.34, 0.04], translation: [-3.40, 3.18, -0.78], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // Massive granite gable chimney (left gable)
+    { key: "hut_chim_base", shape: "box", width: 1.06, height: 1.76, depth: 1.58, translation: [-6.12, 1.20, -1.60], color: stone, roughness: 0.92, metallic: 0.0 },
+    { key: "hut_chim_shld", shape: "box", width: 0.92, height: 0.62, depth: 1.24, translation: [-6.10, 2.36, -1.60], color: stone_dark, roughness: 0.93, metallic: 0.0 },
+    { key: "hut_chim_flue", shape: "box", width: 0.80, height: 1.62, depth: 0.92, translation: [-6.10, 3.46, -1.60], color: stone, roughness: 0.92, metallic: 0.0 },
+    { key: "hut_chim_cap", shape: "box", width: 0.90, height: 0.16, depth: 1.02, translation: [-6.10, 4.32, -1.60], color: stone_dark, roughness: 0.93, metallic: 0.0 },
+    { key: "hut_chim_void", shape: "box", width: 0.44, height: 0.08, depth: 0.56, translation: [-6.10, 4.38, -1.60], color: interior, roughness: 0.96, metallic: 0.0 },
+
+    // Front hitching rail facing the dirt track
+    { key: "hut_hitch_l", mesh: cyl, scale: [0.055, 1.04, 0.055], translation: [-4.82, 0.80, 0.68], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hut_hitch_r", mesh: cyl, scale: [0.055, 1.04, 0.055], translation: [-3.76, 0.80, 0.68], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "hut_hitch_top", mesh: cyl, scale: [0.05, 1.38, 0.05], translation: [-4.29, 1.22, 0.68], rotation: [0.0, 0.0, 1.5708], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+
+    // =========================================================================
+    // 3. LHOTSKY'S 1834 "THREEMASTER" CART (parked beside hut: [3.20, 0.0, 0.50])
+    //    Entity: https://qualia.poiesis.org/entities/lhotsky-1834-cart
+    // =========================================================================
+    { key: "cart_axle", shape: "box", width: 1.72, height: 0.10, depth: 0.10, translation: [3.20, 0.62, 0.40], color: wood_dark, roughness: 0.82, metallic: 0.05 },
+    { key: "cart_bol_l", shape: "box", width: 0.12, height: 0.12, depth: 0.26, translation: [2.68, 0.72, 0.40], color: wood_dark, roughness: 0.82, metallic: 0.02 },
+    { key: "cart_bol_r", shape: "box", width: 0.12, height: 0.12, depth: 0.26, translation: [3.72, 0.72, 0.40], color: wood_dark, roughness: 0.82, metallic: 0.02 },
+    { key: "cart_rail_l", shape: "box", width: 0.08, height: 0.09, depth: 1.86, translation: [2.68, 0.76, 0.40], color: wood_dark, roughness: 0.82, metallic: 0.02 },
+    { key: "cart_rail_r", shape: "box", width: 0.08, height: 0.09, depth: 1.86, translation: [3.72, 0.76, 0.40], color: wood_dark, roughness: 0.82, metallic: 0.02 },
+    { key: "cart_cask", mesh: barrel, translation: [3.20, 0.42, 0.78], rotation: [0.0, 0.0, 1.5708], color: wood_dark, roughness: 0.78, metallic: 0.03, shading: "smooth" },
+    { key: "cart_hoop_l", shape: "torus", radius: 0.185, minor_radius: 0.012, translation: [3.06, 0.42, 0.78], rotation: [0.0, 0.0, 1.5708], color: iron, roughness: 0.50, metallic: 0.82, shading: "smooth" },
+    { key: "cart_hoop_r", shape: "torus", radius: 0.185, minor_radius: 0.012, translation: [3.34, 0.42, 0.78], rotation: [0.0, 0.0, 1.5708], color: iron, roughness: 0.50, metallic: 0.82, shading: "smooth" },
+
+    // Left wheel (x = 2.44)
+    { key: "cart_wl_fel", shape: "torus", radius: 0.575, minor_radius: 0.042, translation: [2.44, 0.62, 0.40], rotation: [0.0, 0.0, 1.5708], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wl_tyr", shape: "torus", radius: 0.614, minor_radius: 0.014, translation: [2.44, 0.62, 0.40], rotation: [0.0, 0.0, 1.5708], color: iron, roughness: 0.52, metallic: 0.84, shading: "smooth" },
+    { key: "cart_wl_hub", mesh: cyl, scale: [0.115, 0.22, 0.115], translation: [2.44, 0.62, 0.40], rotation: [0.0, 0.0, 1.5708], color: wood_dark, roughness: 0.76, metallic: 0.05, shading: "smooth" },
+    { key: "cart_wl_s0", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [2.44, 0.62, 0.40], rotation: [0.0, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wl_s1", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [2.44, 0.62, 0.40], rotation: [0.6283, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wl_s2", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [2.44, 0.62, 0.40], rotation: [1.2566, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wl_s3", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [2.44, 0.62, 0.40], rotation: [1.8850, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wl_s4", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [2.44, 0.62, 0.40], rotation: [2.5133, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+
+    // Right wheel (x = 3.96)
+    { key: "cart_wr_fel", shape: "torus", radius: 0.575, minor_radius: 0.042, translation: [3.96, 0.62, 0.40], rotation: [0.0, 0.0, 1.5708], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wr_tyr", shape: "torus", radius: 0.614, minor_radius: 0.014, translation: [3.96, 0.62, 0.40], rotation: [0.0, 0.0, 1.5708], color: iron, roughness: 0.52, metallic: 0.84, shading: "smooth" },
+    { key: "cart_wr_hub", mesh: cyl, scale: [0.115, 0.22, 0.115], translation: [3.96, 0.62, 0.40], rotation: [0.0, 0.0, 1.5708], color: wood_dark, roughness: 0.76, metallic: 0.05, shading: "smooth" },
+    { key: "cart_wr_s0", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [3.96, 0.62, 0.40], rotation: [0.0, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wr_s1", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [3.96, 0.62, 0.40], rotation: [0.6283, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wr_s2", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [3.96, 0.62, 0.40], rotation: [1.2566, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wr_s3", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [3.96, 0.62, 0.40], rotation: [1.8850, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+    { key: "cart_wr_s4", mesh: cyl, scale: [0.021, 1.12, 0.021], translation: [3.96, 0.62, 0.40], rotation: [2.5133, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02, shading: "smooth" },
+
+    // Cart bed, rails, shafts angled toward the trail (+Z), and canvas tilt hood
+    { key: "cart_bed", shape: "box", width: 1.24, height: 0.06, depth: 1.86, translation: [3.20, 0.82, 0.40], color: wood, roughness: 0.80, metallic: 0.02 },
+    { key: "cart_wall_l", shape: "box", width: 0.05, height: 0.44, depth: 1.86, translation: [2.60, 1.07, 0.40], color: wood, roughness: 0.80, metallic: 0.02 },
+    { key: "cart_wall_r", shape: "box", width: 0.05, height: 0.44, depth: 1.86, translation: [3.80, 1.07, 0.40], color: wood, roughness: 0.80, metallic: 0.02 },
+    { key: "cart_head", shape: "box", width: 1.24, height: 0.44, depth: 0.055, translation: [3.20, 1.07, 1.31], color: wood, roughness: 0.80, metallic: 0.02 },
+    { key: "cart_tail", shape: "box", width: 1.24, height: 0.44, depth: 0.055, translation: [3.20, 1.07, -0.51], color: wood, roughness: 0.80, metallic: 0.02 },
+    { key: "cart_shaft_l", shape: "box", width: 0.075, height: 0.085, depth: 1.85, translation: [2.78, 0.61, 2.12], rotation: [0.18, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02 },
+    { key: "cart_shaft_r", shape: "box", width: 0.075, height: 0.085, depth: 1.85, translation: [3.62, 0.61, 2.12], rotation: [0.18, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02 },
+    { key: "cart_splint", shape: "box", width: 0.96, height: 0.065, depth: 0.085, translation: [3.20, 0.74, 1.45], color: wood_dark, roughness: 0.80, metallic: 0.02 },
+
+    { key: "cart_hood_0", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [2.548, 1.442, 0.40], rotation: [0.0, 0.0, -0.157], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_1", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [2.612, 1.640, 0.40], rotation: [0.0, 0.0, -0.471], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_2", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [2.733, 1.807, 0.40], rotation: [0.0, 0.0, -0.785], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_3", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [2.900, 1.928, 0.40], rotation: [0.0, 0.0, -1.100], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_4", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [3.097, 1.992, 0.40], rotation: [0.0, 0.0, -1.414], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_5", shape: "box", width: 0.24, height: 0.045, depth: 1.92, translation: [3.200, 2.005, 0.40], rotation: [0.0, 0.0, 0.0], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_6", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [3.303, 1.992, 0.40], rotation: [0.0, 0.0, 1.414], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_7", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [3.500, 1.928, 0.40], rotation: [0.0, 0.0, 1.100], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_8", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [3.667, 1.807, 0.40], rotation: [0.0, 0.0, 0.785], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_9", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [3.788, 1.640, 0.40], rotation: [0.0, 0.0, 0.471], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_hood_10", shape: "box", width: 0.045, height: 0.24, depth: 1.92, translation: [3.852, 1.442, 0.40], rotation: [0.0, 0.0, 0.157], color: canvas, roughness: 0.90, metallic: 0.0 },
+    { key: "cart_flap_l", shape: "box", width: 1.16, height: 0.34, depth: 0.04, translation: [3.20, 1.50, -0.52], color: canvas_rib, roughness: 0.92, metallic: 0.0 },
+    { key: "cart_flap_u", shape: "box", width: 0.84, height: 0.24, depth: 0.04, translation: [3.20, 1.78, -0.52], color: canvas_rib, roughness: 0.92, metallic: 0.0 },
+    { key: "cart_trunk", shape: "box", width: 0.84, height: 0.42, depth: 0.64, translation: [3.20, 1.06, 0.16], color: wood_dark, roughness: 0.72, metallic: 0.05 },
+
+    // =========================================================================
+    // 4. CAMP HEARTH / FIRE-RING, STACKED FIREWOOD & SPECIMEN CHEST (x~0.5, z~1.9)
+    // =========================================================================
+    { key: "hearth_ash", mesh: cyl, scale: [0.58, 0.05, 0.58], translation: [0.40, 0.03, 1.95], color: ash, roughness: 0.97, metallic: 0.0, shading: "smooth" },
+    { key: "hearth_ember", mesh: canopy_puff, scale: [0.30, 0.12, 0.28], translation: [0.40, 0.08, 1.95], color: ember, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "hearth_log_1", mesh: cyl, scale: [0.055, 0.64, 0.055], translation: [0.42, 0.11, 1.96], rotation: [1.35, 0.40, 0.20], color: char_wood, roughness: 0.92, metallic: 0.0, shading: "smooth" },
+    { key: "hearth_log_2", mesh: cyl, scale: [0.050, 0.62, 0.050], translation: [0.38, 0.11, 1.94], rotation: [1.35, -0.75, -0.18], color: char_wood, roughness: 0.92, metallic: 0.0, shading: "smooth" },
+
+    // Granite fire-ring stones (8 stones)
+    { key: "fstone_0", shape: "box", width: 0.22, height: 0.16, depth: 0.18, translation: [0.96, 0.08, 1.95], rotation: [0.0, 0.1, 0.0], color: stone, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_1", shape: "box", width: 0.20, height: 0.15, depth: 0.18, translation: [0.80, 0.08, 2.36], rotation: [0.0, 0.7, 0.0], color: stone_dark, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_2", shape: "box", width: 0.22, height: 0.17, depth: 0.18, translation: [0.40, 0.08, 2.52], rotation: [0.0, 0.2, 0.0], color: stone, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_3", shape: "box", width: 0.20, height: 0.15, depth: 0.18, translation: [0.00, 0.08, 2.36], rotation: [0.0, -0.6, 0.0], color: stone_dark, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_4", shape: "box", width: 0.22, height: 0.16, depth: 0.18, translation: [-0.16, 0.08, 1.95], rotation: [0.0, 0.0, 0.0], color: stone, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_5", shape: "box", width: 0.20, height: 0.15, depth: 0.18, translation: [0.00, 0.08, 1.54], rotation: [0.0, 0.8, 0.0], color: stone_dark, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_6", shape: "box", width: 0.22, height: 0.16, depth: 0.18, translation: [0.40, 0.08, 1.38], rotation: [0.0, -0.1, 0.0], color: stone, roughness: 0.94, metallic: 0.0 },
+    { key: "fstone_7", shape: "box", width: 0.20, height: 0.15, depth: 0.18, translation: [0.80, 0.08, 1.54], rotation: [0.0, -0.7, 0.0], color: stone_dark, roughness: 0.94, metallic: 0.0 },
+
+    // Sapling billy tripod & iron billy-can
+    { key: "tripod_a", mesh: cyl, scale: [0.025, 1.18, 0.025], translation: [0.12, 0.54, 1.82], rotation: [0.16, 0.0, -0.40], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "tripod_b", mesh: cyl, scale: [0.025, 1.18, 0.025], translation: [0.68, 0.54, 1.82], rotation: [0.16, 0.0, 0.40], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "tripod_c", mesh: cyl, scale: [0.025, 1.18, 0.025], translation: [0.40, 0.54, 2.26], rotation: [-0.42, 0.0, 0.0], color: sapling, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "billy_can", mesh: cyl, scale: [0.11, 0.22, 0.11], translation: [0.40, 0.48, 1.95], color: iron, roughness: 0.48, metallic: 0.84, shading: "smooth" },
+
+    // Stacked split firewood logs near hearth
+    { key: "fwood_1", mesh: cyl, scale: [0.075, 0.86, 0.075], translation: [-0.62, 0.08, 1.50], rotation: [0.0, 0.15, 1.5708], color: bark_dark, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "fwood_2", mesh: cyl, scale: [0.075, 0.86, 0.075], translation: [-0.62, 0.08, 1.66], rotation: [0.0, 0.12, 1.5708], color: slab_b, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "fwood_3", mesh: cyl, scale: [0.075, 0.86, 0.075], translation: [-0.62, 0.08, 1.82], rotation: [0.0, 0.18, 1.5708], color: bark_dark, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "fwood_4", mesh: cyl, scale: [0.070, 0.84, 0.070], translation: [-0.62, 0.21, 1.58], rotation: [0.0, 0.14, 1.5708], color: slab_a, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "fwood_5", mesh: cyl, scale: [0.070, 0.84, 0.070], translation: [-0.62, 0.21, 1.74], rotation: [0.0, 0.16, 1.5708], color: bark, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+
+    // Unloaded botanical specimen chest & field press near the cart
+    { key: "camp_chest", shape: "box", width: 0.62, height: 0.38, depth: 0.44, translation: [1.62, 0.19, 1.56], rotation: [0.0, -0.32, 0.0], color: chest_mahogany, roughness: 0.56, metallic: 0.06 },
+    { key: "camp_chest_clasp", shape: "box", width: 0.09, height: 0.09, depth: 0.03, translation: [1.55, 0.22, 1.78], rotation: [0.0, -0.32, 0.0], color: brass, roughness: 0.35, metallic: 0.88 },
+    { key: "camp_press", shape: "box", width: 0.42, height: 0.16, depth: 0.32, translation: [1.66, 0.46, 1.54], rotation: [0.0, 0.18, 0.0], color: chest_oak, roughness: 0.66, metallic: 0.04 },
+
+    // =========================================================================
+    // 5. WOODLAND PERIMETER: 4 SILVERY-BLUE EUCALYPTUS PULVIGERA TREES
+    //    Entity: https://ecopunk.org/entity/taxa/eucalyptus-pulvigera
+    // =========================================================================
+
+    // --- TREE 1 (Large mature gum, NW behind chimney: [-7.6, 0.12, -4.6], scale ~1.12) ---
+    { key: "t1_bole", mesh: root_bole, scale: [0.48, 1.25, 0.46], translation: [-7.60, 0.72, -4.60], color: bark_ochre, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "t1_sa1", mesh: tapered_limb, scale: [0.24, 1.65, 0.23], translation: [-8.02, 1.85, -4.48], rotation: [0.10, 0.0, 0.46], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t1_sa2", mesh: tapered_limb, scale: [0.16, 1.60, 0.16], translation: [-8.68, 3.06, -4.32], rotation: [0.14, 0.0, 0.54], color: bark_grey, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t1_sb1", mesh: tapered_limb, scale: [0.25, 1.70, 0.24], translation: [-7.54, 1.92, -4.68], rotation: [-0.08, 0.0, -0.12], color: bark_ochre, roughness: 0.84, metallic: 0.0, shading: "smooth" },
+    { key: "t1_sb2", mesh: tapered_limb, scale: [0.17, 1.75, 0.17], translation: [-7.38, 3.40, -4.78], rotation: [-0.06, 0.0, 0.10], color: bark_cream, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t1_sc1", mesh: tapered_limb, scale: [0.23, 1.65, 0.22], translation: [-7.14, 1.82, -4.46], rotation: [0.12, 0.0, -0.48], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t1_sc2", mesh: tapered_limb, scale: [0.15, 1.60, 0.15], translation: [-6.46, 3.00, -4.30], rotation: [0.14, 0.0, -0.58], color: bark_ochre, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f1", mesh: canopy_puff, scale: [1.55, 1.10, 1.45], translation: [-7.50, 5.95, -4.65], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f2", mesh: canopy_puff, scale: [1.45, 0.98, 1.38], translation: [-9.05, 4.78, -4.30], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f3", mesh: canopy_puff, scale: [1.48, 1.00, 1.40], translation: [-6.05, 4.72, -4.25], color: foliage_pale, roughness: 0.85, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f4", mesh: canopy_puff, scale: [1.35, 0.92, 1.28], translation: [-7.65, 4.85, -5.85], color: foliage_sage, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f5", mesh: canopy_puff, scale: [1.32, 0.90, 1.26], translation: [-7.42, 4.68, -3.35], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f6", mesh: canopy_puff, scale: [1.22, 0.82, 1.16], translation: [-9.82, 3.82, -4.05], color: foliage_pale, roughness: 0.85, metallic: 0.0, shading: "smooth" },
+    { key: "t1_f7", mesh: canopy_puff, scale: [1.22, 0.82, 1.16], translation: [-5.32, 3.92, -3.98], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+
+    // --- TREE 2 (Tall graceful gum, N behind hut/cart gap: [0.8, 0.10, -5.8], scale ~1.05) ---
+    { key: "t2_bole", mesh: root_bole, scale: [0.44, 1.18, 0.42], translation: [0.80, 0.68, -5.80], color: bark_ochre, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "t2_sa1", mesh: tapered_limb, scale: [0.22, 1.58, 0.21], translation: [0.40, 1.78, -5.68], rotation: [0.10, 0.0, 0.44], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t2_sa2", mesh: tapered_limb, scale: [0.15, 1.52, 0.15], translation: [-0.22, 2.94, -5.52], rotation: [0.12, 0.0, 0.52], color: bark_grey, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t2_sb1", mesh: tapered_limb, scale: [0.23, 1.62, 0.22], translation: [0.88, 1.84, -5.88], rotation: [-0.08, 0.0, -0.14], color: bark_grey, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t2_sb2", mesh: tapered_limb, scale: [0.16, 1.65, 0.16], translation: [1.02, 3.24, -5.98], rotation: [-0.06, 0.0, 0.08], color: bark_cream, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t2_sc1", mesh: tapered_limb, scale: [0.21, 1.56, 0.20], translation: [1.24, 1.74, -5.66], rotation: [0.12, 0.0, -0.46], color: bark_ochre, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t2_sc2", mesh: tapered_limb, scale: [0.14, 1.50, 0.14], translation: [1.88, 2.86, -5.52], rotation: [0.12, 0.0, -0.56], color: bark_cream, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t2_f1", mesh: canopy_puff, scale: [1.46, 1.02, 1.38], translation: [0.92, 5.58, -5.82], color: foliage_pale, roughness: 0.85, metallic: 0.0, shading: "smooth" },
+    { key: "t2_f2", mesh: canopy_puff, scale: [1.38, 0.94, 1.30], translation: [-0.52, 4.52, -5.45], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "t2_f3", mesh: canopy_puff, scale: [1.40, 0.94, 1.32], translation: [2.25, 4.46, -5.42], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+    { key: "t2_f4", mesh: canopy_puff, scale: [1.26, 0.86, 1.20], translation: [0.76, 4.58, -6.95], color: foliage_sage, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "t2_f5", mesh: canopy_puff, scale: [1.24, 0.86, 1.18], translation: [0.96, 4.42, -4.58], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+    { key: "t2_f6", mesh: canopy_puff, scale: [1.14, 0.78, 1.08], translation: [3.02, 3.62, -5.22], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // --- TREE 3 (Medium woodland gum, NE behind cart: [7.0, 0.08, -3.6], scale ~0.95) ---
+    { key: "t3_bole", mesh: root_bole, scale: [0.40, 1.08, 0.39], translation: [7.00, 0.62, -3.60], color: bark_ochre, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "t3_sa1", mesh: tapered_limb, scale: [0.20, 1.42, 0.19], translation: [6.64, 1.62, -3.50], rotation: [0.10, 0.0, 0.44], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t3_sa2", mesh: tapered_limb, scale: [0.13, 1.38, 0.13], translation: [6.08, 2.66, -3.36], rotation: [0.12, 0.0, 0.54], color: bark_grey, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t3_sb1", mesh: tapered_limb, scale: [0.21, 1.48, 0.20], translation: [7.06, 1.68, -3.68], rotation: [-0.08, 0.0, -0.14], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t3_sb2", mesh: tapered_limb, scale: [0.14, 1.48, 0.14], translation: [7.20, 2.94, -3.76], rotation: [-0.06, 0.0, 0.12], color: bark_ochre, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t3_sc1", mesh: tapered_limb, scale: [0.19, 1.42, 0.18], translation: [7.40, 1.60, -3.48], rotation: [0.12, 0.0, -0.48], color: bark_grey, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t3_sc2", mesh: tapered_limb, scale: [0.13, 1.36, 0.13], translation: [7.98, 2.60, -3.36], rotation: [0.12, 0.0, -0.58], color: bark_cream, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "t3_f1", mesh: canopy_puff, scale: [1.34, 0.94, 1.28], translation: [7.12, 5.06, -3.62], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "t3_f2", mesh: canopy_puff, scale: [1.26, 0.86, 1.20], translation: [5.80, 4.10, -3.30], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+    { key: "t3_f3", mesh: canopy_puff, scale: [1.28, 0.86, 1.22], translation: [8.32, 4.04, -3.28], color: foliage_pale, roughness: 0.85, metallic: 0.0, shading: "smooth" },
+    { key: "t3_f4", mesh: canopy_puff, scale: [1.16, 0.80, 1.10], translation: [7.02, 4.14, -4.68], color: foliage_sage, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "t3_f5", mesh: canopy_puff, scale: [1.16, 0.80, 1.10], translation: [7.18, 4.02, -2.52], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // --- TREE 4 (Younger gnarled mallee-form gum, far west flank: [-8.4, 0.04, 1.4], scale ~0.78) ---
+    { key: "t4_bole", mesh: root_bole, scale: [0.34, 0.92, 0.34], translation: [-8.40, 0.50, 1.40], color: bark_ochre, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "t4_sa1", mesh: tapered_limb, scale: [0.17, 1.25, 0.16], translation: [-8.72, 1.36, 1.48], rotation: [0.10, 0.0, 0.48], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t4_sb1", mesh: tapered_limb, scale: [0.18, 1.32, 0.17], translation: [-8.34, 1.44, 1.32], rotation: [-0.08, 0.0, -0.16], color: bark_grey, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t4_sc1", mesh: tapered_limb, scale: [0.16, 1.22, 0.16], translation: [-8.06, 1.34, 1.50], rotation: [0.14, 0.0, -0.50], color: bark_cream, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "t4_f1", mesh: canopy_puff, scale: [1.18, 0.84, 1.12], translation: [-8.32, 3.84, 1.38], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+    { key: "t4_f2", mesh: canopy_puff, scale: [1.08, 0.76, 1.02], translation: [-9.30, 3.08, 1.62], color: foliage_pale, roughness: 0.85, metallic: 0.0, shading: "smooth" },
+    { key: "t4_f3", mesh: canopy_puff, scale: [1.08, 0.76, 1.02], translation: [-7.42, 3.04, 1.66], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "t4_f4", mesh: canopy_puff, scale: [1.02, 0.72, 0.96], translation: [-8.46, 3.16, 0.48], color: foliage_sage, roughness: 0.88, metallic: 0.0, shading: "smooth" }
+  ]
+});
+
+let asset = {
+  files: [
+    { key: "scene_08_kariwon_camp_v0.10d", resource: scene.container_10d },
+    { key: "scene_08_kariwon_camp_turntable.png", resource: scene.turntable_png },
+    { key: "scene_08_kariwon_camp_blueprint.svg", resource: scene.blueprint_svg }
+  ]
+};

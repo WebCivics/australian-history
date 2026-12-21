@@ -1,0 +1,756 @@
+@prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix geo:      <http://www.opengis.net/ont/geosparql#> .
+@prefix bio:      <https://ns.webcivics.net/bio#> .
+@prefix qctx:     <https://ns.webcivics.net/qctx#> .
+@prefix episteme: <https://ns.webcivics.net/plenum/episteme#> .
+@prefix civics:   <https://history.civics.au/ns#> .
+@prefix claim:    <https://history.civics.au/claim/> .
+@prefix dossier:  <https://history.civics.au/dossier/> .
+@prefix person:   <https://history.civics.au/person/> .
+@prefix place:    <https://history.civics.au/place/> .
+@prefix plate:    <https://history.civics.au/plate/> .
+@prefix story:    <https://history.civics.au/story/> .
+@prefix scene:    <https://history.civics.au/scene/> .
+@prefix track:    <https://history.civics.au/track/> .
+@prefix nexus:    <https://history.civics.au/nexus/> .
+@prefix profile:  <https://history.civics.au/profile/> .
+@prefix poiesis:  <https://qualia.poiesis.org/entities/> .
+@prefix eco:      <https://ecopunk.org/entity/taxa/> .
+@prefix odrl:     <http://www.w3.org/ns/odrl/2/> .
+@prefix spdx:     <http://spdx.org/rdf/terms#> .
+
+# ==============================================================================
+# history.civics.au — 4D Spatio-Temporal Multi-Story / Mission Registry (WP-05)
+# Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0 -> Permissive Commons)
+# Shared Open World: South-Eastern Australia (1827 -> 2026, plus Deep Time)
+# ==============================================================================
+
+# --- 1. Additional Georeferenced Place Anchor for Pass Britannia ---
+
+place:pass_britannia a civics:HistoricalPlace ;
+    rdfs:label "Pass Britannia / Alpine Divide (Monaro to Omeo Corridor)"@en ;
+    civics:archaicNames "Pass Britannia, Snowy Mountains Divide, Alpine Pass" ;
+    civics:lat "-36.5350"^^xsd:decimal ;
+    civics:lon "148.2900"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+# --- 2. Audience Adaptation Profiles ---
+
+profile:CivicsGeneralPublic a civics:AudienceAdaptationProfile ;
+    rdfs:label "Civics General Public"@en ;
+    civics:hudMode "balanced_narrative_and_epistemic_badges" ;
+    civics:flashHzMax "2.5"^^xsd:decimal .
+
+profile:AustralianSchools_Yr9_12 a civics:AudienceAdaptationProfile ;
+    rdfs:label "Australian Schools (Years 9-12)"@en ;
+    civics:hudMode "curriculum_source_criticism_guided" ;
+    civics:flashHzMax "2.5"^^xsd:decimal .
+
+profile:ArchivalResearcher a civics:AudienceAdaptationProfile ;
+    rdfs:label "Archival Researcher (Inline .q42 & PDF Bounding Boxes)"@en ;
+    civics:hudMode "full_nquin_subjective_logic_and_pdf_bboxes" ;
+    civics:flashHzMax "2.5"^^xsd:decimal .
+
+profile:TraumaSafe_CalmClearing a civics:AudienceAdaptationProfile ;
+    rdfs:label "Trauma-Safe Calm Clearing"@en ;
+    civics:hudMode "gentle_pacing_reduced_motion_custodian_safe" ;
+    civics:flashHzMax "1.0"^^xsd:decimal .
+
+# --- 3. Story 01: Beyond the Limits — Lhotsky, McFarlane & Omeo (1834-1866) ---
+
+story:beyond_the_limits_1834_1866 a civics:StoryArc ;
+    dcterms:identifier "STORY-01" ;
+    dcterms:title "Beyond the Limits — Lhotsky, McFarlane & Omeo (1834-1866)"@en ;
+    dcterms:description "Unified Trunk (Scenes 01-08, Sydney Cove to Pass Britannia) branching at the Pass Britannia Two-Track Fork into Track A (Dr. John Lhotsky 1834-1866) and Track B (James Macfarlane 1834-1860), converging at Scene 13 civics.au Multi-Epoch Civic Observatory."@en ;
+    civics:epochStartYear "1834"^^xsd:integer ;
+    civics:epochEndYear "1866"^^xsd:integer ;
+    civics:defaultEntryYear "1834"^^xsd:integer ;
+    civics:semanticUrl "qualia://history.civics.au/story/beyond_the_limits@1834-01-10" ;
+    civics:icipFlag "references_first_peoples_history" ;
+    civics:icipGateMode "fail_closed_for_flagged_nodes" ;
+    civics:hasTrunkScene scene:btl_01_sydney_cove ,
+        scene:btl_02_razorback_bargo ,
+        scene:btl_03_breadalbane_fish_river ,
+        scene:btl_04_limestone_kembery ,
+        scene:btl_05_tinderry_michelago ,
+        scene:btl_06_kuma_mutong ,
+        scene:btl_07_kariwon_currawang ,
+        scene:btl_08_pass_britannia_fork ;
+    civics:hasForkNexus nexus:pass_britannia ;
+    civics:hasBranchTrack track:btl_track_a_lhotsky ,
+        track:btl_track_b_mcfarlane ;
+    civics:hasConvergenceScene scene:btl_13_civics_convergence ;
+    civics:featuresPerson person:john_lhotsky ,
+        person:james_macfarlane ,
+        person:robert_campbell_sr ,
+        person:paul_strzelecki ,
+        person:stewart_ryrie_jr ,
+        person:ngarigu_community ,
+        person:jaithmathang_community ;
+    civics:groundedInDossier dossier:lhotsky_1834_alps_corpus ,
+        dossier:mcfarlane_omeo_cartography ,
+        dossier:hra_vol18_twofold_bay ,
+        dossier:menero_women_song_icip ;
+    civics:groundedInClaim claim:LHOTSKY-C01 ,
+        claim:LHOTSKY-C02 ,
+        claim:LHOTSKY-C04 ,
+        claim:LHOTSKY-C05 ,
+        claim:MCFAR-C01 ,
+        claim:MCFAR-C02 ,
+        claim:MCFAR-C05 ,
+        claim:HRA18-C03 ,
+        claim:HRA18-C04 ,
+        claim:SONG1834-C01 ,
+        claim:SONG1834-C02 ;
+    civics:usesPlate plate:andrews1977_route_map ,
+        plate:andrews_lhotsky_townsend_route ,
+        plate:strzelecki1840_mcfarlins_sn ,
+        plate:arrowsmith1842_omeo_twofold ,
+        plate:stat_return_1834 ;
+    civics:linksNexus nexus:limestone_kembery ,
+        nexus:kariwon_currawang ,
+        nexus:pass_britannia ,
+        nexus:lake_omeo .
+
+# Story 01 Unified Trunk (Scenes 01-08)
+
+scene:btl_01_sydney_cove a civics:StoryScene ;
+    civics:sceneOrder "1"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 01: Sydney Cove & the 1833-1834 Alpine Expedition Departure"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:groundedInClaim claim:LHOTSKY-C01 .
+
+scene:btl_02_razorback_bargo a civics:StoryScene ;
+    civics:sceneOrder "2"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 02: Razorback, Bargo & Lhotsky's One-Horse Threemaster Cart"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:usesLibraryAsset "qualia://poiesis/lhotsky-1834-cart" .
+
+scene:btl_03_breadalbane_fish_river a civics:StoryScene ;
+    civics:sceneOrder "3"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 03: Breadalbane Plains, Fish River & the Limits of Location"@en ;
+    civics:epochYear "1834"^^xsd:integer .
+
+scene:btl_04_limestone_kembery a civics:StoryScene ;
+    civics:sceneOrder "4"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 04: Limestone Plains / Kembery (129°F Heatwave & Campbell's Station)"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:anchoredAtPlace place:limestone_kembery ;
+    civics:anchoredAtNexus nexus:limestone_kembery ;
+    civics:usesLibraryAsset "qualia://poiesis/monaro-slab-hut-1834" .
+
+scene:btl_05_tinderry_michelago a civics:StoryScene ;
+    civics:sceneOrder "5"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 05: Tinderry, Michelago & Crossing Beyond the Nineteen Counties"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:usesLibraryAsset "qualia://eco-intent/eucalyptus-pulvigera" ;
+    civics:groundedInClaim claim:LHOTSKY-C02 .
+
+scene:btl_06_kuma_mutong a civics:StoryScene ;
+    civics:sceneOrder "6"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 06: Kuma, Mutong & the 30-Station Menero Return (25°F Alpine Ice)"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:groundedInClaim claim:LHOTSKY-C02 , claim:SONG1834-C01 , claim:SONG1834-C02 .
+
+scene:btl_07_kariwon_currawang a civics:StoryScene ;
+    civics:sceneOrder "7"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 07: Kariwon / Plato's Plains / Currawang (10 March 1834)"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:anchoredAtPlace place:kariwon_currawang ;
+    civics:anchoredAtNexus nexus:kariwon_currawang ;
+    civics:groundedInClaim claim:LHOTSKY-C04 , claim:LHOTSKY-C05 .
+
+scene:btl_08_pass_britannia_fork a civics:StoryScene ;
+    civics:sceneOrder "8"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 08: Pass Britannia — Interactive Two-Track Bifurcation"@en ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:anchoredAtPlace place:pass_britannia ;
+    civics:anchoredAtNexus nexus:pass_britannia ;
+    civics:branchesToTrack track:btl_track_a_lhotsky , track:btl_track_b_mcfarlane .
+
+# Story 01 Track A (Lhotsky 1834-1866) & Track B (McFarlane 1834-1860)
+
+track:btl_track_a_lhotsky a civics:StoryTrack ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    dcterms:identifier "TRACK-A-LHOTSKY" ;
+    rdfs:label "Track A: Dr. John Lhotsky (1834-1866) — Mutong, Castlereagh St Repository, Hobart & London"@en ;
+    civics:protagonist person:john_lhotsky ;
+    civics:epochStartYear "1834"^^xsd:integer ;
+    civics:epochEndYear "1866"^^xsd:integer ;
+    civics:groundedInClaim claim:LHOTSKY-C01 , claim:HRA18-C04 , claim:SONG1834-C01 , claim:SONG1834-C02 ;
+    civics:convergesAt scene:btl_13_civics_convergence .
+
+track:btl_track_b_mcfarlane a civics:StoryTrack ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    dcterms:identifier "TRACK-B-MCFARLANE" ;
+    rdfs:label "Track B: James Macfarlane (1834-1860) — Currawang, Macfarlane's Flat, Lake Omeo & Gippsland"@en ;
+    civics:protagonist person:james_macfarlane ;
+    civics:epochStartYear "1834"^^xsd:integer ;
+    civics:epochEndYear "1860"^^xsd:integer ;
+    civics:anchoredAtPlace place:kariwon_currawang , place:lake_omeo ;
+    civics:groundedInClaim claim:MCFAR-C01 , claim:MCFAR-C02 , claim:MCFAR-C05 , claim:HRA18-C03 ;
+    civics:convergesAt scene:btl_13_civics_convergence .
+
+scene:btl_13_civics_convergence a civics:StoryScene ;
+    civics:sceneOrder "13"^^xsd:integer ;
+    civics:belongsToStory story:beyond_the_limits_1834_1866 ;
+    rdfs:label "Scene 13: civics.au Multi-Epoch Convergence & Counterfactual Observatory (1834-2026)"@en ;
+    civics:epochYear "2026"^^xsd:integer ;
+    civics:semanticUrl "qualia://history.civics.au/story/beyond_the_limits/scene13@2026" .
+
+# --- 4. Story 02: Twofold Bay, Bourke's Despatches & the 1850 Southern Border (1829-1850) ---
+
+story:twofold_bay_bourke_border_1829_1850 a civics:StoryArc ;
+    dcterms:identifier "STORY-02" ;
+    dcterms:title "Twofold Bay, Bourke's Despatches & the 1850 Southern Border (1829-1850)"@en ;
+    dcterms:description "Interactive H1/H2/H3 archival investigation tracing the 1829 Limits of Location, pre-1836 Monaro squatting networks (H1), Bourke's Despatch No. 59 & No. 99 for Twofold Bay (H2), the 1834 Atkinson-Verner 250-family Ulster scheme vs. the H3 10,000-Irish-settler audit across HRA Vols. XVII-XXVI, and the 1850 Cape Howe-Murray statutory border."@en ;
+    civics:epochStartYear "1829"^^xsd:integer ;
+    civics:epochEndYear "1850"^^xsd:integer ;
+    civics:defaultEntryYear "1834"^^xsd:integer ;
+    civics:semanticUrl "qualia://history.civics.au/story/twofold_bay_border@1834-07-04" ;
+    civics:icipFlag "references_first_peoples_history" ;
+    civics:icipGateMode "fail_closed_for_flagged_nodes" ;
+    civics:investigatesHypothesis "H1: Pre-1836 Squatting Networks Beyond the Limits" ,
+        "H2: Twofold Bay Coastal-to-Alpine Corridor & 1835/36 Township Approval" ,
+        "H3: Audit of 10,000-Irish-Immigrant Buffer Hypothesis vs. Atkinson-Verner 1,000-Person Ulster Plan & 1850 Border" ;
+    civics:featuresPerson person:richard_bourke ,
+        person:james_atkinson ,
+        person:william_verner ,
+        person:john_lambie ,
+        person:robert_campbell_sr ,
+        person:james_macfarlane ;
+    civics:groundedInDossier dossier:bourke_1834_despatch59 ,
+        dossier:hra_vol18_twofold_bay ,
+        dossier:hra_vols19_26 ;
+    civics:groundedInClaim claim:BOURKE1834-C01 ,
+        claim:BOURKE1834-C02 ,
+        claim:BOURKE1834-C03 ,
+        claim:BOURKE1834-C06 ,
+        claim:HRA18-C01 ,
+        claim:HRA18-C02 ,
+        claim:HRA18-C03 ,
+        claim:HRA1926-C02 ,
+        claim:HRA1926-C03 ,
+        claim:HRA1926-C05 ;
+    civics:usesPlate plate:monaro_runs_1848_1850 ,
+        plate:arrowsmith1842_omeo_twofold ,
+        plate:stat_return_1834 ;
+    civics:linksNexus nexus:limestone_kembery ,
+        nexus:kariwon_currawang ,
+        nexus:twofold_bay_bilgalera .
+
+# --- 5. Story 03: The Bundian Way & Chains of Ponds (2000 BCE - 2026) ---
+
+story:bundian_way_chains_of_ponds a civics:StoryArc ;
+    dcterms:identifier "STORY-03" ;
+    dcterms:title "The Bundian Way & Chains of Ponds (2000 BCE - 2026)"@en ;
+    dcterms:description "ICIP-governed Country & ecological narrative spanning the 265 km Bundian Way (Targangal to Bilgalera / Twofold Bay), Budginbro's 1843 guidance, Al.mil.gong's 1844 Omeo-to-Bilgalera walk, and the CSIRO TR 43/01 Chains-of-Ponds alluvial valley shift from unincised 1834 swampy meadows to post-1846-1860 incised gullies."@en ;
+    civics:epochStartYear "-2000"^^xsd:integer ;
+    civics:epochEndYear "2026"^^xsd:integer ;
+    civics:defaultEntryYear "1843"^^xsd:integer ;
+    civics:semanticUrl "qualia://history.civics.au/story/bundian_way_ecology@1843-01-01" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" ;
+    civics:custodialReviewBodies "Ngarigu, Jaithmathang, Pajong/Gundungurra, Ngunnawal/Ngambri, Bidawal & Eden LALC Traditional Custodians" ;
+    civics:defaultProtectedVisualMode "Symbolic_Origami_Silhouette" ;
+    civics:featuresPerson person:budginbro ,
+        person:al_mil_gong ,
+        person:ngarigu_community ,
+        person:jaithmathang_community ;
+    civics:groundedInDossier dossier:bundian_way_ecology ,
+        dossier:menero_women_song_icip ;
+    civics:groundedInClaim claim:ECOL-C01 ,
+        claim:ECOL-C02 ,
+        claim:BOURKE1834-C06 ,
+        claim:LHOTSKY-C04 ,
+        claim:SONG1834-C01 ,
+        claim:SONG1834-C02 ;
+    civics:usesPlate plate:bundian_route_maps ;
+    civics:linksNexus nexus:limestone_kembery ,
+        nexus:kariwon_currawang ,
+        nexus:lake_omeo ,
+        nexus:twofold_bay_bilgalera .
+
+# --- 6. Shared Spatio-Temporal Nexus Portals (Space x Time Story Intersections) ---
+
+nexus:limestone_kembery a civics:SpatioTemporalNexus ;
+    dcterms:identifier "NEXUS-01" ;
+    rdfs:label "Nexus Portal: Limestone Plains / Kembery (Canberra)"@en ;
+    civics:anchoredAtPlace place:limestone_kembery ;
+    civics:semanticUrl "qualia://history.civics.au/nexus/limestone_kembery@1834-01-25" ;
+    civics:activeEpochStart "1827"^^xsd:integer ;
+    civics:activeEpochEnd "2026"^^xsd:integer ;
+    civics:connectsStory story:beyond_the_limits_1834_1866 ,
+        story:twofold_bay_bourke_border_1829_1850 ,
+        story:bundian_way_chains_of_ponds ;
+    civics:freeRoamSupported true ;
+    civics:icipFlag "references_first_peoples_history" .
+
+nexus:kariwon_currawang a civics:SpatioTemporalNexus ;
+    dcterms:identifier "NEXUS-02" ;
+    rdfs:label "Nexus Portal: Kariwon / Plato's Plains / Currawang (Carrwang)"@en ;
+    civics:anchoredAtPlace place:kariwon_currawang ;
+    civics:semanticUrl "qualia://history.civics.au/monaro/kariwon@1834-03-10" ;
+    civics:activeEpochStart "1833"^^xsd:integer ;
+    civics:activeEpochEnd "2026"^^xsd:integer ;
+    civics:connectsStory story:beyond_the_limits_1834_1866 ,
+        story:twofold_bay_bourke_border_1829_1850 ,
+        story:bundian_way_chains_of_ponds ;
+    civics:freeRoamSupported true ;
+    civics:icipFlag "references_first_peoples_history" .
+
+nexus:pass_britannia a civics:SpatioTemporalNexus ;
+    dcterms:identifier "NEXUS-03" ;
+    rdfs:label "Nexus Portal: Pass Britannia (Two-Track Lhotsky / McFarlane Fork)"@en ;
+    civics:anchoredAtPlace place:pass_britannia ;
+    civics:semanticUrl "qualia://history.civics.au/alps/pass_britannia@1834-03-15" ;
+    civics:activeEpochStart "1834"^^xsd:integer ;
+    civics:activeEpochEnd "2026"^^xsd:integer ;
+    civics:connectsStory story:beyond_the_limits_1834_1866 ;
+    civics:triggersForkTrack track:btl_track_a_lhotsky , track:btl_track_b_mcfarlane ;
+    civics:freeRoamSupported true ;
+    civics:icipFlag "references_first_peoples_history" .
+
+nexus:lake_omeo a civics:SpatioTemporalNexus ;
+    dcterms:identifier "NEXUS-04" ;
+    rdfs:label "Nexus Portal: Lake Omeo (Margongono / McFarlins Sn)"@en ;
+    civics:anchoredAtPlace place:lake_omeo ;
+    civics:semanticUrl "qualia://history.civics.au/omeo/lake_omeo@1840-03-01" ;
+    civics:activeEpochStart "1834"^^xsd:integer ;
+    civics:activeEpochEnd "2026"^^xsd:integer ;
+    civics:connectsStory story:beyond_the_limits_1834_1866 ,
+        story:bundian_way_chains_of_ponds ;
+    civics:freeRoamSupported true ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+nexus:twofold_bay_bilgalera a civics:SpatioTemporalNexus ;
+    dcterms:identifier "NEXUS-05" ;
+    rdfs:label "Nexus Portal: Twofold Bay / Tullemullerer / Bilgalera / Eden"@en ;
+    civics:anchoredAtPlace place:twofold_bay_bilgalera ;
+    civics:semanticUrl "qualia://history.civics.au/coast/twofold_bay_bilgalera@1834-07-04" ;
+    civics:activeEpochStart "1829"^^xsd:integer ;
+    civics:activeEpochEnd "2026"^^xsd:integer ;
+    civics:connectsStory story:twofold_bay_bourke_border_1829_1850 ,
+        story:bundian_way_chains_of_ponds ;
+    civics:freeRoamSupported true ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .
+
+# --- 7. Two-Tier .10d v2 Constituency Archetypes, Terrain DEMs & AREF Bindings ---
+
+<https://history.civics.au/exhibit/beyond_the_limits/constituency_aref_v2> a civics:ConstituencyManifest ;
+    dcterms:identifier "CONSTITUENCY-AREF-V2" ;
+    dcterms:title "Exhibit 01 Two-Tier .10d v2 Constituency Manifest (AREF / IOVR / INST)"@en ;
+    civics:manifestFile "constituency_aref_manifest.json" ;
+    civics:constituencyMode "AREF/IOVR/INST" ;
+    civics:holographicFieldKind "0x0306" ;
+    civics:prologSentinelMib "42"^^xsd:integer ;
+    civics:referencesArchetype poiesis:lhotsky-1834-cart ,
+        poiesis:monaro-slab-hut-1834 ,
+        eco:eucalyptus-pulvigera ,
+        eco:eucalyptus-pauciflora ,
+        poiesis:bilgalera-whaling-cottage-1842 ,
+        poiesis:omeo-log-gaol-1858 ,
+        poiesis:lhotsky-brass-pocket-watch-1834 ;
+    civics:referencesTerrainDem <https://history.civics.au/terrain/canberra_monaro_real_dem_v1> ,
+        <https://history.civics.au/terrain/real_dem_v1> ,
+        <https://history.civics.au/terrain/twofold_bay_real_dem_v1> ,
+        <https://history.civics.au/terrain/chains_of_ponds_v1> ;
+    civics:hasArefBinding <https://history.civics.au/aref/inst_cart_kariwon_camp_1834> ,
+        <https://history.civics.au/aref/inst_cart_mutong_waypoint_1834> ,
+        <https://history.civics.au/aref/inst_slab_hut_kariwon_station_1834> ,
+        <https://history.civics.au/aref/inst_slab_hut_limestone_kembery_1834> ,
+        <https://history.civics.au/aref/inst_epulvigera_kariwon_woodland_batch> ,
+        <https://history.civics.au/aref/inst_epulvigera_cooma_michelago_woodland> ,
+        <https://history.civics.au/aref/inst_epauciflora_kosciuszko_treeline_batch> ,
+        <https://history.civics.au/aref/inst_epauciflora_namadgi_bimberi_treeline> ,
+        <https://history.civics.au/aref/inst_bilgalera_whaling_cottage_1842> ,
+        <https://history.civics.au/aref/inst_omeo_log_gaol_1858> ,
+        <https://history.civics.au/aref/inst_pocket_watch_pass_britannia_mutong_offset> .
+
+# 7.1 Permissive Commons Mode-A Archetypes (7 Sealed / Wave-2 PBR .10d v2)
+
+poiesis:lhotsky-1834-cart a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "lhotsky-1834-cart" ;
+    dcterms:title "Dr. John Lhotsky 1834 Expedition Horse-Drawn Cart ('Threemaster')"@en ;
+    civics:semanticUrl "qualia://poiesis/lhotsky-1834-cart/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\poiesis\\lhotsky-1834-cart\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_1834_cart_pbr_v1-archetype.10d" ;
+    civics:sealStatus "sealed" ;
+    civics:domain "made_world" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+poiesis:monaro-slab-hut-1834 a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "monaro-slab-hut-1834" ;
+    dcterms:title "1834 Monaro Slab-and-Bark Stockman's Hut"@en ;
+    civics:semanticUrl "qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\sealed_pbr_v2_10d\\monaro_slab_hut_pbr_v1-archetype.10d" ;
+    civics:sealStatus "sealed" ;
+    civics:domain "made_world" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+eco:eucalyptus-pulvigera a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "eucalyptus-pulvigera" ;
+    dcterms:title "Eucalyptus pulvigera (Silver-leafed Mountain Gum / Powdered Gum)"@en ;
+    civics:semanticUrl "qualia://eco-intent/eucalyptus-pulvigera/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\eco-intent\\eucalyptus-pulvigera\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pulvigera_pbr_v1-archetype.10d" ;
+    civics:evidenceQ42Path "C:\\github\\eco-intent\\eucalyptus-pulvigera\\eucalyptus_pulvigera_evidence_v1.q42" ;
+    civics:sealStatus "sealed" ;
+    civics:domain "biosphere" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+eco:eucalyptus-pauciflora a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "eucalyptus-pauciflora" ;
+    dcterms:title "Eucalyptus pauciflora subsp. niphophila (Alpine Snow Gum)"@en ;
+    civics:semanticUrl "qualia://eco-intent/eucalyptus-pauciflora/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pauciflora_pbr_v1-archetype.10d" ;
+    civics:evidenceQ42Path "C:\\github\\eco-intent\\eucalyptus-pauciflora\\eucalyptus_pauciflora_evidence_v1.q42" ;
+    civics:sealStatus "pending_colab_l4_synthesis" ;
+    civics:domain "biosphere" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+poiesis:bilgalera-whaling-cottage-1842 a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "bilgalera-whaling-cottage-1842" ;
+    dcterms:title "Oswald Brierly 1842 Coastal Whaling Cottage & Tryworks (Bilgalera / Twofold Bay)"@en ;
+    civics:semanticUrl "qualia://poiesis/bilgalera-whaling-cottage-1842/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\poiesis\\bilgalera-whaling-cottage-1842\\colab_v1\\sealed_pbr_v2_10d\\bilgalera_whaling_cottage_1842_pbr_v1-archetype.10d" ;
+    civics:sealStatus "pending_colab_l4_synthesis" ;
+    civics:domain "made_world" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+poiesis:omeo-log-gaol-1858 a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "omeo-log-gaol-1858" ;
+    dcterms:title "Historic 1858 Omeo Log Gaol (Victoria)"@en ;
+    civics:semanticUrl "qualia://poiesis/omeo-log-gaol-1858/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\poiesis\\omeo-log-gaol-1858\\colab_v1\\sealed_pbr_v2_10d\\omeo_log_gaol_1858_pbr_v1-archetype.10d" ;
+    civics:sealStatus "pending_colab_l4_synthesis" ;
+    civics:domain "made_world" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+poiesis:lhotsky-brass-pocket-watch-1834 a civics:PermissiveCommonsArchetype ;
+    dcterms:identifier "lhotsky-brass-pocket-watch-1834" ;
+    dcterms:title "1830s Brass Hunter-Case Expedition Pocket Watch & Compass Fob (Lhotsky 1834 Dead-Reckoning)"@en ;
+    civics:semanticUrl "qualia://poiesis/lhotsky-brass-pocket-watch-1834/v2-pbr-clean" ;
+    civics:archetype10dPath "C:\\github\\poiesis\\lhotsky-brass-pocket-watch-1834\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_brass_pocket_watch_1834_pbr_v1-archetype.10d" ;
+    civics:sealStatus "pending_colab_l4_synthesis" ;
+    civics:domain "made_world" ;
+    spdx:licenseDeclared "CC-BY-NC-ND-4.0" ;
+    civics:permissiveCommonsPolicy "PC-PAYDOWN-1.0" ;
+    odrl:hasPolicy <https://github.com/mediaprophet/license#PC-PAYDOWN-1.0> ;
+    civics:constituencyMode "AREF/IOVR/INST" .
+
+# 7.2 Copernicus GLO-30 DEM .m64/.hmc Terrain Packages (4 Real DEM Bundles)
+
+<https://history.civics.au/terrain/canberra_monaro_real_dem_v1> a civics:TerrainDemPackage ;
+    dcterms:identifier "canberra_monaro_real_dem_v1" ;
+    rdfs:label "Tile Group A: Canberra / Limestone Plains / Tinderry / Michelago / Kuma Copernicus GLO-30 DEM"@en ;
+    civics:m64Path "C:\\github\\australian-history\\05_plenum_3d_prep\\canberra_monaro_real_dem_v1\\canberra_tinderry_monaro_real_dem.m64" ;
+    civics:hmcPath "C:\\github\\australian-history\\05_plenum_3d_prep\\canberra_monaro_real_dem_v1\\canberra_tinderry_monaro_real_dem.hmc" ;
+    civics:lat "-35.2809"^^xsd:decimal ;
+    civics:lon "149.1300"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+<https://history.civics.au/terrain/real_dem_v1> a civics:TerrainDemPackage ;
+    dcterms:identifier "real_dem_v1" ;
+    rdfs:label "Monaro / Australian Alps / Snowy Gorge / Kariwon / Lake Omeo Copernicus GLO-30 DEM"@en ;
+    civics:m64Path "C:\\github\\australian-history\\05_plenum_3d_prep\\real_dem_v1\\monaro_alps_omeo_real_dem.m64" ;
+    civics:hmcPath "C:\\github\\australian-history\\05_plenum_3d_prep\\real_dem_v1\\monaro_alps_omeo_real_dem.hmc" ;
+    civics:lat "-36.9552"^^xsd:decimal ;
+    civics:lon "147.7034"^^xsd:decimal ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" ;
+    civics:groundedInDossier dossier:menero_women_song_icip .
+
+<https://history.civics.au/terrain/twofold_bay_real_dem_v1> a civics:TerrainDemPackage ;
+    dcterms:identifier "twofold_bay_real_dem_v1" ;
+    rdfs:label "Twofold Bay / Bilgalera / Bundian Pass / Delegate / Cape Howe Copernicus GLO-30 DEM"@en ;
+    civics:m64Path "C:\\github\\australian-history\\05_plenum_3d_prep\\twofold_bay_real_dem_v1\\twofold_bay_bundian_real_dem.m64" ;
+    civics:hmcPath "C:\\github\\australian-history\\05_plenum_3d_prep\\twofold_bay_real_dem_v1\\twofold_bay_bundian_real_dem.hmc" ;
+    civics:lat "-37.0800"^^xsd:decimal ;
+    civics:lon "149.9000"^^xsd:decimal ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" ;
+    civics:groundedInDossier dossier:bundian_way_ecology .
+
+<https://history.civics.au/terrain/chains_of_ponds_v1> a civics:TerrainDemPackage ;
+    dcterms:identifier "chains_of_ponds_v1" ;
+    rdfs:label "CSIRO TR 43/01 Dual-Epoch Chains of Ponds (1834 Intact vs 1855 Incised) — Ingelara Creek / Giribombery"@en ;
+    civics:m64Path "C:\\github\\australian-history\\05_plenum_3d_prep\\chains_of_ponds_v1\\chains_of_ponds_1834.m64" ,
+        "C:\\github\\australian-history\\05_plenum_3d_prep\\chains_of_ponds_v1\\chains_of_ponds_1855.m64" ;
+    civics:hmcPath "C:\\github\\australian-history\\05_plenum_3d_prep\\chains_of_ponds_v1\\chains_of_ponds_dual_epoch.hmc" ;
+    civics:lat "-35.7500"^^xsd:decimal ;
+    civics:lon "149.1500"^^xsd:decimal ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" ;
+    civics:groundedInDossier dossier:bundian_way_ecology .
+
+# 7.3 Mode-B AREF / IOVR / INST Placement Bindings (11 Exhibit Placements)
+
+<https://history.civics.au/aref/inst_cart_kariwon_camp_1834> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_cart_kariwon_camp_1834" ;
+    rdfs:label "Lhotsky 1834 Cart at Kariwon / Delegate Camp (858.1 m DEM)"@en ;
+    civics:bindsArchetype poiesis:lhotsky-1834-cart ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:anchoredAtNexus nexus:kariwon_currawang ;
+    civics:anchoredAtPlace place:kariwon_currawang ;
+    civics:lat "-36.9800"^^xsd:decimal ;
+    civics:lon "148.8500"^^xsd:decimal ;
+    civics:elevationM "858.1"^^xsd:decimal ;
+    civics:iovrProfile "expedition_cart_loaded_monaro_traverse" ;
+    civics:pgaMotor "[1.0, 0.0, 0.0, 0.0, -1.6, 0.0, -0.25, 0.0]" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+<https://history.civics.au/aref/inst_cart_mutong_waypoint_1834> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_cart_mutong_waypoint_1834" ;
+    rdfs:label "Lhotsky 1834 Cart at Mutong / Dalgety Waypoint (781.4 m DEM)"@en ;
+    civics:bindsArchetype poiesis:lhotsky-1834-cart ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:lat "-36.5067"^^xsd:decimal ;
+    civics:lon "148.8364"^^xsd:decimal ;
+    civics:elevationM "781.4"^^xsd:decimal ;
+    civics:iovrProfile "expedition_cart_mutong_base_camp" ;
+    civics:pgaMotor "[0.976296, 0.0, -0.21644, 0.0, -2.067252, 0.0, -1.072578, 0.0]" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" .
+
+<https://history.civics.au/aref/inst_slab_hut_kariwon_station_1834> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_slab_hut_kariwon_station_1834" ;
+    rdfs:label "1834 Monaro Slab Hut at Kariwon Stockman's Station (858.1 m DEM)"@en ;
+    civics:bindsArchetype poiesis:monaro-slab-hut-1834 ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:anchoredAtNexus nexus:kariwon_currawang ;
+    civics:anchoredAtPlace place:kariwon_currawang ;
+    civics:lat "-36.9800"^^xsd:decimal ;
+    civics:lon "148.8500"^^xsd:decimal ;
+    civics:elevationM "858.1"^^xsd:decimal ;
+    civics:iovrProfile "single_room_split_slab_stringybark_roof_fieldstone_hearth" ;
+    civics:pgaMotor "[1.0, 0.0, 0.0, 0.0, 1.7, -0.12, 0.8, 0.0]" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+<https://history.civics.au/aref/inst_slab_hut_limestone_kembery_1834> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_slab_hut_limestone_kembery_1834" ;
+    rdfs:label "1834 Monaro Slab Hut at Limestone Plains / Kembery (Campbell's Station, 567.5 m DEM)"@en ;
+    civics:bindsArchetype poiesis:monaro-slab-hut-1834 ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/canberra_monaro_real_dem_v1> ;
+    civics:anchoredAtNexus nexus:limestone_kembery ;
+    civics:anchoredAtPlace place:limestone_kembery ;
+    civics:lat "-35.2809"^^xsd:decimal ;
+    civics:lon "149.1300"^^xsd:decimal ;
+    civics:elevationM "567.5"^^xsd:decimal ;
+    civics:iovrProfile "single_room_split_slab_stringybark_roof_fieldstone_hearth" ;
+    civics:pgaMotor "[0.991445, 0.0, 0.130526, 0.0, 0.0, 0.0, 0.0, 0.0]" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+<https://history.civics.au/aref/inst_epulvigera_kariwon_woodland_batch> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_epulvigera_kariwon_woodland_batch" ;
+    rdfs:label "Eucalyptus pulvigera 4-Tree Woodland INST Batch at Kariwon (858.1 m DEM)"@en ;
+    civics:bindsArchetype eco:eucalyptus-pulvigera ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:anchoredAtNexus nexus:kariwon_currawang ;
+    civics:anchoredAtPlace place:kariwon_currawang ;
+    civics:lat "-36.9800"^^xsd:decimal ;
+    civics:lon "148.8500"^^xsd:decimal ;
+    civics:elevationM "858.1"^^xsd:decimal ;
+    civics:iovrProfile "monaro_montane_woodland_glaucous_juvenile_crown" ;
+    civics:instCount "4"^^xsd:integer ;
+    civics:pgaMotor "[1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" .
+
+<https://history.civics.au/aref/inst_epulvigera_cooma_michelago_woodland> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_epulvigera_cooma_michelago_woodland" ;
+    rdfs:label "Eucalyptus pulvigera Woodland Batch at Cooma (Kuma, 792.7 m) & Michelago (695.9 m)"@en ;
+    civics:bindsArchetype eco:eucalyptus-pulvigera ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/canberra_monaro_real_dem_v1> ;
+    civics:lat "-36.2353"^^xsd:decimal ;
+    civics:lon "149.1264"^^xsd:decimal ;
+    civics:elevationM "792.7"^^xsd:decimal ;
+    civics:iovrProfile "cooma_monaro_gardens_of_armida_stand" ;
+    civics:instCount "2"^^xsd:integer ;
+    civics:pgaMotor "[0.953717, 0.0, 0.300706, 0.0, 0.0, 0.0, 0.0, 0.0]" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" .
+
+<https://history.civics.au/aref/inst_epauciflora_kosciuszko_treeline_batch> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_epauciflora_kosciuszko_treeline_batch" ;
+    rdfs:label "Eucalyptus pauciflora Treeline INST Batch at Mt Kosciuszko (2,226 m) / Snowy Gorge / Pass Britannia"@en ;
+    civics:bindsArchetype eco:eucalyptus-pauciflora ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:anchoredAtNexus nexus:pass_britannia ;
+    civics:anchoredAtPlace place:pass_britannia ;
+    civics:lat "-36.4559"^^xsd:decimal ;
+    civics:lon "148.2636"^^xsd:decimal ;
+    civics:elevationM "2226.0"^^xsd:decimal ;
+    civics:iovrProfile "subalpine_treeline_wind_sculpted_snow_gum" ;
+    civics:instCount "3"^^xsd:integer ;
+    civics:pgaMotor "[0.987688, 0.0, 0.156434, 0.0, 0.0, 121.48567, 0.0, 19.241439]" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" .
+
+<https://history.civics.au/aref/inst_epauciflora_namadgi_bimberi_treeline> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_epauciflora_namadgi_bimberi_treeline" ;
+    rdfs:label "Eucalyptus pauciflora Treeline Instance at Namadgi / Mt Bimberi (1,893.5 m DEM)"@en ;
+    civics:bindsArchetype eco:eucalyptus-pauciflora ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/canberra_monaro_real_dem_v1> ;
+    civics:anchoredAtNexus nexus:limestone_kembery ;
+    civics:lat "-35.6608"^^xsd:decimal ;
+    civics:lon "148.7903"^^xsd:decimal ;
+    civics:elevationM "1893.5"^^xsd:decimal ;
+    civics:iovrProfile "namadgi_bimberi_subalpine_ridge" ;
+    civics:pgaMotor "[0.898794, 0.0, -0.438371, 0.0, 0.0, 62.915583, 0.0, -30.685977]" ;
+    civics:icipFlag "references_first_peoples_history" .
+
+<https://history.civics.au/aref/inst_bilgalera_whaling_cottage_1842> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_bilgalera_whaling_cottage_1842" ;
+    rdfs:label "Oswald Brierly 1842 Whaling Cottage & Tryworks at Bilgalera / Twofold Bay (0 m DEM)"@en ;
+    civics:bindsArchetype poiesis:bilgalera-whaling-cottage-1842 ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/twofold_bay_real_dem_v1> ;
+    civics:anchoredAtNexus nexus:twofold_bay_bilgalera ;
+    civics:anchoredAtPlace place:twofold_bay_bilgalera ;
+    civics:lat "-37.1000"^^xsd:decimal ;
+    civics:lon "149.9000"^^xsd:decimal ;
+    civics:elevationM "0.0"^^xsd:decimal ;
+    civics:iovrProfile "coastal_weatherboard_cottage_stone_tryworks_and_slipway" ;
+    civics:pgaMotor "[0.573576, 0.0, 0.819152, 0.0, 0.0, -0.430182, 0.0, -0.614364]" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" .
+
+<https://history.civics.au/aref/inst_omeo_log_gaol_1858> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_omeo_log_gaol_1858" ;
+    rdfs:label "Historic 1858 Omeo Log Gaol at Lake Omeo (699.7 m DEM)"@en ;
+    civics:bindsArchetype poiesis:omeo-log-gaol-1858 ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:anchoredAtNexus nexus:lake_omeo ;
+    civics:anchoredAtPlace place:lake_omeo ;
+    civics:lat "-36.955242"^^xsd:decimal ;
+    civics:lon "147.703423"^^xsd:decimal ;
+    civics:elevationM "699.7"^^xsd:decimal ;
+    civics:iovrProfile "squared_hardwood_log_lockup_shingle_roof_iron_grille" ;
+    civics:pgaMotor "[0.991445, 0.0, -0.130526, 0.0, -9.70615, 0.0, 4.773943, 0.0]" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" .
+
+<https://history.civics.au/aref/inst_pocket_watch_pass_britannia_mutong_offset> a civics:ArefInstanceBinding ;
+    dcterms:identifier "inst_pocket_watch_pass_britannia_mutong_offset" ;
+    rdfs:label "Lhotsky 1834 Brass Pocket Watch at Pass Britannia / Mutong 92.53 km Discrepancy Waypoint"@en ;
+    civics:bindsArchetype poiesis:lhotsky-brass-pocket-watch-1834 ;
+    civics:usesTerrainDem <https://history.civics.au/terrain/real_dem_v1> ;
+    civics:anchoredAtNexus nexus:pass_britannia ;
+    civics:anchoredAtPlace place:pass_britannia ;
+    civics:lat "-36.5350"^^xsd:decimal ;
+    civics:lon "148.2900"^^xsd:decimal ;
+    civics:elevationM "1681.6"^^xsd:decimal ;
+    civics:iovrProfile "chronometric_bearing_drift_calibration_instrument" ;
+    civics:pgaMotor "[0.996345, 0.0, 0.085417, 0.0, -0.16582, -0.572899, -0.114577, -0.049115]" ;
+    civics:deadReckoningOffsetKm "92.53"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+# 7.4 Story, Scene, Track & Nexus AREF Bindings
+
+story:beyond_the_limits_1834_1866
+    civics:usesConstituencyManifest <https://history.civics.au/exhibit/beyond_the_limits/constituency_aref_v2> ;
+    civics:usesLibraryAsset "qualia://poiesis/lhotsky-1834-cart" ,
+        "qualia://poiesis/monaro-slab-hut-1834" ,
+        "qualia://eco-intent/eucalyptus-pulvigera" ,
+        "qualia://eco-intent/eucalyptus-pauciflora" ,
+        "qualia://poiesis/omeo-log-gaol-1858" ,
+        "qualia://poiesis/lhotsky-brass-pocket-watch-1834" .
+
+story:twofold_bay_bourke_border_1829_1850
+    civics:usesConstituencyManifest <https://history.civics.au/exhibit/beyond_the_limits/constituency_aref_v2> ;
+    civics:usesLibraryAsset "qualia://poiesis/bilgalera-whaling-cottage-1842" ,
+        "qualia://poiesis/monaro-slab-hut-1834" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_bilgalera_whaling_cottage_1842> .
+
+story:bundian_way_chains_of_ponds
+    civics:usesConstituencyManifest <https://history.civics.au/exhibit/beyond_the_limits/constituency_aref_v2> ;
+    civics:usesLibraryAsset "qualia://eco-intent/eucalyptus-pulvigera" ,
+        "qualia://eco-intent/eucalyptus-pauciflora" ,
+        "qualia://poiesis/bilgalera-whaling-cottage-1842" ,
+        "qualia://poiesis/omeo-log-gaol-1858" .
+
+scene:btl_06_kuma_mutong
+    civics:usesLibraryAsset "qualia://poiesis/lhotsky-1834-cart" ,
+        "qualia://poiesis/lhotsky-brass-pocket-watch-1834" ,
+        "qualia://eco-intent/eucalyptus-pulvigera" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_cart_mutong_waypoint_1834> ,
+        <https://history.civics.au/aref/inst_pocket_watch_pass_britannia_mutong_offset> .
+
+scene:btl_07_kariwon_currawang
+    civics:usesLibraryAsset "qualia://poiesis/lhotsky-1834-cart" ,
+        "qualia://poiesis/monaro-slab-hut-1834" ,
+        "qualia://eco-intent/eucalyptus-pulvigera" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_cart_kariwon_camp_1834> ,
+        <https://history.civics.au/aref/inst_slab_hut_kariwon_station_1834> ,
+        <https://history.civics.au/aref/inst_epulvigera_kariwon_woodland_batch> .
+
+scene:btl_08_pass_britannia_fork
+    civics:usesLibraryAsset "qualia://eco-intent/eucalyptus-pauciflora" ,
+        "qualia://poiesis/lhotsky-brass-pocket-watch-1834" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_epauciflora_kosciuszko_treeline_batch> ,
+        <https://history.civics.au/aref/inst_pocket_watch_pass_britannia_mutong_offset> .
+
+track:btl_track_a_lhotsky
+    civics:usesLibraryAsset "qualia://poiesis/lhotsky-1834-cart" ,
+        "qualia://poiesis/lhotsky-brass-pocket-watch-1834" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_cart_mutong_waypoint_1834> ,
+        <https://history.civics.au/aref/inst_pocket_watch_pass_britannia_mutong_offset> .
+
+track:btl_track_b_mcfarlane
+    civics:usesLibraryAsset "qualia://poiesis/monaro-slab-hut-1834" ,
+        "qualia://poiesis/omeo-log-gaol-1858" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_slab_hut_kariwon_station_1834> ,
+        <https://history.civics.au/aref/inst_omeo_log_gaol_1858> .
+
+scene:btl_13_civics_convergence
+    civics:usesLibraryAsset "qualia://poiesis/bilgalera-whaling-cottage-1842" ,
+        "qualia://poiesis/omeo-log-gaol-1858" ;
+    civics:usesArefBinding <https://history.civics.au/aref/inst_bilgalera_whaling_cottage_1842> ,
+        <https://history.civics.au/aref/inst_omeo_log_gaol_1858> .
+
+# 7.5 Fail-Closed ICIP / TK-BC Custody Preservation on Protected Dossiers
+
+dossier:menero_women_song_icip a civics:ProcessedDossier , civics:IcipProtectedDossier ;
+    dcterms:identifier "lhotsky_1834_menero_women_song_icip" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" ;
+    civics:tkBcCustodyStatus "fail_closed_pending_custodian_approval" ;
+    civics:defaultProtectedVisualMode "Symbolic_Origami_Silhouette" ;
+    civics:protectedAudioMutedUntilCustodianApproval true .
+
+dossier:bundian_way_ecology a civics:ProcessedDossier , civics:IcipProtectedDossier ;
+    dcterms:identifier "bundian_way_and_chains_of_ponds_ecology" ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" ;
+    civics:icipGateMode "fail_closed_custodian_review_required" ;
+    civics:tkBcCustodyStatus "fail_closed_pending_custodian_approval" ;
+    civics:defaultProtectedVisualMode "Symbolic_Origami_Silhouette" ;
+    civics:protectedAudioMutedUntilCustodianApproval true .

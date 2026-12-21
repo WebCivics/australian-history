@@ -1,0 +1,45 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix bio:      <https://ns.webcivics.net/bio#> .
+@prefix episteme: <https://ns.webcivics.net/plenum/episteme#> .
+@prefix civics:   <https://history.civics.au/ns#> .
+
+civics:EpistemicClaimShape a sh:NodeShape ;
+    sh:targetClass civics:EpistemicClaim ;
+    sh:property [
+        sh:path dcterms:source ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path civics:epistemicModality ;
+        sh:in ( episteme:Empirical episteme:Inferential episteme:CulturalTradition episteme:Allegorical episteme:Hypothetical episteme:Fictional ) ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path civics:witnessLocator ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path civics:belief ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path civics:disbelief ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path civics:uncertainty ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 0.0 ;
+        sh:maxInclusive 1.0 ;
+        sh:minCount 1 ;
+    ] .

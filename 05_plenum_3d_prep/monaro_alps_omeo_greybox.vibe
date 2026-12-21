@@ -1,0 +1,121 @@
+requires [capability("capability.invoke")];
+
+// WP-03: Monaro - Australian Alps - Omeo - Twofold Bay Hero Corridor Greybox
+// Geodetic origin: Snowy-Omeo divide / Lake Omeo (Margongono) [-36.9552, 147.7034]
+
+let sculpted = capability.invoke("hypermedia.geodesy.sculpt_terrain", {
+  tile_resolution: 64,
+  cell_spacing_m: 100.0,
+  origin_m: [0.0, 0.0, 0.0],
+  base_height_m: 720.0,
+  strokes: [
+    // Alpine Main Range / Mt Kosciuszko (Targangal) primary massif (NW)
+    { op: "raise", x: 1500.0, y: 1200.0, radius: 1900.0, strength: 1480.0, falloff: "gaussian" },
+    // Rams Head / The Pilot secondary alpine ridge
+    { op: "raise", x: 2400.0, y: 1600.0, radius: 1400.0, strength: 920.0, falloff: "smoothstep" },
+    // Cobberas / Snowy-Omeo divide spur
+    { op: "raise", x: 1200.0, y: 2600.0, radius: 1100.0, strength: 580.0, falloff: "smoothstep" },
+    // Upper Snowy River gorge incision
+    { op: "lower", x: 3800.0, y: 2600.0, radius: 1300.0, strength: 340.0, falloff: "gaussian" },
+    // Lower Snowy River gorge / McKillops Bridge cut
+    { op: "lower", x: 4400.0, y: 4000.0, radius: 1200.0, strength: 290.0, falloff: "gaussian" },
+    // Lake Omeo (Margongono) endorheic basin depression
+    { op: "lower", x: 1700.0, y: 4600.0, radius: 1050.0, strength: 110.0, falloff: "plateau" },
+    // Walkable Monaro-Omeo pass corridor toward Kariwon / Twofold Bay
+    { op: "flatten", x: 3200.0, y: 4800.0, radius: 1100.0, strength: 0.7, falloff: "smoothstep", target_height: 725.0 },
+    // Watershed hydraulic shaping
+    { op: "hydraulic", x: 2600.0, y: 2400.0, radius: 1600.0, strength: 35.0, falloff: "smoothstep" }
+  ],
+  width: 512,
+  height: 512
+});
+
+// Model Lake Omeo standing water and August 1834 alpine winter snowline (~1350 m ASL)
+let hydro = capability.invoke("hypermedia.manifold.accumulate_snow_lakes", {
+  heightfield: sculpted.heightfield,
+  snow: {
+    snow_line_m: 1350.0,
+    snowfall_m: 2.5,
+    melt_m: 0.25,
+    talus_deg: 36.0,
+    steps: 6
+  },
+  lake_floor_m: 690.0,
+  lake_iterations: 48,
+  shore_width_m: 200.0
+});
+
+// Seal Matter-64 (.m64) STRATA container anchored at Snowy-Omeo divide
+let m64_strata = capability.invoke("hypermedia.geodesy.compile_m64", {
+  origin_lat_lon: [-36.9552, 147.7034],
+  heightfield: hydro.heightfield,
+  record_mode: "strata"
+});
+
+// Verify per-record CRC-32C integrity of the sealed .m64 container
+let m64_check = capability.invoke("hypermedia.geodesy.verify_m64", {
+  m64: m64_strata
+});
+
+// Coarse navigation sector (16x16 @ 400m = same 6400m x 6400m corridor) to fit ZeroHeapNavMesh 128-polygon arena
+let nav_sector = capability.invoke("hypermedia.geodesy.sculpt_terrain", {
+  tile_resolution: 16,
+  cell_spacing_m: 400.0,
+  origin_m: [0.0, 0.0, 0.0],
+  base_height_m: 720.0,
+  strokes: [
+    { op: "raise", x: 1500.0, y: 1200.0, radius: 1900.0, strength: 1480.0, falloff: "gaussian" },
+    { op: "raise", x: 2400.0, y: 1600.0, radius: 1400.0, strength: 920.0, falloff: "smoothstep" },
+    { op: "raise", x: 1200.0, y: 2600.0, radius: 1100.0, strength: 580.0, falloff: "smoothstep" },
+    { op: "lower", x: 3800.0, y: 2600.0, radius: 1300.0, strength: 340.0, falloff: "gaussian" },
+    { op: "lower", x: 4400.0, y: 4000.0, radius: 1200.0, strength: 290.0, falloff: "gaussian" },
+    { op: "lower", x: 1700.0, y: 4600.0, radius: 1050.0, strength: 110.0, falloff: "plateau" },
+    { op: "flatten", x: 3200.0, y: 4800.0, radius: 1100.0, strength: 0.7, falloff: "smoothstep", target_height: 725.0 },
+    { op: "hydraulic", x: 2600.0, y: 2400.0, radius: 1600.0, strength: 35.0, falloff: "smoothstep" }
+  ],
+  width: 128,
+  height: 128
+});
+
+// Build walkable 2.5D open-world navigation polygons across the Monaro-Omeo pass
+let nav = capability.invoke("hypermedia.kinetics.build_navmesh", {
+  mode: "terrain_25d",
+  source: nav_sector.heightfield,
+  agent_radius_m: 1.5,
+  max_slope_deg: 35.0,
+  step_height_m: 10.0
+});
+
+// Anchor geodetic coordinates for Lake Omeo, Kariwon, and Twofold Bay
+let anchor_lake_omeo = capability.invoke("hypermedia.locus.transcode_geospatial_vector", {
+  lon: 147.703423,
+  lat: -36.955242,
+  zoom: 12
+});
+
+let anchor_kariwon = capability.invoke("hypermedia.locus.transcode_geospatial_vector", {
+  lon: 148.85,
+  lat: -36.98,
+  zoom: 12
+});
+
+let anchor_twofold_bay = capability.invoke("hypermedia.locus.transcode_geospatial_vector", {
+  lon: 149.9,
+  lat: -37.08,
+  zoom: 12
+});
+
+// Encode shaded hypsometric relief preview to PNG
+let relief_png = capability.invoke("hypermedia.radiance.encode_rgba_png", {
+  image: sculpted.relief_rgba
+});
+
+let mut asset = {
+  files: [
+    { key: "monaro_alps_omeo.m64", resource: m64_strata },
+    { key: "monaro_alps_omeo_relief.png", resource: relief_png },
+    { key: "lake_omeo_anchor.wkb", resource: anchor_lake_omeo.wkb_resource },
+    { key: "kariwon_anchor.wkb", resource: anchor_kariwon.wkb_resource },
+    { key: "twofold_bay_anchor.wkb", resource: anchor_twofold_bay.wkb_resource }
+  ]
+};

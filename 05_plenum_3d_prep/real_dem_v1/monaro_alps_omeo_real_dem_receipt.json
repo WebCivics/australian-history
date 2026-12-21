@@ -1,0 +1,221 @@
+{
+  "binary": {
+    "binary_drift_detected": false,
+    "cargo_pkg_version": "0.1.0",
+    "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+    "current_exe": "C:\\Users\\Hp\\AppData\\Local\\Programs\\Webizen AI Synth\\synth.exe",
+    "current_exe_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+    "drift_advice": null,
+    "enabled_features": [
+      "holographic-10d-v2",
+      "cc-by-nc-nd-4.0",
+      "preview",
+      "native-ui"
+    ],
+    "license": "CC-BY-NC-ND-4.0",
+    "product": "Webizen AI Synth",
+    "release_version": "0.0.41.32",
+    "schema": "synth.build-identity/v1",
+    "sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+    "sibling_synth_exe_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+    "sibling_synth_mcp_exe_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f"
+  },
+  "catalog": {
+    "count": 1186,
+    "sha256": "f3a3b49543cf2d253b981742432e94f7e934d4831dc03a961d3158df08870813"
+  },
+  "execution_host": "synth.production",
+  "gpu_runtime_profile": {
+    "cuda_runtime": {
+      "active_inference_mode": "portable",
+      "compiled_with_cuda": true,
+      "coopmat_available": true,
+      "cuda_path": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+      "driver_available": true,
+      "forge_cuda_ready": true,
+      "rt_cores_available": true
+    },
+    "enumerated_adapters": [
+      {
+        "backend": "vulkan",
+        "device_id": "0x2d58",
+        "device_type": "DiscreteGpu",
+        "driver": "NVIDIA",
+        "index": 0,
+        "is_discrete": true,
+        "is_integrated": false,
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "role": "primary-discrete",
+        "vendor_id": "0x10de"
+      },
+      {
+        "backend": "vulkan",
+        "device_id": "0xa788",
+        "device_type": "IntegratedGpu",
+        "driver": "Intel Corporation",
+        "index": 1,
+        "is_discrete": false,
+        "is_integrated": true,
+        "name": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+        "role": "secondary",
+        "vendor_id": "0x8086"
+      }
+    ],
+    "execution_tier": "local-native-gpu-standalone",
+    "gpu_selection_config": {
+      "adapter_name_filter": null,
+      "backend": "vulkan",
+      "preference": "discrete-only",
+      "reject_igpu": true,
+      "schema": "synth.gpu-selection-config/v1"
+    },
+    "holographic_10d_pipeline": {
+      "klod_tiers_supported": [
+        "KLOD0",
+        "KLOD1",
+        "KLOD2",
+        "KLOD3"
+      ],
+      "max_raymarch_steps": 32,
+      "proxy_lens_triangles": 12
+    },
+    "schema": "synth.runtime-gpu-profile/v1",
+    "selected_gpu_backend": "vulkan",
+    "supported_backends": [
+      "vulkan",
+      "cuda",
+      "dx12",
+      "metal",
+      "gl",
+      "webgpu-wasm",
+      "webgl2-wasm",
+      "cpu"
+    ],
+    "supported_preferences": [
+      "discrete-only",
+      "discrete",
+      "integrated",
+      "name:<adapter>"
+    ],
+    "webizen_desktop_probe": {
+      "delegation_active": false,
+      "port_4242_ws_online": false,
+      "port_8080_http_online": false
+    }
+  },
+  "handle_lifetime": "one source evaluation; only encoded resources in this receipt are durable",
+  "hmc": {
+    "bytes": 1637411,
+    "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\monaro_alps_omeo_real_dem.hmc",
+    "sha256": "f5cb1ba166d0f70f8531a9c7d8c83cbe30d43cfe76ef5427f34b5fa74a8d6bea"
+  },
+  "inputs": [
+    {
+      "bytes": 697686,
+      "key": "real_dem_relief_src",
+      "kind": "png",
+      "path": "\\\\?\\C:\\github\\australian-history\\05_plenum_3d_prep\\dem_tiles\\monaro_alps_omeo_real_dem_source.png",
+      "sha256": "c4cc5bdc8681b7e2cdf45473ff31a1d668a8fd95636a43062feefd337a2341d5"
+    }
+  ],
+  "limits": {
+    "accounting_scope": "per-revision logical component allowances; overlapping candidates and clones are not a process-peak or allocator bound",
+    "asset_work_units": 2000000000,
+    "combined_logical_budget_bytes": 2191523840,
+    "effective_asset_work_units": 1999841040,
+    "effective_host_bytes": 2142396928,
+    "evaluation_steps": 158960,
+    "evaluation_workspace_bytes": 44040192,
+    "package_bytes": 2415919104,
+    "resource_bytes": 134217728,
+    "source_available_bytes": 16771765,
+    "source_bytes": 39740,
+    "source_reservation_bytes": 5086720,
+    "source_reservation_kind": "conservative logical estimate, not an allocator bound",
+    "source_work_units": 158960,
+    "standalone_wire_bytes": 4194304,
+    "total_resource_bytes": 2147483648
+  },
+  "native_reviews": [],
+  "presentation_path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\previews\\monaro_alps_omeo_real_dem_present.html",
+  "producer": {
+    "id": "files",
+    "version": "2"
+  },
+  "quality_profile": "production16",
+  "requested_reviews": [],
+  "resources": [
+    {
+      "bytes": 21,
+      "key": "kariwon_anchor.wkb",
+      "kind": "wkb",
+      "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\wp03_real_dem_v1_export\\kariwon_anchor.wkb",
+      "sha256": "d6b79b01ee3c1a07589ce31717a9cf260ca259319c4628c21e129ac6071a449f"
+    },
+    {
+      "bytes": 21,
+      "key": "kosciuszko_anchor.wkb",
+      "kind": "wkb",
+      "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\wp03_real_dem_v1_export\\kosciuszko_anchor.wkb",
+      "sha256": "8ec700b85b0106fd2f3cb1ff636076575b11b552258291315d9a86b1f84b6280"
+    },
+    {
+      "bytes": 21,
+      "key": "lake_omeo_anchor.wkb",
+      "kind": "wkb",
+      "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\wp03_real_dem_v1_export\\lake_omeo_anchor.wkb",
+      "sha256": "4dbdd44b5ff47a80e4e59e794bc5cf6b8a8d1532f305ac86bcd3919eefd24a76"
+    },
+    {
+      "bytes": 262400,
+      "key": "monaro_alps_omeo_real_dem.m64",
+      "kind": "m64",
+      "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\wp03_real_dem_v1_export\\monaro_alps_omeo_real_dem.m64",
+      "sha256": "13fe9781c2f44623fcd62b1a3a11171ab517c4610a41086e42d74159f3d9018f"
+    },
+    {
+      "bytes": 601520,
+      "key": "monaro_alps_omeo_real_dem_relief.png",
+      "kind": "png",
+      "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\wp03_real_dem_v1_export\\monaro_alps_omeo_real_dem_relief.png",
+      "sha256": "cf2729c97c3c8bdcc41520e5a3c89a3d96b6e64198e66f96b586cd74d635fbe6"
+    },
+    {
+      "bytes": 21,
+      "key": "twofold_bay_anchor.wkb",
+      "kind": "wkb",
+      "path": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts\\wp03_real_dem_v1_export\\twofold_bay_anchor.wkb",
+      "sha256": "f3e711bd38e956c2416d97fe6e265b1ca24a329d34e61f4bfaa8348c20a46aed"
+    }
+  ],
+  "review_status": "not_requested",
+  "schema": "synth.production-receipt/v1",
+  "session_slot": {
+    "agent_id": "agent-pid-22808",
+    "created_at_epoch_s": 1797839697,
+    "last_active_epoch_s": 1797839697,
+    "lease_expires_epoch_s": 1797839877,
+    "pid": 22808,
+    "project_root": null,
+    "quality_profile": "production16",
+    "reserved_ram_mib": 2048,
+    "reserved_vram_mib": 512,
+    "session_id": "sess-22808-1797839697",
+    "status": "active"
+  },
+  "source_sha256": "fd9b4b8a2767bc7e2b4f5f7bc56fd93179d51e2ac0554b625527e5b71dcae763",
+  "strict_replay_verified": true,
+  "visual_acceptance": "pending inspection",
+  "workspace_run": {
+    "artifacts_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\artifacts",
+    "previews_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\previews",
+    "project": "australian-history-openworld",
+    "project_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld",
+    "receipts_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\receipts",
+    "run_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final",
+    "run_id": "wp03-real-dem-v1-final",
+    "scratch_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\runs\\wp03-real-dem-v1-final\\scratch",
+    "staged_dir": "\\\\?\\C:\\synth-output\\projects\\australian-history-openworld\\staged",
+    "workspace_root": "\\\\?\\C:\\synth-output"
+  }
+}

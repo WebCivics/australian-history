@@ -1,0 +1,243 @@
+{
+  "binary": {
+    "binary_drift_detected": false,
+    "cargo_pkg_version": "0.1.0",
+    "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+    "current_exe": "C:\\Users\\Hp\\AppData\\Local\\Programs\\Webizen AI Synth\\synth.exe",
+    "current_exe_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+    "drift_advice": null,
+    "enabled_features": [
+      "holographic-10d-v2",
+      "cc-by-nc-nd-4.0",
+      "preview",
+      "native-ui"
+    ],
+    "license": "CC-BY-NC-ND-4.0",
+    "product": "Webizen AI Synth",
+    "release_version": "0.0.41.32",
+    "schema": "synth.build-identity/v1",
+    "sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+    "sibling_synth_exe_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+    "sibling_synth_mcp_exe_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f"
+  },
+  "catalog": {
+    "count": 1186,
+    "sha256": "f3a3b49543cf2d253b981742432e94f7e934d4831dc03a961d3158df08870813"
+  },
+  "execution_host": "synth.production",
+  "gpu_runtime_profile": {
+    "cuda_runtime": {
+      "active_inference_mode": "portable",
+      "compiled_with_cuda": true,
+      "coopmat_available": true,
+      "cuda_path": "C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.5",
+      "driver_available": true,
+      "forge_cuda_ready": true,
+      "rt_cores_available": true
+    },
+    "enumerated_adapters": [
+      {
+        "backend": "vulkan",
+        "device_id": "0x2d58",
+        "device_type": "DiscreteGpu",
+        "driver": "NVIDIA",
+        "index": 0,
+        "is_discrete": true,
+        "is_integrated": false,
+        "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "role": "primary-discrete",
+        "vendor_id": "0x10de"
+      },
+      {
+        "backend": "vulkan",
+        "device_id": "0xa788",
+        "device_type": "IntegratedGpu",
+        "driver": "Intel Corporation",
+        "index": 1,
+        "is_discrete": false,
+        "is_integrated": true,
+        "name": "Intel(R) RaptorLake-S Mobile Graphics Controller",
+        "role": "secondary",
+        "vendor_id": "0x8086"
+      }
+    ],
+    "execution_tier": "local-native-gpu-standalone",
+    "gpu_selection_config": {
+      "adapter_name_filter": null,
+      "backend": "vulkan",
+      "preference": "discrete-only",
+      "reject_igpu": true,
+      "schema": "synth.gpu-selection-config/v1"
+    },
+    "holographic_10d_pipeline": {
+      "klod_tiers_supported": [
+        "KLOD0",
+        "KLOD1",
+        "KLOD2",
+        "KLOD3"
+      ],
+      "max_raymarch_steps": 32,
+      "proxy_lens_triangles": 12
+    },
+    "schema": "synth.runtime-gpu-profile/v1",
+    "selected_gpu_backend": "vulkan",
+    "supported_backends": [
+      "vulkan",
+      "cuda",
+      "dx12",
+      "metal",
+      "gl",
+      "webgpu-wasm",
+      "webgl2-wasm",
+      "cpu"
+    ],
+    "supported_preferences": [
+      "discrete-only",
+      "discrete",
+      "integrated",
+      "name:<adapter>"
+    ],
+    "webizen_desktop_probe": {
+      "delegation_active": false,
+      "port_4242_ws_online": false,
+      "port_8080_http_online": false
+    }
+  },
+  "handle_lifetime": "one source evaluation; only encoded resources in this receipt are durable",
+  "hmc": {
+    "bytes": 7854376,
+    "path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1.hmc",
+    "sha256": "18099e3e2ed941c0edcdeeef13fe75fef02e5c5b0b03f0ee25235bc4f3d142f1"
+  },
+  "inputs": [
+    {
+      "bytes": 922624,
+      "key": "lhotsky_1834_cart",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\poiesis\\lhotsky-1834-cart\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_1834_cart_pbr_v1-archetype.10d",
+      "sha256": "e8fab9c8914b2e0fa9c4c0c1b90873cb939553e71f662e74f328673737a16007"
+    },
+    {
+      "bytes": 920896,
+      "key": "monaro_slab_hut_1834",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\sealed_pbr_v2_10d\\monaro_slab_hut_pbr_v1-archetype.10d",
+      "sha256": "2ec8bc62847f1f6b473d7292363dc9e117aa8dfbb57f80930e26b5c66d75bc0f"
+    },
+    {
+      "bytes": 1455360,
+      "key": "eucalyptus_pulvigera",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\eco-intent\\eucalyptus-pulvigera\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pulvigera_pbr_v1-archetype.10d",
+      "sha256": "33279f960f81fe4d2f1b25c5e5df0f085b568db79a753160aa80141799884d2a"
+    },
+    {
+      "bytes": 1419072,
+      "key": "eucalyptus_pauciflora",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pauciflora_pbr_v1-archetype.10d",
+      "sha256": "c5ebf43061ac0fd5bff7f4ded97da0f0812a44b32e1381f9cf0690265e8c3380"
+    },
+    {
+      "bytes": 903744,
+      "key": "bilgalera_whaling_cottage_1842",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\poiesis\\bilgalera-whaling-cottage-1842\\colab_v1\\sealed_pbr_v2_10d\\bilgalera_whaling_cottage_1842_pbr_v1-archetype.10d",
+      "sha256": "c27e6a67c8b9caafb5e171f1fda3886ed75927ed01530daa4940b352bb926790"
+    },
+    {
+      "bytes": 942656,
+      "key": "omeo_log_gaol_1858",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\poiesis\\omeo-log-gaol-1858\\colab_v1\\sealed_pbr_v2_10d\\omeo_log_gaol_1858_pbr_v1-archetype.10d",
+      "sha256": "3abb778eae14176403a0228beee2baef4b0270dc32b8a6ba5050851a09934d05"
+    },
+    {
+      "bytes": 870912,
+      "key": "lhotsky_brass_pocket_watch_1834",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\github\\poiesis\\lhotsky-brass-pocket-watch-1834\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_brass_pocket_watch_1834_pbr_v1-archetype.10d",
+      "sha256": "e6207a6060b7e621ebb1c2d17a4ccbc4557af8961ef67dc61ae5c6855ef517d2"
+    }
+  ],
+  "limits": {
+    "accounting_scope": "per-revision logical component allowances; overlapping candidates and clones are not a process-peak or allocator bound",
+    "asset_work_units": 8000000000,
+    "combined_logical_budget_bytes": 4339007488,
+    "effective_asset_work_units": 7999889604,
+    "effective_host_bytes": 4291434624,
+    "evaluation_steps": 110396,
+    "evaluation_workspace_bytes": 44040192,
+    "package_bytes": 4831838208,
+    "resource_bytes": 536870912,
+    "source_available_bytes": 33496344,
+    "source_bytes": 27599,
+    "source_reservation_bytes": 3532672,
+    "source_reservation_kind": "conservative logical estimate, not an allocator bound",
+    "source_work_units": 110396,
+    "standalone_wire_bytes": 4194304,
+    "total_resource_bytes": 4294967296
+  },
+  "native_reviews": [],
+  "presentation_path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1.html",
+  "producer": {
+    "id": "files",
+    "version": "2"
+  },
+  "quality_profile": "exhibit",
+  "requested_reviews": [
+    {
+      "path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1_export-review-0",
+      "resource": "exhibit_01_world.10d",
+      "status": "pending"
+    }
+  ],
+  "resources": [
+    {
+      "bytes": 30848,
+      "key": "exhibit_01_constituency_assembly.10d",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1_export\\exhibit_01_constituency_assembly.10d",
+      "sha256": "21147a73de602c51e0db4d834c40e27131ec5956933379c2aa335986a7e97af9"
+    },
+    {
+      "bytes": 174592,
+      "key": "exhibit_01_world.10d",
+      "kind": "10d",
+      "path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1_export\\exhibit_01_world.10d",
+      "sha256": "40235c8a898c3562f808a657f9feb88f7795093b5fd3e1875851d942be63e96e"
+    },
+    {
+      "bytes": 93053,
+      "key": "exhibit_01_world_blueprint.svg",
+      "kind": "svg",
+      "path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1_export\\exhibit_01_world_blueprint.svg",
+      "sha256": "116e05768a7551ed42eb6e24f17b1022a48970a1d804f19c31f9a14f3fa4f264"
+    },
+    {
+      "bytes": 24042,
+      "key": "exhibit_01_world_turntable.png",
+      "kind": "png",
+      "path": "\\\\?\\C:\\synth-output\\exhibit_01_beyond_the_limits_v1_export\\exhibit_01_world_turntable.png",
+      "sha256": "f210241fe3581b181a498563a47138bd16a4c1f665fa87c72babaff612287c8f"
+    }
+  ],
+  "review_status": "pending",
+  "schema": "synth.production-receipt/v1",
+  "session_slot": {
+    "agent_id": "agent-pid-22808",
+    "created_at_epoch_s": 1797851315,
+    "last_active_epoch_s": 1797851315,
+    "lease_expires_epoch_s": 1797851495,
+    "pid": 22808,
+    "project_root": null,
+    "quality_profile": "exhibit",
+    "reserved_ram_mib": 2048,
+    "reserved_vram_mib": 512,
+    "session_id": "sess-22808-1797851315",
+    "status": "active"
+  },
+  "source_sha256": "6cb44e82532c65df511f83e8cd682c8d7674b4cf7e645ceb04bcc77185965866",
+  "strict_replay_verified": true,
+  "visual_acceptance": "pending inspection"
+}

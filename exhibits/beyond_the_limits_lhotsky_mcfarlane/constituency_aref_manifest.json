@@ -1,0 +1,1406 @@
+{
+  "schema": "synth.two-tier-constituency-manifest/v1",
+  "exhibit_id": "urn:civics:history:exhibit:beyond-the-limits-lhotsky-mcfarlane",
+  "title": "Exhibit 01: Beyond the Limits — Dr. John Lhotsky, James McFarlane & Omeo (1834–1866)",
+  "author": "Timothy Charles Holborn",
+  "copyright": "Copyright (c) 2026 Timothy Charles Holborn",
+  "spdx_license": "CC-BY-NC-ND-4.0",
+  "permissive_commons_target": "https://github.com/mediaprophet/license",
+  "permissive_commons_policy": "PC-PAYDOWN-1.0",
+  "human_rights_governance": {
+    "agreement_basis": "Permissive Commons (PC-PAYDOWN-1.0) and UDHR Article 27(2) / ICESCR Article 15(1)(c)",
+    "moral_rights_protected": true,
+    "human_agency_custody": "natural_person_author_stewardship"
+  },
+  "invariants": {
+    "no_ascii_policy": true,
+    "text_encoding": "UTF-8",
+    "binary_semantic_format": "CBOR-LD (CBLD)",
+    "prolog_sentinel_mib": 42,
+    "holographic_10d_v2_required": true,
+    "holographic_field_kind": "0x0306 (HOLO)",
+    "two_tier_constituency": [
+      "AREF (0x0301)",
+      "IOVR (0x0302)",
+      "INST (0x0303)"
+    ],
+    "photosensitive_flash_hz_max": 2.5
+  },
+  "coordinate_frames": {
+    "geodetic_crs": "EPSG:7844 (GDA2020) / WGS84",
+    "local_meter_axes": "+X = East (m), +Y = Up / Elevation ASL (m), +Z = South (m, -Z = North)",
+    "pga_motor_layout": "[s, e23, e31, e12, e01, e02, e03, e0123] (3D PGA G_{3,0,1} unit motor per qualia_core_db::container_10d::archetype_ref_section::InstanceOverrideHeader)"
+  },
+  "icip_tk_bc_governance": {
+    "mode": "fail_closed",
+    "natural_person_shape": "bio:NaturalPersonShape",
+    "human_belonging_continuum": "qctx:HumanBelongingContinuum",
+    "default_protected_visual_mode": "Symbolic_Origami_Silhouette",
+    "protected_audio_muted_until_custodian_approval": true,
+    "flagged_dossiers": [
+      {
+        "id": "lhotsky_1834_menero_women_song_icip",
+        "dossier_id": "did:q42:history.civics.au:lhotsky_1834_menero_women_song_icip",
+        "registry_iri": "https://history.civics.au/dossier/menero_women_song_icip",
+        "source_markdown": "C:\\github\\australian-history\\02_staging_extracted\\dossiers\\lhotsky_1834_menero_women_song_icip_processed.md",
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "tk_bc_custody_status": "fail_closed_pending_custodian_approval",
+        "custodial_review_bodies": [
+          "Ngarigu (Menero) Traditional Custodians"
+        ]
+      },
+      {
+        "id": "bundian_way_and_chains_of_ponds_ecology",
+        "dossier_id": "did:q42:history.civics.au:bundian_way_and_chains_of_ponds_ecology",
+        "registry_iri": "https://history.civics.au/dossier/bundian_way_ecology",
+        "source_markdown": "C:\\github\\australian-history\\02_staging_extracted\\dossiers\\bundian_way_and_chains_of_ponds_ecology_processed.md",
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "tk_bc_custody_status": "fail_closed_pending_custodian_approval",
+        "custodial_review_bodies": [
+          "Ngarigu, Jaithmathang, Pajong/Gundungurra, Ngunnawal/Ngambri, Bidawal & Eden LALC Traditional Custodians"
+        ]
+      }
+    ]
+  },
+  "terrain_dem_packages": [
+    {
+      "terrain_package_id": "canberra_monaro_real_dem_v1",
+      "title": "Tile Group A: Canberra / Limestone Plains / Tinderry / Michelago / Kuma (Cooma) Copernicus GLO-30 DEM",
+      "source": "Copernicus GLO-30 (30 m) DEM (AWS Open Data, public domain)",
+      "m64_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\canberra_monaro_real_dem_v1\\canberra_tinderry_monaro_real_dem.m64",
+      "m64_sha256": "f8ff35d31151d8259aec1c85e73669e52f6b1a95d660cbcc815560f3dc12dc1b",
+      "hmc_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\canberra_monaro_real_dem_v1\\canberra_tinderry_monaro_real_dem.hmc",
+      "hmc_sha256": "6b6132a2ea664a98f93b3a5015ccbc48fc29d21619ee1d24cb0fa845b6925718",
+      "bounds_wgs84": {
+        "north": -35.2,
+        "south": -36.45,
+        "west": 148.6,
+        "east": 149.55
+      },
+      "origin_wgs84": {
+        "lat": -35.2809,
+        "lon": 149.13
+      },
+      "elevation_range_m_asl": {
+        "min": 352.77,
+        "max": 1841.07,
+        "mean": 995.63
+      },
+      "icip_flag": "references_first_peoples_history"
+    },
+    {
+      "terrain_package_id": "real_dem_v1",
+      "title": "Monaro / Australian Alps / Snowy Gorge / Kariwon / Lake Omeo Copernicus GLO-30 DEM",
+      "source": "Copernicus GLO-30 (30 m) DEM (AWS Open Data, public domain)",
+      "m64_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\real_dem_v1\\monaro_alps_omeo_real_dem.m64",
+      "m64_sha256": "13fe9781c2f44623fcd62b1a3a11171ab517c4610a41086e42d74159f3d9018f",
+      "hmc_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\real_dem_v1\\monaro_alps_omeo_real_dem.hmc",
+      "hmc_sha256": "f5cb1ba166d0f70f8531a9c7d8c83cbe30d43cfe76ef5427f34b5fa74a8d6bea",
+      "bounds_wgs84": {
+        "north": -36.4,
+        "south": -37.12,
+        "west": 147.6,
+        "east": 148.95
+      },
+      "origin_wgs84": {
+        "lat": -36.9552,
+        "lon": 147.7034
+      },
+      "elevation_range_m_asl": {
+        "min": 167.15,
+        "max": 2208.26,
+        "mean": 953.58
+      },
+      "icip_flag": "contains_cultural_material_requires_icip_review",
+      "linked_icip_dossiers": [
+        "lhotsky_1834_menero_women_song_icip"
+      ]
+    },
+    {
+      "terrain_package_id": "twofold_bay_real_dem_v1",
+      "title": "Twofold Bay (Tullemullerer / Bilgalera) / Bundian Pass / Delegate / Cape Howe Copernicus GLO-30 DEM",
+      "source": "Copernicus GLO-30 (30 m) DEM (AWS Open Data, public domain)",
+      "m64_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\twofold_bay_real_dem_v1\\twofold_bay_bundian_real_dem.m64",
+      "m64_sha256": "238407909c3c44e45294c0456775981f73a20db2e5d5295d04eb6d8595fc20a5",
+      "hmc_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\twofold_bay_real_dem_v1\\twofold_bay_bundian_real_dem.hmc",
+      "hmc_sha256": "dcecb50d84061718465000ea2cdf5f46c7894df1c6e6ee00c6b4051c86dc5bf4",
+      "bounds_wgs84": {
+        "north": -36.85,
+        "south": -37.55,
+        "west": 148.8,
+        "east": 150.05
+      },
+      "origin_wgs84": {
+        "lat": -37.08,
+        "lon": 149.9
+      },
+      "elevation_range_m_asl": {
+        "min": 0.0,
+        "max": 1177.25,
+        "mean": 427.95
+      },
+      "icip_flag": "contains_cultural_material_requires_icip_review",
+      "icip_gate_mode": "fail_closed_custodian_review_required",
+      "linked_icip_dossiers": [
+        "bundian_way_and_chains_of_ponds_ecology"
+      ]
+    },
+    {
+      "terrain_package_id": "chains_of_ponds_v1",
+      "title": "CSIRO TR 43/01 Dual-Epoch Chains of Ponds (1834 Intact vs. 1855 Incised) — Ingelara Creek / Giribombery",
+      "source": "CSIRO TR 43/01 (2001) & Lhotsky (1834, p. 25) dual-epoch alluvial valley floor model",
+      "m64_1834_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\chains_of_ponds_v1\\chains_of_ponds_1834.m64",
+      "m64_1834_sha256": "28ddac2a3423da51b783f1f2a42beb8aeafa379b96fdcd5c31dc4c53f40f1366",
+      "m64_1855_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\chains_of_ponds_v1\\chains_of_ponds_1855.m64",
+      "m64_1855_sha256": "5602de6b6f68171f30bb8102094bb6ded96f69814051112d3135d49f4389c288",
+      "hmc_path": "C:\\github\\australian-history\\05_plenum_3d_prep\\chains_of_ponds_v1\\chains_of_ponds_dual_epoch.hmc",
+      "hmc_sha256": "eceb6843e3c12faf2a09f8c97d6ff4cbca2719e2cf5cee201f8017052bf2b56c",
+      "origin_wgs84": {
+        "lat": -35.75,
+        "lon": 149.15
+      },
+      "sector_extent_m": {
+        "width_m": 640.0,
+        "depth_m": 640.0,
+        "cell_spacing_m": 10.0,
+        "base_height_m_asl": 710.0
+      },
+      "icip_flag": "contains_cultural_material_requires_icip_review",
+      "icip_gate_mode": "fail_closed_custodian_review_required",
+      "linked_icip_dossiers": [
+        "bundian_way_and_chains_of_ponds_ecology"
+      ]
+    }
+  ],
+  "mode_a_archetypes": [
+    {
+      "archetype_id": "lhotsky-1834-cart",
+      "entity_iri": "https://qualia.poiesis.org/entities/lhotsky-1834-cart",
+      "semantic_uri": "qualia://poiesis/lhotsky-1834-cart/v2-pbr-clean",
+      "domain": "made_world",
+      "fiction": false,
+      "wave": "wave_1",
+      "seal_status": "sealed",
+      "archetype_10d_path": "C:\\github\\poiesis\\lhotsky-1834-cart\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_1834_cart_pbr_v1-archetype.10d",
+      "archetype_10d_sha256": "e8fab9c8914b2e0fa9c4c0c1b90873cb939553e71f662e74f328673737a16007",
+      "archetype_10d_crc32c": 3723127515,
+      "open_master_manifest": "C:\\github\\poiesis\\lhotsky-1834-cart\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_1834_cart_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    },
+    {
+      "archetype_id": "monaro-slab-hut-1834",
+      "entity_iri": "https://qualia.poiesis.org/entities/monaro-slab-hut-1834",
+      "semantic_uri": "qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean",
+      "domain": "made_world",
+      "fiction": false,
+      "wave": "wave_1",
+      "seal_status": "sealed",
+      "archetype_10d_path": "C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\sealed_pbr_v2_10d\\monaro_slab_hut_pbr_v1-archetype.10d",
+      "archetype_10d_sha256": "2ec8bc62847f1f6b473d7292363dc9e117aa8dfbb57f80930e26b5c66d75bc0f",
+      "archetype_10d_crc32c": 2774785890,
+      "open_master_manifest": "C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\sealed_pbr_v2_10d\\monaro_slab_hut_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    },
+    {
+      "archetype_id": "eucalyptus-pulvigera",
+      "entity_iri": "https://ecopunk.org/entity/taxa/eucalyptus-pulvigera",
+      "semantic_uri": "qualia://eco-intent/eucalyptus-pulvigera/v2-pbr-clean",
+      "domain": "biosphere",
+      "fiction": false,
+      "evidence_q42_path": "C:\\github\\eco-intent\\eucalyptus-pulvigera\\eucalyptus_pulvigera_evidence_v1.q42",
+      "wave": "wave_1",
+      "seal_status": "sealed",
+      "archetype_10d_path": "C:\\github\\eco-intent\\eucalyptus-pulvigera\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pulvigera_pbr_v1-archetype.10d",
+      "archetype_10d_sha256": "33279f960f81fe4d2f1b25c5e5df0f085b568db79a753160aa80141799884d2a",
+      "archetype_10d_crc32c": 1675159884,
+      "open_master_manifest": "C:\\github\\eco-intent\\eucalyptus-pulvigera\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pulvigera_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    },
+    {
+      "archetype_id": "eucalyptus-pauciflora",
+      "entity_iri": "https://ecopunk.org/entity/taxa/eucalyptus-pauciflora",
+      "semantic_uri": "qualia://eco-intent/eucalyptus-pauciflora/v2-pbr-clean",
+      "domain": "biosphere",
+      "fiction": false,
+      "evidence_q42_path": "C:\\github\\eco-intent\\eucalyptus-pauciflora\\eucalyptus_pauciflora_evidence_v1.q42",
+      "wave": "wave_2",
+      "seal_status": "sealed_exhibit_10d_v2_verified",
+      "status": "sealed_exhibit_10d_v2_verified",
+      "archetype_10d_path": "C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pauciflora_pbr_v1-archetype.10d",
+      "archetype_bytes": 1419072,
+      "archetype_10d_sha256": "c5ebf43061ac0fd5bff7f4ded97da0f0812a44b32e1381f9cf0690265e8c3380",
+      "archetype_10d_crc32c": 2920708332,
+      "archetype_compiled_crc32c": 2920708332,
+      "source_sha256": "8b9e1c6b3370c8e21f5d2eec9eb0049c33bd923e3d541ffb4af55cf197c771f4",
+      "triangles": 40000,
+      "extracted_textures": 2,
+      "preview": "C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\eucalyptus_pauciflora_pbr_v2_4view.png",
+      "open_master_manifest": "C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pauciflora_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    },
+    {
+      "archetype_id": "bilgalera-whaling-cottage-1842",
+      "entity_iri": "https://qualia.poiesis.org/entities/bilgalera-whaling-cottage-1842",
+      "semantic_uri": "qualia://poiesis/bilgalera-whaling-cottage-1842/v2-pbr-clean",
+      "domain": "made_world",
+      "fiction": false,
+      "wave": "wave_2",
+      "seal_status": "sealed_exhibit_10d_v2_verified",
+      "status": "sealed_exhibit_10d_v2_verified",
+      "archetype_10d_path": "C:\\github\\poiesis\\bilgalera-whaling-cottage-1842\\colab_v1\\sealed_pbr_v2_10d\\bilgalera_whaling_cottage_1842_pbr_v1-archetype.10d",
+      "archetype_bytes": 903744,
+      "archetype_10d_sha256": "c27e6a67c8b9caafb5e171f1fda3886ed75927ed01530daa4940b352bb926790",
+      "archetype_10d_crc32c": 3099953006,
+      "archetype_compiled_crc32c": 3099953006,
+      "source_sha256": "9ba620599a4754cb28e077f763add105ff3938f443d7b6cd4bd17810de98853c",
+      "triangles": 40000,
+      "extracted_textures": 2,
+      "preview": "C:\\github\\poiesis\\bilgalera-whaling-cottage-1842\\colab_v1\\bilgalera_whaling_cottage_1842_pbr_v2_4view.png",
+      "open_master_manifest": "C:\\github\\poiesis\\bilgalera-whaling-cottage-1842\\colab_v1\\sealed_pbr_v2_10d\\bilgalera_whaling_cottage_1842_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    },
+    {
+      "archetype_id": "omeo-log-gaol-1858",
+      "entity_iri": "https://qualia.poiesis.org/entities/omeo-log-gaol-1858",
+      "semantic_uri": "qualia://poiesis/omeo-log-gaol-1858/v2-pbr-clean",
+      "domain": "made_world",
+      "fiction": false,
+      "wave": "wave_2",
+      "seal_status": "sealed_exhibit_10d_v2_verified",
+      "status": "sealed_exhibit_10d_v2_verified",
+      "archetype_10d_path": "C:\\github\\poiesis\\omeo-log-gaol-1858\\colab_v1\\sealed_pbr_v2_10d\\omeo_log_gaol_1858_pbr_v1-archetype.10d",
+      "archetype_bytes": 942656,
+      "archetype_10d_sha256": "3abb778eae14176403a0228beee2baef4b0270dc32b8a6ba5050851a09934d05",
+      "archetype_10d_crc32c": 583003795,
+      "archetype_compiled_crc32c": 583003795,
+      "source_sha256": "249741165a44747d2fb4e160af281778b11013f7c7dd239abf1b443a129aef8c",
+      "triangles": 40000,
+      "extracted_textures": 2,
+      "preview": "C:\\github\\poiesis\\omeo-log-gaol-1858\\colab_v1\\omeo_log_gaol_1858_pbr_v2_4view.png",
+      "open_master_manifest": "C:\\github\\poiesis\\omeo-log-gaol-1858\\colab_v1\\sealed_pbr_v2_10d\\omeo_log_gaol_1858_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    },
+    {
+      "archetype_id": "lhotsky-brass-pocket-watch-1834",
+      "entity_iri": "https://qualia.poiesis.org/entities/lhotsky-brass-pocket-watch-1834",
+      "semantic_uri": "qualia://poiesis/lhotsky-brass-pocket-watch-1834/v2-pbr-clean",
+      "domain": "made_world",
+      "fiction": false,
+      "wave": "wave_2",
+      "seal_status": "sealed_exhibit_10d_v2_verified",
+      "status": "sealed_exhibit_10d_v2_verified",
+      "archetype_10d_path": "C:\\github\\poiesis\\lhotsky-brass-pocket-watch-1834\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_brass_pocket_watch_1834_pbr_v1-archetype.10d",
+      "archetype_bytes": 870912,
+      "archetype_10d_sha256": "e6207a6060b7e621ebb1c2d17a4ccbc4557af8961ef67dc61ae5c6855ef517d2",
+      "archetype_10d_crc32c": 829156154,
+      "archetype_compiled_crc32c": 829156154,
+      "source_sha256": "36df188db26e9435788e07762e9a7faed6531bfcdb42c2e2d9fc7be2e042a1ae",
+      "triangles": 40000,
+      "extracted_textures": 2,
+      "preview": "C:\\github\\poiesis\\lhotsky-brass-pocket-watch-1834\\colab_v1\\lhotsky_brass_pocket_watch_1834_pbr_v2_4view.png",
+      "open_master_manifest": "C:\\github\\poiesis\\lhotsky-brass-pocket-watch-1834\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_brass_pocket_watch_1834_pbr_v1-open-master.json",
+      "spdx_license": "CC-BY-NC-ND-4.0",
+      "permissive_commons_policy": "PC-PAYDOWN-1.0",
+      "epistemic_class": "VIS_ONLY",
+      "schema_134_epistemic_class": "ModelEstimate",
+      "emf_standpoint": "HumanPhotopicD65",
+      "holographic_field_kind": "0x0306 (HOLO)",
+      "aref_target_kind": "Archetype10D (0x01)"
+    }
+  ],
+  "mode_b_aref_iovr_inst_placements": [
+    {
+      "instance_id": "inst_cart_kariwon_camp_1834",
+      "label": "Lhotsky 1834 One-Horse Covered Cart ('Threemaster') at Kariwon / Delegate Camp",
+      "archetype_id": "lhotsky-1834-cart",
+      "archetype_10d_path": "C:\\github\\poiesis\\lhotsky-1834-cart\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_1834_cart_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866"
+      ],
+      "scene_ids": [
+        "scene:btl_02_razorback_bargo",
+        "scene:btl_07_kariwon_currawang"
+      ],
+      "nexus_id": "nexus:kariwon_currawang",
+      "track_id": "unified_trunk",
+      "epoch_range": [
+        1834,
+        1835
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.98,
+        "lon": 148.85,
+        "elevation_m_asl": 858.1
+      },
+      "terrain_local_m": [
+        101997.48,
+        858.1,
+        2756.07
+      ],
+      "site_local_m": [
+        3.2,
+        0.0,
+        0.5
+      ],
+      "yaw_deg": 0.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -1.6,
+        -0.0,
+        -0.25,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -51000.34,
+        -429.05,
+        -1378.285,
+        -0.0
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "expedition_cart_loaded_monaro_traverse",
+        "age_days": 68.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "references_first_peoples_history",
+        "icip_gate_mode": "fail_closed_for_flagged_nodes",
+        "linked_dossiers": []
+      },
+      "notes": "Site clearing coordinates [3.20, 0.0, 0.50] match scene_08_kariwon_camp.vibe at Kariwon DEM 858.1 m ASL."
+    },
+    {
+      "instance_id": "inst_cart_mutong_waypoint_1834",
+      "label": "Lhotsky 1834 One-Horse Covered Cart at Mutong / Dalgety Waypoint",
+      "archetype_id": "lhotsky-1834-cart",
+      "archetype_10d_path": "C:\\github\\poiesis\\lhotsky-1834-cart\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_1834_cart_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866"
+      ],
+      "scene_ids": [
+        "scene:btl_06_kuma_mutong"
+      ],
+      "nexus_id": null,
+      "track_id": "track:btl_track_a_lhotsky",
+      "epoch_range": [
+        1834,
+        1834
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.5067,
+        "lon": 148.8364,
+        "elevation_m_asl": 781.4
+      },
+      "terrain_local_m": [
+        100787.67,
+        781.4,
+        -49842.7
+      ],
+      "site_local_m": [
+        4.5,
+        0.0,
+        1.2
+      ],
+      "yaw_deg": -25.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        0.976296,
+        0.0,
+        -0.21644,
+        0.0,
+        -2.32653,
+        -0.0,
+        -0.098788,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        0.976296,
+        0.0,
+        -0.21644,
+        0.0,
+        -43807.659051,
+        -381.43885,
+        35237.737901,
+        84.562957
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "expedition_cart_mutong_base_camp",
+        "age_days": 64.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "linked_dossiers": [
+          "lhotsky_1834_menero_women_song_icip"
+        ]
+      },
+      "notes": "Mutong / modern Dalgety waypoint (781.4 m Copernicus GLO-30 ASL); linked to Scene 06 ICIP-flagged Menero dossier."
+    },
+    {
+      "instance_id": "inst_slab_hut_kariwon_station_1834",
+      "label": "Kariwon / Currawang 1834 Stockman's Slab-and-Bark Hut (858.1 m DEM)",
+      "archetype_id": "monaro-slab-hut-1834",
+      "archetype_10d_path": "C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\sealed_pbr_v2_10d\\monaro_slab_hut_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866",
+        "story:twofold_bay_bourke_border_1829_1850"
+      ],
+      "scene_ids": [
+        "scene:btl_07_kariwon_currawang"
+      ],
+      "nexus_id": "nexus:kariwon_currawang",
+      "track_id": "track:btl_track_b_mcfarlane",
+      "epoch_range": [
+        1833,
+        1848
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.98,
+        "lon": 148.85,
+        "elevation_m_asl": 858.1
+      },
+      "terrain_local_m": [
+        101997.48,
+        858.1,
+        2756.07
+      ],
+      "site_local_m": [
+        -3.4,
+        0.24,
+        -1.6
+      ],
+      "yaw_deg": 0.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.7,
+        -0.12,
+        0.8,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -50997.04,
+        -429.17,
+        -1377.235,
+        -0.0
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "single_room_split_slab_stringybark_roof_fieldstone_hearth",
+        "age_days": 365.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "references_first_peoples_history",
+        "icip_gate_mode": "fail_closed_for_flagged_nodes",
+        "linked_dossiers": []
+      },
+      "notes": "Site clearing coordinates [-3.40, 0.24, -1.60] match scene_08_kariwon_camp.vibe at Kariwon Stockman's Station (858.1 m DEM)."
+    },
+    {
+      "instance_id": "inst_slab_hut_limestone_kembery_1834",
+      "label": "Limestone Plains / Kembery Outstation Slab Hut (Campbell's Station, 1834)",
+      "archetype_id": "monaro-slab-hut-1834",
+      "archetype_10d_path": "C:\\github\\poiesis\\monaro-slab-hut-1834\\colab_v1\\sealed_pbr_v2_10d\\monaro_slab_hut_pbr_v1-archetype.10d",
+      "terrain_package_id": "canberra_monaro_real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866",
+        "story:twofold_bay_bourke_border_1829_1850"
+      ],
+      "scene_ids": [
+        "scene:btl_04_limestone_kembery"
+      ],
+      "nexus_id": "nexus:limestone_kembery",
+      "track_id": "unified_trunk",
+      "epoch_range": [
+        1827,
+        1848
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -35.2809,
+        "lon": 149.13,
+        "elevation_m_asl": 567.5
+      },
+      "terrain_local_m": [
+        0.0,
+        567.5,
+        0.0
+      ],
+      "site_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 15.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        0.991445,
+        0.0,
+        0.130526,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        0.991445,
+        0.0,
+        0.130526,
+        0.0,
+        -0.0,
+        -281.322479,
+        -0.0,
+        -37.036807
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "single_room_split_slab_stringybark_roof_fieldstone_hearth",
+        "age_days": 2190.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "references_first_peoples_history",
+        "icip_gate_mode": "fail_closed_for_flagged_nodes",
+        "linked_dossiers": []
+      }
+    },
+    {
+      "instance_id": "inst_epulvigera_kariwon_woodland_batch",
+      "label": "Eucalyptus pulvigera (Silver-leafed Mountain Gum) — Kariwon Clearing Woodland (4-Tree INST Batch)",
+      "archetype_id": "eucalyptus-pulvigera",
+      "archetype_10d_path": "C:\\github\\eco-intent\\eucalyptus-pulvigera\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pulvigera_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v2 (0x0302)",
+        "INST (0x0303)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866",
+        "story:bundian_way_chains_of_ponds"
+      ],
+      "scene_ids": [
+        "scene:btl_05_tinderry_michelago",
+        "scene:btl_07_kariwon_currawang"
+      ],
+      "nexus_id": "nexus:kariwon_currawang",
+      "track_id": "unified_trunk",
+      "epoch_range": [
+        1827,
+        2026
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.98,
+        "lon": 148.85,
+        "elevation_m_asl": 858.1
+      },
+      "terrain_local_m": [
+        101997.48,
+        858.1,
+        2756.07
+      ],
+      "site_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 0.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        -50998.74,
+        -429.05,
+        -1378.035,
+        -0.0
+      ],
+      "iovr_override": {
+        "version": 2,
+        "iovr_profile": "monaro_montane_woodland_glaucous_juvenile_crown",
+        "age_days": 14600.0,
+        "uniform_scale": 1.0,
+        "physiological_emf_v2": {
+          "chlorophyll_scale": 0.92,
+          "turgor_water": 0.88,
+          "anthocyanin_scorch": 0.04,
+          "leaf_temp_offset_k": -1.5
+        }
+      },
+      "icip_gate": {
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "linked_dossiers": [
+          "bundian_way_and_chains_of_ponds_ecology"
+        ]
+      },
+      "inst_batch": {
+        "instance_count": 4,
+        "records": [
+          {
+            "entity_id": "epulvigera_kariwon_t1_nw",
+            "proc_seed": "0x4B415249574F4E01",
+            "age_days": 18250.0,
+            "uniform_scale": 1.12,
+            "site_local_m": [
+              -7.6,
+              0.12,
+              -4.6
+            ],
+            "local_pga_motor": [
+              0.994522,
+              0.0,
+              0.104528,
+              0.0,
+              3.538768,
+              -0.059671,
+              2.684609,
+              -0.006272
+            ]
+          },
+          {
+            "entity_id": "epulvigera_kariwon_t2_n",
+            "proc_seed": "0x4B415249574F4E02",
+            "age_days": 14600.0,
+            "uniform_scale": 1.05,
+            "site_local_m": [
+              0.8,
+              0.1,
+              -5.8
+            ],
+            "local_pga_motor": [
+              0.743145,
+              0.0,
+              0.669131,
+              0.0,
+              -2.237737,
+              -0.037157,
+              1.887468,
+              -0.033457
+            ]
+          },
+          {
+            "entity_id": "epulvigera_kariwon_t3_ne",
+            "proc_seed": "0x4B415249574F4E03",
+            "age_days": 10950.0,
+            "uniform_scale": 0.95,
+            "site_local_m": [
+              7.0,
+              0.08,
+              -3.6
+            ],
+            "local_pga_motor": [
+              0.93358,
+              0.0,
+              -0.358368,
+              0.0,
+              -2.622469,
+              -0.037343,
+              2.934733,
+              0.014335
+            ]
+          },
+          {
+            "entity_id": "epulvigera_kariwon_t4_w",
+            "proc_seed": "0x4B415249574F4E04",
+            "age_days": 5475.0,
+            "uniform_scale": 0.78,
+            "site_local_m": [
+              -8.4,
+              0.04,
+              1.4
+            ],
+            "local_pga_motor": [
+              0.34202,
+              0.0,
+              0.939693,
+              0.0,
+              2.094269,
+              -0.00684,
+              3.707295,
+              -0.018794
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "instance_id": "inst_epulvigera_cooma_michelago_woodland",
+      "label": "Eucalyptus pulvigera — Cooma (Kuma) & Michelago Monaro Escarpment Woodland",
+      "archetype_id": "eucalyptus-pulvigera",
+      "archetype_10d_path": "C:\\github\\eco-intent\\eucalyptus-pulvigera\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pulvigera_pbr_v1-archetype.10d",
+      "terrain_package_id": "canberra_monaro_real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v2 (0x0302)",
+        "INST (0x0303)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866"
+      ],
+      "scene_ids": [
+        "scene:btl_05_tinderry_michelago",
+        "scene:btl_06_kuma_mutong"
+      ],
+      "nexus_id": null,
+      "track_id": "unified_trunk",
+      "epoch_range": [
+        1827,
+        2026
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.2353,
+        "lon": 149.1264,
+        "elevation_m_asl": 792.7
+      },
+      "terrain_local_m": [
+        -327.15,
+        792.7,
+        106064.38
+      ],
+      "site_local_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "yaw_deg": 35.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        0.953717,
+        0.0,
+        0.300706,
+        0.0,
+        -0.0,
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        0.953717,
+        0.0,
+        0.300706,
+        0.0,
+        16103.091344,
+        -378.005713,
+        -50528.510587,
+        -119.184744
+      ],
+      "iovr_override": {
+        "version": 2,
+        "iovr_profile": "cooma_monaro_gardens_of_armida_stand",
+        "age_days": 12775.0,
+        "uniform_scale": 1.0,
+        "physiological_emf_v2": {
+          "chlorophyll_scale": 0.9,
+          "turgor_water": 0.85,
+          "anthocyanin_scorch": 0.06,
+          "leaf_temp_offset_k": -2.0
+        }
+      },
+      "icip_gate": {
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "linked_dossiers": [
+          "lhotsky_1834_menero_women_song_icip",
+          "bundian_way_and_chains_of_ponds_ecology"
+        ]
+      },
+      "inst_batch": {
+        "instance_count": 2,
+        "records": [
+          {
+            "entity_id": "epulvigera_cooma_kuma_01",
+            "proc_seed": "0x434F4F4D41000001",
+            "age_days": 12775.0,
+            "uniform_scale": 1.02,
+            "site_local_m": [
+              12.0,
+              0.0,
+              -8.5
+            ],
+            "local_pga_motor": [
+              0.953717,
+              0.0,
+              0.300706,
+              0.0,
+              -7.000301,
+              -0.0,
+              2.249062,
+              -0.0
+            ]
+          },
+          {
+            "entity_id": "epulvigera_michelago_02",
+            "proc_seed": "0x4D494348454C4102",
+            "age_days": 16425.0,
+            "uniform_scale": 1.15,
+            "site_local_m": [
+              4337.0,
+              -96.8,
+              -57632.0
+            ],
+            "local_pga_motor": [
+              0.829038,
+              0.0,
+              -0.559193,
+              0.0,
+              14315.93473,
+              40.125419,
+              25102.156502,
+              -27.064937
+            ]
+          }
+        ]
+      },
+      "notes": "Anchors Lhotsky (1834, pp. 18-20, 33) 'gardens of Armida' observation across Michelago (695.9 m) and Cooma / Kuma (792.7 m)."
+    },
+    {
+      "instance_id": "inst_epauciflora_kosciuszko_treeline_batch",
+      "label": "Eucalyptus pauciflora subsp. niphophila (Alpine Snow Gum) — Mt Kosciuszko 2,226 m / Snowy Gorge Treeline",
+      "archetype_id": "eucalyptus-pauciflora",
+      "archetype_10d_path": "C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pauciflora_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v2 (0x0302)",
+        "INST (0x0303)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866",
+        "story:bundian_way_chains_of_ponds"
+      ],
+      "scene_ids": [
+        "scene:btl_08_pass_britannia_fork"
+      ],
+      "nexus_id": "nexus:pass_britannia",
+      "track_id": "unified_trunk",
+      "epoch_range": [
+        1827,
+        2026
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.4559,
+        "lon": 148.2636,
+        "elevation_m_asl": 2226.0
+      },
+      "terrain_local_m": [
+        49833.41,
+        2226.0,
+        -55488.21
+      ],
+      "site_local_m": [
+        0.0,
+        -246.0,
+        0.0
+      ],
+      "yaw_deg": 18.0,
+      "uniform_scale": 0.88,
+      "local_pga_motor": [
+        0.987688,
+        0.0,
+        0.156434,
+        0.0,
+        -0.0,
+        121.485666,
+        -0.0,
+        19.241439
+      ],
+      "terrain_pga_motor": [
+        0.987688,
+        0.0,
+        0.156434,
+        0.0,
+        -28950.073238,
+        -977.811457,
+        23504.697612,
+        -154.87012
+      ],
+      "iovr_override": {
+        "version": 2,
+        "iovr_profile": "subalpine_treeline_wind_sculpted_snow_gum",
+        "age_days": 29200.0,
+        "uniform_scale": 0.88,
+        "physiological_emf_v2": {
+          "chlorophyll_scale": 0.84,
+          "turgor_water": 0.82,
+          "anthocyanin_scorch": 0.14,
+          "leaf_temp_offset_k": -6.5
+        }
+      },
+      "icip_gate": {
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "linked_dossiers": [
+          "bundian_way_and_chains_of_ponds_ecology"
+        ]
+      },
+      "inst_batch": {
+        "instance_count": 3,
+        "records": [
+          {
+            "entity_id": "epauciflora_kosciuszko_treeline_1980m",
+            "proc_seed": "0x4B4F534349555301",
+            "age_days": 29200.0,
+            "uniform_scale": 0.88,
+            "site_local_m": [
+              0.0,
+              -246.0,
+              0.0
+            ],
+            "local_pga_motor": [
+              0.987688,
+              0.0,
+              0.156434,
+              0.0,
+              -0.0,
+              121.485666,
+              -0.0,
+              19.241439
+            ]
+          },
+          {
+            "entity_id": "epauciflora_snowy_gorge_1450m",
+            "proc_seed": "0x534E4F5759474F02",
+            "age_days": 21900.0,
+            "uniform_scale": 1.05,
+            "site_local_m": [
+              5921.0,
+              -776.0,
+              54910.0
+            ],
+            "local_pga_motor": [
+              0.798636,
+              0.0,
+              -0.601815,
+              0.0,
+              -18887.191888,
+              309.870578,
+              -20144.864552,
+              -233.504229
+            ]
+          },
+          {
+            "entity_id": "epauciflora_pass_britannia_1681m",
+            "proc_seed": "0x5041535342524903",
+            "age_days": 25550.0,
+            "uniform_scale": 0.94,
+            "site_local_m": [
+              2348.5,
+              -544.4,
+              8790.5
+            ],
+            "local_pga_motor": [
+              0.559193,
+              0.0,
+              0.829038,
+              0.0,
+              2987.195124,
+              152.212308,
+              -3431.289979,
+              225.664027
+            ]
+          }
+        ]
+      },
+      "notes": "Mt Kosciuszko (Targangal) summit anchor 2,226.0 m ASL with treeline instances at 1,980 m, Pass Britannia (1,681.6 m), and upper Snowy Gorge slopes."
+    },
+    {
+      "instance_id": "inst_epauciflora_namadgi_bimberi_treeline",
+      "label": "Eucalyptus pauciflora subsp. niphophila — Namadgi / Mt Bimberi Treeline Instance",
+      "archetype_id": "eucalyptus-pauciflora",
+      "archetype_10d_path": "C:\\github\\eco-intent\\eucalyptus-pauciflora\\colab_v1\\sealed_pbr_v2_10d\\eucalyptus_pauciflora_pbr_v1-archetype.10d",
+      "terrain_package_id": "canberra_monaro_real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v2 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866"
+      ],
+      "scene_ids": [
+        "scene:btl_04_limestone_kembery",
+        "scene:btl_05_tinderry_michelago"
+      ],
+      "nexus_id": "nexus:limestone_kembery",
+      "track_id": "unified_trunk",
+      "epoch_range": [
+        1827,
+        2026
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -35.6608,
+        "lon": 148.7903,
+        "elevation_m_asl": 1893.5
+      },
+      "terrain_local_m": [
+        -30869.86,
+        1893.5,
+        42219.05
+      ],
+      "site_local_m": [
+        0.0,
+        -140.0,
+        0.0
+      ],
+      "yaw_deg": -52.0,
+      "uniform_scale": 0.92,
+      "local_pga_motor": [
+        0.898794,
+        0.0,
+        -0.438371,
+        0.0,
+        -0.0,
+        62.915583,
+        -0.0,
+        -30.68598
+      ],
+      "terrain_pga_motor": [
+        0.898794,
+        0.0,
+        -0.438371,
+        0.0,
+        4619.016507,
+        -788.01768,
+        -25739.343355,
+        384.341903
+      ],
+      "iovr_override": {
+        "version": 2,
+        "iovr_profile": "namadgi_bimberi_subalpine_ridge",
+        "age_days": 23725.0,
+        "uniform_scale": 0.92,
+        "physiological_emf_v2": {
+          "chlorophyll_scale": 0.86,
+          "turgor_water": 0.84,
+          "anthocyanin_scorch": 0.11,
+          "leaf_temp_offset_k": -5.0
+        }
+      },
+      "icip_gate": {
+        "icip_flag": "references_first_peoples_history",
+        "icip_gate_mode": "fail_closed_for_flagged_nodes",
+        "linked_dossiers": []
+      }
+    },
+    {
+      "instance_id": "inst_bilgalera_whaling_cottage_1842",
+      "label": "Oswald Brierly 1842 Coastal Whaling Cottage & Tryworks at Bilgalera / Twofold Bay (0 m DEM)",
+      "archetype_id": "bilgalera-whaling-cottage-1842",
+      "archetype_10d_path": "C:\\github\\poiesis\\bilgalera-whaling-cottage-1842\\colab_v1\\sealed_pbr_v2_10d\\bilgalera_whaling_cottage_1842_pbr_v1-archetype.10d",
+      "terrain_package_id": "twofold_bay_real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:twofold_bay_bourke_border_1829_1850",
+        "story:bundian_way_chains_of_ponds"
+      ],
+      "scene_ids": [
+        "scene:btl_13_civics_convergence"
+      ],
+      "nexus_id": "nexus:twofold_bay_bilgalera",
+      "track_id": null,
+      "epoch_range": [
+        1834,
+        1850
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -37.1,
+        "lon": 149.9,
+        "elevation_m_asl": 0.0
+      },
+      "terrain_local_m": [
+        0.0,
+        0.0,
+        2222.64
+      ],
+      "site_local_m": [
+        0.0,
+        1.5,
+        0.0
+      ],
+      "yaw_deg": 110.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        0.573576,
+        0.0,
+        0.819152,
+        0.0,
+        -0.0,
+        -0.430182,
+        -0.0,
+        -0.614364
+      ],
+      "terrain_pga_motor": [
+        0.573576,
+        0.0,
+        0.819152,
+        0.0,
+        910.34005,
+        -0.430182,
+        -637.426965,
+        -0.614364
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "coastal_weatherboard_cottage_stone_tryworks_and_slipway",
+        "age_days": 0.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "linked_dossiers": [
+          "bundian_way_and_chains_of_ponds_ecology"
+        ]
+      },
+      "notes": "Anchored at Bilgalera / Fisheries Beach (Twofold Bay, 0.0 m coastal DEM) for Bourke Despatch No. 59 (1834) and Oswald Brierly (1842-1848) thread; Bundian Way ICIP fail-closed gate active."
+    },
+    {
+      "instance_id": "inst_omeo_log_gaol_1858",
+      "label": "Historic 1858 Omeo Log Gaol at Lake Omeo (699.7 m DEM) — James McFarlane & 1850s Border/Goldfields Thread",
+      "archetype_id": "omeo-log-gaol-1858",
+      "archetype_10d_path": "C:\\github\\poiesis\\omeo-log-gaol-1858\\colab_v1\\sealed_pbr_v2_10d\\omeo_log_gaol_1858_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866",
+        "story:bundian_way_chains_of_ponds"
+      ],
+      "scene_ids": [
+        "scene:btl_13_civics_convergence"
+      ],
+      "nexus_id": "nexus:lake_omeo",
+      "track_id": "track:btl_track_b_mcfarlane",
+      "epoch_range": [
+        1850,
+        1866
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.955242,
+        "lon": 147.703423,
+        "elevation_m_asl": 699.7
+      },
+      "terrain_local_m": [
+        2.05,
+        699.7,
+        4.67
+      ],
+      "site_local_m": [
+        18.0,
+        0.0,
+        -12.0
+      ],
+      "yaw_deg": -15.0,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        0.991445,
+        0.0,
+        -0.130526,
+        0.0,
+        -8.139847,
+        -0.0,
+        7.123405,
+        -0.0
+      ],
+      "terrain_pga_motor": [
+        0.991445,
+        0.0,
+        -0.130526,
+        0.0,
+        -9.460856,
+        -346.856985,
+        4.94217,
+        45.664588
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "squared_hardwood_log_lockup_shingle_roof_iron_grille",
+        "age_days": 0.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "contains_cultural_material_requires_icip_review",
+        "icip_gate_mode": "fail_closed_custodian_review_required",
+        "linked_dossiers": [
+          "bundian_way_and_chains_of_ponds_ecology"
+        ]
+      },
+      "notes": "Placed on Lake Omeo / Margongono walkable terrace (699.7 m Copernicus GLO-30 DEM) for Track B (James McFarlane 1835-1860) and 1850s border/goldfields governance."
+    },
+    {
+      "instance_id": "inst_pocket_watch_pass_britannia_mutong_offset",
+      "label": "Lhotsky 1834 Brass Pocket Watch & Compass Fob at Pass Britannia / Mutong 92.53 km Discrepancy Waypoint",
+      "archetype_id": "lhotsky-brass-pocket-watch-1834",
+      "archetype_10d_path": "C:\\github\\poiesis\\lhotsky-brass-pocket-watch-1834\\colab_v1\\sealed_pbr_v2_10d\\lhotsky_brass_pocket_watch_1834_pbr_v1-archetype.10d",
+      "terrain_package_id": "real_dem_v1",
+      "constituency_records": [
+        "AREF (0x0301)",
+        "IOVR v1 (0x0302)"
+      ],
+      "story_ids": [
+        "story:beyond_the_limits_1834_1866"
+      ],
+      "scene_ids": [
+        "scene:btl_06_kuma_mutong",
+        "scene:btl_08_pass_britannia_fork"
+      ],
+      "nexus_id": "nexus:pass_britannia",
+      "track_id": "track:btl_track_a_lhotsky",
+      "epoch_range": [
+        1834,
+        1835
+      ],
+      "wgs84_gda2020": {
+        "epsg": "EPSG:7844",
+        "lat": -36.535,
+        "lon": 148.29,
+        "elevation_m_asl": 1681.6
+      },
+      "terrain_local_m": [
+        52181.86,
+        1681.6,
+        -46697.67
+      ],
+      "site_local_m": [
+        0.35,
+        1.15,
+        0.2
+      ],
+      "yaw_deg": 9.8,
+      "uniform_scale": 1.0,
+      "local_pga_motor": [
+        0.996345,
+        0.0,
+        0.085417,
+        0.0,
+        -0.165819,
+        -0.572899,
+        -0.114582,
+        -0.049115
+      ],
+      "terrain_pga_motor": [
+        0.996345,
+        0.0,
+        0.085417,
+        0.0,
+        -27990.126842,
+        -838.300024,
+        21034.780379,
+        -71.867664
+      ],
+      "iovr_override": {
+        "version": 1,
+        "iovr_profile": "chronometric_bearing_drift_calibration_instrument",
+        "age_days": 73.0,
+        "uniform_scale": 1.0
+      },
+      "icip_gate": {
+        "icip_flag": "references_first_peoples_history",
+        "icip_gate_mode": "fail_closed_for_flagged_nodes",
+        "linked_dossiers": []
+      },
+      "notes": "Inspectable scientific instrument at Pass Britannia Two-Track Fork (1,681.6 m DEM) demonstrating 9.8 deg E magnetic declination and the 92.53 km (92,528.1 m) Mutong dead-reckoning discrepancy between Lhotsky nominal (-37.0000, 148.0000) and modern Dalgety (-36.5067, 148.8364)."
+    }
+  ]
+}

@@ -1,0 +1,436 @@
+// Copyright (c) 2026 Timothy Charles Holborn
+// License: CC-BY-NC-ND-4.0 during development, transitioning to Permissive Commons (PC-PAYDOWN-1.0)
+// Exhibit 01: Beyond the Limits — Dr. John Lhotsky, James McFarlane & Omeo (1834–1866)
+// Master World Assembly (.10d v2 HOLO 0x0306 + Two-Tier Mode-B AREF/IOVR/INST + .hmc + Portal)
+//
+// Composed Wave 1 + Wave 2 Permissive Commons Mode-A Archetypes (7 Sealed .10d v2 Open Masters):
+//   Wave 1:
+//     1. lhotsky-1834-cart                (qualia://poiesis/lhotsky-1834-cart/v2-pbr-clean)
+//     2. monaro-slab-hut-1834             (qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean)
+//     3. eucalyptus-pulvigera             (qualia://eco-intent/eucalyptus-pulvigera/v2-pbr-clean)
+//   Wave 2:
+//     4. bilgalera-whaling-cottage-1842   (qualia://poiesis/bilgalera-whaling-cottage-1842/v2-pbr-clean)
+//     5. omeo-log-gaol-1858               (qualia://poiesis/omeo-log-gaol-1858/v2-pbr-clean)
+//     6. lhotsky-brass-pocket-watch-1834  (qualia://poiesis/lhotsky-brass-pocket-watch-1834/v2-pbr-clean)
+//     7. eucalyptus-pauciflora            (qualia://eco-intent/eucalyptus-pauciflora/v2-pbr-clean)
+
+requires [capability("capability.invoke")];
+
+// === SHARED REVOLVED PRIMITIVES ===
+let cyl = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.5],
+    [1.0, -0.5],
+    [1.0, 0.5],
+    [0.001, 0.5]
+  ],
+  segments: 12,
+  caps: true
+});
+
+let barrel = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.26],
+    [0.145, -0.26],
+    [0.185, -0.13],
+    [0.200, 0.0],
+    [0.185, 0.13],
+    [0.145, 0.26],
+    [0.001, 0.26]
+  ],
+  segments: 14,
+  caps: true
+});
+
+let tapered_limb = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.50],
+    [1.00, -0.50],
+    [0.92, -0.15],
+    [0.80, 0.20],
+    [0.66, 0.50],
+    [0.001, 0.50]
+  ],
+  segments: 10,
+  caps: true
+});
+
+let root_bole = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.50],
+    [1.42, -0.50],
+    [1.02, -0.28],
+    [0.74, 0.08],
+    [0.60, 0.50],
+    [0.001, 0.50]
+  ],
+  segments: 12,
+  caps: true
+});
+
+let canopy_puff = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, -0.44],
+    [0.44, -0.38],
+    [0.86, -0.20],
+    [1.00, 0.00],
+    [0.88, 0.24],
+    [0.56, 0.42],
+    [0.001, 0.50]
+  ],
+  segments: 10,
+  caps: true
+});
+
+let terrain_mound = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, 0.0],
+    [1.00, 0.0],
+    [0.92, 0.35],
+    [0.74, 0.78],
+    [0.45, 0.96],
+    [0.001, 1.00]
+  ],
+  segments: 20,
+  caps: true
+});
+
+let alpine_peak = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, 0.0],
+    [1.00, 0.0],
+    [0.82, 0.28],
+    [0.58, 0.62],
+    [0.32, 0.88],
+    [0.08, 0.98],
+    [0.001, 1.00]
+  ],
+  segments: 20,
+  caps: true
+});
+
+let pond_basin = capability.invoke("hypermedia.manifold.revolve", {
+  points: [
+    [0.001, 0.0],
+    [1.00, 0.0],
+    [0.96, 0.55],
+    [0.80, 0.92],
+    [0.001, 1.00]
+  ],
+  segments: 14,
+  caps: true
+});
+
+// === MATERIAL PALETTES ===
+// Regional Terrain, Alpine Snowline, Coastal Bay & Chains of Ponds
+let grass_monaro = [0.53, 0.51, 0.33, 1.0];
+let grass_tableland = [0.49, 0.48, 0.31, 1.0];
+let alpine_granite = [0.48, 0.47, 0.45, 1.0];
+let alpine_snow = [0.91, 0.93, 0.96, 1.0];
+let coastal_sand = [0.76, 0.69, 0.53, 1.0];
+let headland_rock = [0.42, 0.39, 0.36, 1.0];
+let tasman_sea = [0.14, 0.34, 0.46, 1.0];
+let lake_omeo_water = [0.22, 0.42, 0.48, 1.0];
+let pond_water = [0.18, 0.38, 0.36, 1.0];
+let track_dirt = [0.58, 0.48, 0.36, 1.0];
+let track_rut = [0.44, 0.35, 0.25, 1.0];
+
+// Colonial Timber, Weatherboard, Stone & Iron
+let slab_a = [0.46, 0.38, 0.29, 1.0];
+let slab_b = [0.39, 0.32, 0.24, 1.0];
+let sapling = [0.51, 0.43, 0.34, 1.0];
+let clay = [0.62, 0.54, 0.41, 1.0];
+let bark = [0.43, 0.30, 0.20, 1.0];
+let bark_dark = [0.35, 0.24, 0.16, 1.0];
+let weatherboard = [0.74, 0.71, 0.65, 1.0];
+let weatherboard_trim = [0.34, 0.27, 0.22, 1.0];
+let shingle_roof = [0.38, 0.33, 0.29, 1.0];
+let gaol_log = [0.36, 0.27, 0.19, 1.0];
+let gaol_log_alt = [0.31, 0.23, 0.16, 1.0];
+let stone = [0.46, 0.44, 0.40, 1.0];
+let stone_dark = [0.34, 0.32, 0.29, 1.0];
+let brick_red = [0.58, 0.31, 0.24, 1.0];
+let iron = [0.16, 0.16, 0.17, 1.0];
+let interior = [0.07, 0.06, 0.05, 1.0];
+let wood = [0.43, 0.31, 0.21, 1.0];
+let wood_dark = [0.30, 0.21, 0.14, 1.0];
+let canvas = [0.85, 0.81, 0.71, 1.0];
+let brass = [0.78, 0.62, 0.25, 1.0];
+let dial_enamel = [0.94, 0.92, 0.86, 1.0];
+let ember = [0.88, 0.36, 0.10, 1.0];
+
+// Botanical Foliage & Bark
+let bark_cream = [0.74, 0.69, 0.61, 1.0];
+let bark_ochre = [0.58, 0.44, 0.32, 1.0];
+let snowgum_bark = [0.78, 0.76, 0.73, 1.0];
+let foliage_silver = [0.60, 0.67, 0.65, 1.0];
+let foliage_glaucous = [0.50, 0.59, 0.57, 1.0];
+let foliage_snowgum = [0.38, 0.49, 0.38, 1.0];
+let foliage_snowgum_light = [0.48, 0.57, 0.44, 1.0];
+
+// === 1. UNIFIED EXHIBIT 01 REGIONAL CORRIDOR WORLD DIORAMA ===
+// Spatial layout (right-handed Y-up metres on a 28 m x 20 m open-world synthesis table):
+//   NW (-9, -6): Limestone Plains / Kembery Slab Outstation + Ingelara Chains of Ponds
+//   W  (-9, +1): Mt Kosciuszko (Targangal, 2226 m) + Pass Britannia Fork + Brass Pocket Watch Beacon
+//   SW (-8, +6): Lake Omeo (Margongono, 699.7 m) + Historic 1858 Omeo Log Gaol
+//   C  ( 0,  0): Kariwon / Currawang Clearing + 1834 Slab Hut + Lhotsky Cart + E. pulvigera
+//   SE (+9, +5): Twofold Bay / Bilgalera (0 m) + Oswald Brierly 1842 Whaling Cottage & Tryworks
+let scene = capability.invoke("hypermedia.manifold.sweep_assembly_profile", {
+  title: "Exhibit 01: Beyond the Limits — Lhotsky, McFarlane & Omeo (1834–1866)",
+  parts: [
+    // =========================================================================
+    // A. REGIONAL PLINTH, GEOMORPHIC CORRIDOR & TASMAN BAY
+    // =========================================================================
+    { key: "corridor_plinth", shape: "box", width: 28.0, height: 0.46, depth: 20.0, translation: [0.0, -0.23, 0.0], color: grass_monaro, roughness: 0.96, metallic: 0.0 },
+    { key: "corridor_skirt", shape: "box", width: 28.06, height: 0.18, depth: 20.06, translation: [0.0, -0.38, 0.0], color: track_rut, roughness: 0.97, metallic: 0.0 },
+
+    // Canberra / Monaro / Tindery undulating tablelands (NW & N)
+    { key: "monaro_plateau_nw", mesh: terrain_mound, scale: [6.5, 0.55, 5.2], translation: [-8.2, 0.0, -5.8], color: grass_tableland, roughness: 0.95, metallic: 0.0, shading: "smooth" },
+    { key: "monaro_ridge_n", mesh: terrain_mound, scale: [7.2, 0.48, 4.4], translation: [0.4, 0.0, -6.4], color: grass_monaro, roughness: 0.95, metallic: 0.0, shading: "smooth" },
+
+    // Mt Kosciuszko / Snowy Gorge / Pass Britannia Alpine Massif (W)
+    { key: "kosciuszko_base", mesh: alpine_peak, scale: [5.4, 3.6, 5.0], translation: [-9.6, 0.0, -0.2], color: alpine_granite, roughness: 0.93, metallic: 0.0, shading: "smooth" },
+    { key: "kosciuszko_snowcap", mesh: alpine_peak, scale: [2.8, 1.55, 2.6], translation: [-9.6, 2.25, -0.2], color: alpine_snow, roughness: 0.72, metallic: 0.0, shading: "smooth" },
+    { key: "pass_britannia_saddle", mesh: terrain_mound, scale: [4.2, 1.35, 3.6], translation: [-5.6, 0.0, 0.8], color: alpine_granite, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "pass_britannia_snow_patch", mesh: terrain_mound, scale: [2.6, 0.35, 2.2], translation: [-5.6, 1.15, 0.8], color: alpine_snow, roughness: 0.74, metallic: 0.0, shading: "smooth" },
+
+    // Lake Omeo (Margongono) endorheic basin & terrace (SW)
+    { key: "omeo_basin_rim", mesh: terrain_mound, scale: [5.8, 0.52, 4.2], translation: [-8.2, 0.0, 5.6], color: grass_tableland, roughness: 0.95, metallic: 0.0, shading: "smooth" },
+    { key: "lake_omeo_water", mesh: pond_basin, scale: [2.1, 0.16, 1.4], translation: [-9.4, 0.24, 6.3], color: lake_omeo_water, roughness: 0.22, metallic: 0.08, shading: "smooth" },
+
+    // Twofold Bay / Bilgalera Coastal Bay, Sand Spit & Headland Bluff (SE)
+    { key: "twofold_bay_sea", shape: "box", width: 8.4, height: 0.30, depth: 8.2, translation: [9.8, -0.06, 5.9], color: tasman_sea, roughness: 0.18, metallic: 0.10 },
+    { key: "bilgalera_beach", shape: "box", width: 7.2, height: 0.18, depth: 3.4, translation: [7.8, 0.02, 2.8], color: coastal_sand, roughness: 0.92, metallic: 0.0 },
+    { key: "bilgalera_headland", mesh: terrain_mound, scale: [4.2, 0.95, 3.6], translation: [11.0, 0.0, -0.8], color: headland_rock, roughness: 0.93, metallic: 0.0, shading: "smooth" },
+
+    // CSIRO TR 43/01 Chains of Ponds (5 intact 1834 spring-fed oval ponds, Ingelara / N corridor)
+    { key: "cop_pond_1", mesh: pond_basin, scale: [0.65, 0.08, 0.45], translation: [-4.4, 0.01, -5.4], color: pond_water, roughness: 0.22, metallic: 0.06, shading: "smooth" },
+    { key: "cop_pond_2", mesh: pond_basin, scale: [0.58, 0.08, 0.42], translation: [-2.8, 0.01, -5.8], color: pond_water, roughness: 0.22, metallic: 0.06, shading: "smooth" },
+    { key: "cop_pond_3", mesh: pond_basin, scale: [0.72, 0.08, 0.50], translation: [-1.1, 0.01, -5.3], color: pond_water, roughness: 0.22, metallic: 0.06, shading: "smooth" },
+    { key: "cop_pond_4", mesh: pond_basin, scale: [0.55, 0.08, 0.40], translation: [0.7, 0.01, -5.7], color: pond_water, roughness: 0.22, metallic: 0.06, shading: "smooth" },
+    { key: "cop_pond_5", mesh: pond_basin, scale: [0.64, 0.08, 0.44], translation: [2.4, 0.01, -5.3], color: pond_water, roughness: 0.22, metallic: 0.06, shading: "smooth" },
+
+    // Historic Monaro-Bundian Route Spine connecting all 5 Nexus Portals
+    { key: "route_limestone_kariwon", shape: "box", width: 8.6, height: 0.05, depth: 0.85, translation: [-4.0, 0.02, -3.2], rotation: [0.0, -0.58, 0.0], color: track_dirt, roughness: 0.95, metallic: 0.0 },
+    { key: "route_kariwon_pass", shape: "box", width: 6.4, height: 0.05, depth: 0.75, translation: [-2.8, 0.03, 0.6], rotation: [0.0, -0.18, 0.0], color: track_dirt, roughness: 0.95, metallic: 0.0 },
+    { key: "route_pass_omeo", shape: "box", width: 5.8, height: 0.05, depth: 0.75, translation: [-6.4, 0.03, 3.6], rotation: [0.0, 1.15, 0.0], color: track_dirt, roughness: 0.95, metallic: 0.0 },
+    { key: "route_kariwon_twofold", shape: "box", width: 8.2, height: 0.05, depth: 0.78, translation: [4.2, 0.02, 1.6], rotation: [0.0, -0.26, 0.0], color: track_dirt, roughness: 0.95, metallic: 0.0 },
+
+    // =========================================================================
+    // B. NEXUS 01: LIMESTONE PLAINS / KEMBERY OUTSTATION SLAB HUT (NW)
+    // =========================================================================
+    { key: "kemb_hut_body", shape: "box", width: 2.30, height: 1.05, depth: 1.55, translation: [-8.8, 0.92, -6.0], rotation: [0.0, 0.26, 0.0], color: slab_a, roughness: 0.88, metallic: 0.0 },
+    { key: "kemb_hut_roof_f", shape: "box", width: 2.55, height: 0.08, depth: 1.18, translation: [-8.68, 1.68, -5.54], rotation: [0.58, 0.26, 0.0], color: bark, roughness: 0.92, metallic: 0.0 },
+    { key: "kemb_hut_roof_b", shape: "box", width: 2.55, height: 0.08, depth: 1.18, translation: [-8.92, 1.68, -6.46], rotation: [-0.58, 0.26, 0.0], color: bark_dark, roughness: 0.92, metallic: 0.0 },
+    { key: "kemb_hut_chimney", shape: "box", width: 0.56, height: 1.80, depth: 0.68, translation: [-10.05, 1.32, -6.32], rotation: [0.0, 0.26, 0.0], color: stone, roughness: 0.92, metallic: 0.0 },
+
+    // =========================================================================
+    // C. NEXUS 02: KARIWON CLEARING — MONARO SLAB HUT, THREEMASTER CART & HEARTH
+    // =========================================================================
+    { key: "kariwon_pad", mesh: terrain_mound, scale: [4.6, 0.16, 3.8], translation: [-0.4, 0.0, 0.0], color: grass_tableland, roughness: 0.95, metallic: 0.0, shading: "smooth" },
+    { key: "kariwon_hut_walls", shape: "box", width: 2.80, height: 1.24, depth: 1.84, translation: [-1.4, 0.78, -0.9], color: slab_b, roughness: 0.88, metallic: 0.0 },
+    { key: "kariwon_hut_clay", shape: "box", width: 2.70, height: 1.18, depth: 1.76, translation: [-1.4, 0.78, -0.9], color: clay, roughness: 0.94, metallic: 0.0 },
+    { key: "kariwon_hut_door", shape: "box", width: 0.52, height: 1.04, depth: 0.06, translation: [-1.25, 0.68, 0.03], color: wood_dark, roughness: 0.84, metallic: 0.02 },
+    { key: "kariwon_hut_roof_f", shape: "box", width: 3.16, height: 0.08, depth: 1.44, translation: [-1.4, 1.66, -0.34], rotation: [0.58, 0.0, 0.0], color: bark, roughness: 0.91, metallic: 0.0 },
+    { key: "kariwon_hut_roof_b", shape: "box", width: 3.16, height: 0.08, depth: 1.44, translation: [-1.4, 1.66, -1.46], rotation: [-0.58, 0.0, 0.0], color: bark_dark, roughness: 0.91, metallic: 0.0 },
+    { key: "kariwon_hut_ridge", shape: "box", width: 3.20, height: 0.10, depth: 0.18, translation: [-1.4, 2.08, -0.9], color: bark_dark, roughness: 0.92, metallic: 0.0 },
+    { key: "kariwon_hut_chimney", shape: "box", width: 0.64, height: 2.30, depth: 0.84, translation: [-3.06, 1.24, -0.9], color: stone, roughness: 0.92, metallic: 0.0 },
+
+    // Lhotsky 1834 "Threemaster" Covered Cart beside Kariwon Hut
+    { key: "cart_bed", shape: "box", width: 0.96, height: 0.36, depth: 1.42, translation: [1.65, 0.62, 0.30], color: wood, roughness: 0.80, metallic: 0.02 },
+    { key: "cart_hood", mesh: barrel, scale: [2.6, 2.8, 2.6], translation: [1.65, 1.02, 0.30], rotation: [1.5708, 0.0, 0.0], color: canvas, roughness: 0.90, metallic: 0.0, shading: "smooth" },
+    { key: "cart_wheel_l", shape: "torus", radius: 0.42, minor_radius: 0.04, translation: [1.06, 0.44, 0.30], rotation: [0.0, 0.0, 1.5708], color: wood_dark, roughness: 0.78, metallic: 0.05, shading: "smooth" },
+    { key: "cart_wheel_r", shape: "torus", radius: 0.42, minor_radius: 0.04, translation: [2.24, 0.44, 0.30], rotation: [0.0, 0.0, 1.5708], color: wood_dark, roughness: 0.78, metallic: 0.05, shading: "smooth" },
+    { key: "cart_shaft_l", shape: "box", width: 0.06, height: 0.06, depth: 1.30, translation: [1.35, 0.46, 1.45], rotation: [0.15, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02 },
+    { key: "cart_shaft_r", shape: "box", width: 0.06, height: 0.06, depth: 1.30, translation: [1.95, 0.46, 1.45], rotation: [0.15, 0.0, 0.0], color: wood, roughness: 0.78, metallic: 0.02 },
+
+    // Camp Hearth & Specimen Chest
+    { key: "camp_hearth_ring", shape: "torus", radius: 0.32, minor_radius: 0.07, translation: [0.25, 0.16, 1.25], rotation: [1.5708, 0.0, 0.0], color: stone_dark, roughness: 0.94, metallic: 0.0, shading: "smooth" },
+    { key: "camp_hearth_ember", mesh: canopy_puff, scale: [0.20, 0.10, 0.20], translation: [0.25, 0.18, 1.25], color: ember, roughness: 0.80, metallic: 0.0, shading: "smooth" },
+    { key: "camp_chest", shape: "box", width: 0.44, height: 0.28, depth: 0.32, translation: [0.88, 0.24, 1.05], rotation: [0.0, -0.32, 0.0], color: brick_red, roughness: 0.56, metallic: 0.08 },
+
+    // Eucalyptus pulvigera (Silver-leafed Mountain Gum) stand around Kariwon
+    { key: "epulv_1_trunk", mesh: root_bole, scale: [0.22, 1.15, 0.22], translation: [-3.9, 0.65, -2.5], color: bark_ochre, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "epulv_1_crown", mesh: canopy_puff, scale: [1.18, 0.82, 1.12], translation: [-3.9, 1.85, -2.5], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "epulv_2_trunk", mesh: root_bole, scale: [0.20, 1.05, 0.20], translation: [0.8, 0.60, -3.2], color: bark_cream, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "epulv_2_crown", mesh: canopy_puff, scale: [1.08, 0.78, 1.04], translation: [0.8, 1.72, -3.2], color: foliage_glaucous, roughness: 0.87, metallic: 0.0, shading: "smooth" },
+    { key: "epulv_3_trunk", mesh: root_bole, scale: [0.19, 1.00, 0.19], translation: [3.6, 0.56, -2.2], color: bark_ochre, roughness: 0.88, metallic: 0.0, shading: "smooth" },
+    { key: "epulv_3_crown", mesh: canopy_puff, scale: [1.02, 0.74, 0.98], translation: [3.6, 1.62, -2.2], color: foliage_silver, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // =========================================================================
+    // D. NEXUS 03: PASS BRITANNIA — ALPINE SNOW GUM & 1834 BRASS POCKET WATCH
+    // =========================================================================
+    { key: "epauc_1_trunk", mesh: tapered_limb, scale: [0.18, 1.05, 0.18], translation: [-6.4, 1.62, 0.1], rotation: [0.12, 0.0, 0.18], color: snowgum_bark, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "epauc_1_crown", mesh: canopy_puff, scale: [0.98, 0.62, 0.94], translation: [-6.5, 2.38, 0.1], color: foliage_snowgum, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+    { key: "epauc_2_trunk", mesh: tapered_limb, scale: [0.16, 0.95, 0.16], translation: [-4.9, 1.56, 1.5], rotation: [-0.10, 0.0, -0.22], color: snowgum_bark, roughness: 0.82, metallic: 0.0, shading: "smooth" },
+    { key: "epauc_2_crown", mesh: canopy_puff, scale: [0.90, 0.58, 0.86], translation: [-4.8, 2.26, 1.5], color: foliage_snowgum_light, roughness: 0.86, metallic: 0.0, shading: "smooth" },
+
+    // Lhotsky 1834 Brass Pocket Watch & Compass Fob Chronometric Marker (92.53 km Mutong offset)
+    { key: "watch_plinth", shape: "box", width: 0.72, height: 0.68, depth: 0.72, translation: [-5.6, 1.48, 0.8], color: stone_dark, roughness: 0.90, metallic: 0.0 },
+    { key: "watch_case", mesh: cyl, scale: [0.36, 0.12, 0.36], translation: [-5.6, 1.92, 0.8], rotation: [0.22, 0.17, 0.0], color: brass, roughness: 0.30, metallic: 0.90, shading: "smooth" },
+    { key: "watch_bezel", shape: "torus", radius: 0.36, minor_radius: 0.04, translation: [-5.6, 1.94, 0.8], rotation: [1.79, 0.0, 0.17], color: brass, roughness: 0.28, metallic: 0.92, shading: "smooth" },
+    { key: "watch_dial", mesh: cyl, scale: [0.29, 0.04, 0.29], translation: [-5.6, 1.98, 0.81], rotation: [0.22, 0.17, 0.0], color: dial_enamel, roughness: 0.35, metallic: 0.05, shading: "smooth" },
+    { key: "watch_crown", mesh: cyl, scale: [0.06, 0.14, 0.06], translation: [-5.54, 2.02, 0.42], rotation: [1.5708, 0.17, 0.0], color: brass, roughness: 0.28, metallic: 0.92, shading: "smooth" },
+
+    // =========================================================================
+    // E. NEXUS 04: LAKE OMEO (MARGONGONO) & HISTORIC 1858 OMEO LOG GAOL (SW)
+    // =========================================================================
+    { key: "gaol_pad", shape: "box", width: 3.40, height: 0.18, depth: 2.80, translation: [-6.4, 0.44, 5.8], rotation: [0.0, -0.26, 0.0], color: clay, roughness: 0.94, metallic: 0.0 },
+    { key: "gaol_log_tier_1", shape: "box", width: 2.60, height: 0.42, depth: 2.00, translation: [-6.4, 0.72, 5.8], rotation: [0.0, -0.26, 0.0], color: gaol_log, roughness: 0.88, metallic: 0.0 },
+    { key: "gaol_log_tier_2", shape: "box", width: 2.66, height: 0.42, depth: 2.06, translation: [-6.4, 1.14, 5.8], rotation: [0.0, -0.26, 0.0], color: gaol_log_alt, roughness: 0.89, metallic: 0.0 },
+    { key: "gaol_log_tier_3", shape: "box", width: 2.60, height: 0.42, depth: 2.00, translation: [-6.4, 1.56, 5.8], rotation: [0.0, -0.26, 0.0], color: gaol_log, roughness: 0.88, metallic: 0.0 },
+    { key: "gaol_grille", shape: "box", width: 0.56, height: 0.44, depth: 0.08, translation: [-6.12, 1.24, 6.76], rotation: [0.0, -0.26, 0.0], color: iron, roughness: 0.48, metallic: 0.86 },
+    { key: "gaol_door", shape: "box", width: 0.64, height: 1.12, depth: 0.08, translation: [-6.76, 1.06, 6.60], rotation: [0.0, -0.26, 0.0], color: wood_dark, roughness: 0.80, metallic: 0.12 },
+    { key: "gaol_roof_f", shape: "box", width: 3.00, height: 0.09, depth: 1.50, translation: [-6.26, 2.02, 6.30], rotation: [0.54, -0.26, 0.0], color: shingle_roof, roughness: 0.90, metallic: 0.0 },
+    { key: "gaol_roof_b", shape: "box", width: 3.00, height: 0.09, depth: 1.50, translation: [-6.54, 2.02, 5.30], rotation: [-0.54, -0.26, 0.0], color: shingle_roof, roughness: 0.90, metallic: 0.0 },
+    { key: "gaol_ridge", shape: "box", width: 3.04, height: 0.11, depth: 0.20, translation: [-6.4, 2.40, 5.8], rotation: [0.0, -0.26, 0.0], color: bark_dark, roughness: 0.92, metallic: 0.0 },
+
+    // =========================================================================
+    // F. NEXUS 05: TWOFOLD BAY / BILGALERA — 1842 WHALING COTTAGE & TRYWORKS (SE)
+    // =========================================================================
+    { key: "bilgalera_cottage", shape: "box", width: 2.70, height: 1.18, depth: 1.90, translation: [7.6, 0.72, 1.4], rotation: [0.0, 0.35, 0.0], color: weatherboard, roughness: 0.82, metallic: 0.0 },
+    { key: "bilgalera_verandah_roof", shape: "box", width: 2.86, height: 0.08, depth: 0.90, translation: [7.24, 1.24, 2.38], rotation: [0.32, 0.35, 0.0], color: shingle_roof, roughness: 0.88, metallic: 0.0 },
+    { key: "bilgalera_roof_f", shape: "box", width: 2.94, height: 0.09, depth: 1.40, translation: [7.42, 1.62, 1.90], rotation: [0.56, 0.35, 0.0], color: shingle_roof, roughness: 0.88, metallic: 0.0 },
+    { key: "bilgalera_roof_b", shape: "box", width: 2.94, height: 0.09, depth: 1.40, translation: [7.78, 1.62, 0.90], rotation: [-0.56, 0.35, 0.0], color: weatherboard_trim, roughness: 0.88, metallic: 0.0 },
+    { key: "bilgalera_chimney", shape: "box", width: 0.56, height: 2.15, depth: 0.56, translation: [8.88, 1.18, 0.92], rotation: [0.0, 0.35, 0.0], color: brick_red, roughness: 0.90, metallic: 0.0 },
+
+    // Tryworks hearth, twin iron try-pots & whaling slipway jetty
+    { key: "tryworks_masonry", shape: "box", width: 1.38, height: 0.64, depth: 0.92, translation: [9.6, 0.44, 2.6], rotation: [0.0, 0.35, 0.0], color: brick_red, roughness: 0.92, metallic: 0.0 },
+    { key: "tryworks_pot_1", mesh: cyl, scale: [0.24, 0.28, 0.24], translation: [9.38, 0.84, 2.52], color: iron, roughness: 0.45, metallic: 0.86, shading: "smooth" },
+    { key: "tryworks_pot_2", mesh: cyl, scale: [0.24, 0.28, 0.24], translation: [9.84, 0.84, 2.68], color: iron, roughness: 0.45, metallic: 0.86, shading: "smooth" },
+    { key: "whaling_jetty", shape: "box", width: 0.92, height: 0.14, depth: 3.60, translation: [7.6, 0.24, 5.2], rotation: [0.0, 0.18, 0.0], color: wood_dark, roughness: 0.86, metallic: 0.02 },
+    { key: "whaleboat_hull", mesh: barrel, scale: [1.6, 4.2, 1.4], translation: [8.9, 0.18, 6.2], rotation: [1.5708, 0.0, 0.45], color: weatherboard_trim, roughness: 0.78, metallic: 0.04, shading: "smooth" }
+  ]
+});
+
+// === 2. TWO-TIER MODE-B CONSTITUENCY ASSEMBLY (AREF / IOVR / INST) ===
+// Composes all 7 sealed Wave 1 + Wave 2 Permissive Commons Mode-A .10d v2 Open Masters
+// into a single zero-duplication Mode-B assembly with exact Plucker-orthogonal PGA motors.
+let constituency = capability.invoke("hypermedia.manifold.compose_assembly_10d", {
+  assembly_frame: scene.container_10d,
+  archetypes: [
+    {
+      leaf_key: "lhotsky_1834_cart",
+      resource: "lhotsky_1834_cart",
+      taxon_or_class_iri: "https://qualia.poiesis.org/entities/lhotsky-1834-cart"
+    },
+    {
+      leaf_key: "monaro_slab_hut_1834",
+      resource: "monaro_slab_hut_1834",
+      taxon_or_class_iri: "https://qualia.poiesis.org/entities/monaro-slab-hut-1834"
+    },
+    {
+      leaf_key: "eucalyptus_pulvigera",
+      resource: "eucalyptus_pulvigera",
+      taxon_or_class_iri: "https://ecopunk.org/entity/taxa/eucalyptus-pulvigera"
+    },
+    {
+      leaf_key: "eucalyptus_pauciflora",
+      resource: "eucalyptus_pauciflora",
+      taxon_or_class_iri: "https://ecopunk.org/entity/taxa/eucalyptus-pauciflora"
+    },
+    {
+      leaf_key: "bilgalera_whaling_cottage_1842",
+      resource: "bilgalera_whaling_cottage_1842",
+      taxon_or_class_iri: "https://qualia.poiesis.org/entities/bilgalera-whaling-cottage-1842"
+    },
+    {
+      leaf_key: "omeo_log_gaol_1858",
+      resource: "omeo_log_gaol_1858",
+      taxon_or_class_iri: "https://qualia.poiesis.org/entities/omeo-log-gaol-1858"
+    },
+    {
+      leaf_key: "lhotsky_brass_pocket_watch_1834",
+      resource: "lhotsky_brass_pocket_watch_1834",
+      taxon_or_class_iri: "https://qualia.poiesis.org/entities/lhotsky-brass-pocket-watch-1834"
+    }
+  ],
+  instances: [
+    {
+      leaf_key: "lhotsky_1834_cart",
+      entity_iri: "https://history.civics.au/aref/inst_cart_kariwon_camp_1834",
+      local_pga_motor: [1.0, 0.0, 0.0, 0.0, -1.6, 0.0, -0.25, 0.0],
+      age_days: 68.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "lhotsky_1834_cart",
+      entity_iri: "https://history.civics.au/aref/inst_cart_mutong_waypoint_1834",
+      local_pga_motor: [0.976296007, 0.0, -0.216439614, 0.0, -2.326529784, 0.0, -0.098788473, 0.0],
+      age_days: 64.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "monaro_slab_hut_1834",
+      entity_iri: "https://history.civics.au/aref/inst_slab_hut_kariwon_station_1834",
+      local_pga_motor: [1.0, 0.0, 0.0, 0.0, 1.7, -0.12, 0.8, 0.0],
+      age_days: 365.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "monaro_slab_hut_1834",
+      entity_iri: "https://history.civics.au/aref/inst_slab_hut_limestone_kembery_1834",
+      local_pga_motor: [0.991444861, 0.0, 0.130526192, 0.0, 0.0, 0.0, 0.0, 0.0],
+      age_days: 2190.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "eucalyptus_pulvigera",
+      entity_iri: "https://history.civics.au/aref/inst_epulvigera_kariwon_woodland_batch",
+      local_pga_motor: [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+      age_days: 14600.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "eucalyptus_pulvigera",
+      entity_iri: "https://history.civics.au/aref/inst_epulvigera_cooma_michelago_woodland",
+      local_pga_motor: [0.953716951, 0.0, 0.3007058, 0.0, 0.0, 0.0, 0.0, 0.0],
+      age_days: 12775.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "eucalyptus_pauciflora",
+      entity_iri: "https://history.civics.au/aref/inst_epauciflora_kosciuszko_treeline_batch",
+      local_pga_motor: [0.987688341, 0.0, 0.156434465, 0.0, 0.0, 121.485665893, 0.0, 19.2414392],
+      age_days: 29200.0,
+      uniform_scale: 0.88
+    },
+    {
+      leaf_key: "eucalyptus_pauciflora",
+      entity_iri: "https://history.civics.au/aref/inst_epauciflora_namadgi_bimberi_treeline",
+      local_pga_motor: [0.898794046, 0.0, -0.438371147, 0.0, 0.0, 62.915583241, 0.0, -30.685980275],
+      age_days: 23725.0,
+      uniform_scale: 0.92
+    },
+    {
+      leaf_key: "bilgalera_whaling_cottage_1842",
+      entity_iri: "https://history.civics.au/aref/inst_bilgalera_whaling_cottage_1842",
+      local_pga_motor: [0.573576436, 0.0, 0.819152044, 0.0, 0.0, -0.430182327, 0.0, -0.614364033],
+      age_days: 0.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "omeo_log_gaol_1858",
+      entity_iri: "https://history.civics.au/aref/inst_omeo_log_gaol_1858",
+      local_pga_motor: [0.991444861, 0.0, -0.130526192, 0.0, -8.139846599, 0.0, 7.123404898, 0.0],
+      age_days: 0.0,
+      uniform_scale: 1.0
+    },
+    {
+      leaf_key: "lhotsky_brass_pocket_watch_1834",
+      entity_iri: "https://history.civics.au/aref/inst_pocket_watch_pass_britannia_mutong_offset",
+      local_pga_motor: [0.996345296, 0.0, 0.085416923, 0.0, -0.165818735, -0.572898545, -0.114582491, -0.049114731],
+      age_days: 73.0,
+      uniform_scale: 1.0
+    }
+  ]
+});
+
+let mut asset = {
+  files: [
+    { key: "exhibit_01_world.10d", resource: scene.container_10d },
+    { key: "exhibit_01_constituency_assembly.10d", resource: constituency.assembly },
+    { key: "exhibit_01_world_turntable.png", resource: scene.turntable_png },
+    { key: "exhibit_01_world_blueprint.svg", resource: scene.blueprint_svg }
+  ]
+};

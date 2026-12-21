@@ -1,0 +1,41 @@
+@context:
+  q42: "https://ns.webcivics.net/q42#"
+  episteme: "https://ns.webcivics.net/plenum/episteme#"
+  bio: "https://ns.webcivics.net/bio#"
+  civics: "https://history.civics.au/ns#"
+  spdx: "http://spdx.org/rdf/terms#"
+schema_version: "yaml-ld-q42/v2"
+id: "urn:civics:history:australian-history:root"
+title: "Australian History — Spatio-Temporal Historical Semantic Geometry Commons (history.civics.au)"
+author: "Timothy Charles Holborn"
+spdx_license: "CC-BY-NC-ND-4.0"
+permissive_commons_target: "https://github.com/mediaprophet/license"
+created_at: "2026-12-21"
+invariants:
+  no_ascii_policy: true
+  text_encoding: "UTF-8"
+  binary_semantic_format: "CBOR-LD (CBLD)"
+  prolog_sentinel_mib: 42
+  data_before_3d_synthesis: true
+  epistemic_modalities:
+    - "episteme:Empirical"
+    - "episteme:Inferential"
+    - "episteme:CulturalTradition"
+    - "episteme:Allegorical"
+    - "episteme:Hypothetical"
+    - "episteme:Fictional"
+topology:
+  governance: "00_governance_and_schemas/"
+  raw_archives: "01_raw_archives/"
+  staging_extracted: "02_staging_extracted/"
+  hmc_packages: "03_hmc_packages/"
+  semantic_geometry: "04_semantic_geometry/"
+  plenum_3d_prep: "05_plenum_3d_prep/"
+  scripts_and_notebooks: "06_scripts_and_notebooks/"
+  investigations: "investigations/"
+  exhibits: "exhibits/"
+exhibits:
+  - id: "urn:civics:history:exhibit:beyond-the-limits-lhotsky-mcfarlane"
+    path: "exhibits/beyond_the_limits_lhotsky_mcfarlane/"
+    seed_source_dir: "C:/github/lhotsky"
+    status: "research_and_acquisition"

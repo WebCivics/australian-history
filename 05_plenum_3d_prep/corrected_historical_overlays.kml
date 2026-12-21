@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>history.civics.au — Corrected Historical Map Overlays &amp; Verified Anchors (WP-02)</name>
+    <GroundOverlay>
+      <name>strzelecki1840_mcfarlins_sn (1840)</name>
+      <description>MCFAR-C05: Re-anchored from broken local Omeo KML box (-36.67..-37.22, 147.60..148.16) to engraved graticule (34.5S..39.0S, 145.0E..150.0E) | 1-sigma ellipse: 5320.1m x 3176.9m @ 131.4 deg</description>
+      <Icon><href>../02_staging_extracted/plates/mcfarlane_omeo_gippsland_cartography_p1_strzelecki1840_mcfarlins_sn.png</href></Icon>
+      <LatLonBox>
+        <north>-34.5</north>
+        <south>-39.0</south>
+        <east>150.0</east>
+        <west>145.0</west>
+        <rotation>0.0</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <GroundOverlay>
+      <name>arrowsmith1842_omeo_twofold (1842)</name>
+      <description>Aligned to engraved graticule (35.0S..38.5S, 146.5E..150.5E) with Var. 10 deg 20 min E noted at Twofold Bay | 1-sigma ellipse: 3748.5m x 2478.1m @ 123.9 deg</description>
+      <Icon><href>../02_staging_extracted/plates/mcfarlane_omeo_gippsland_cartography_p1_arrowsmith1842_omeo_twofold.png</href></Icon>
+      <LatLonBox>
+        <north>-35.0</north>
+        <south>-38.5</south>
+        <east>150.5</east>
+        <west>146.5</west>
+        <rotation>-0.81</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <GroundOverlay>
+      <name>andrews1977_route_map (1834)</name>
+      <description>Preserves Lhotsky's 1834 Mutong dead-reckoning offset (92.5 km SW of true Dalgety) as explicit historical evidence | 1-sigma ellipse: 1220.3m x 513.5m @ 173.7 deg</description>
+      <Icon><href>../02_staging_extracted/plates/lhotsky_1834_alps_expedition_corpus_p16_andrews1977_route_map.png</href></Icon>
+      <LatLonBox>
+        <north>-35.2</north>
+        <south>-37.35</south>
+        <east>150.1</east>
+        <west>147.55</west>
+        <rotation>0.0</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <GroundOverlay>
+      <name>andrews_lhotsky_townsend_route (1846)</name>
+      <description>Registered to modern topographic Main Range anchors (Mt Kosciuszko, Mowamba, Dalgety/Mutong) | 1-sigma ellipse: 400.6m x 125.0m @ 161.8 deg</description>
+      <Icon><href>../02_staging_extracted/plates/mcfarlane_omeo_gippsland_cartography_p1_andrews_lhotsky_townsend_route.png</href></Icon>
+      <LatLonBox>
+        <north>-36.35</north>
+        <south>-36.7</south>
+        <east>148.95</east>
+        <west>148.15</west>
+        <rotation>0.0</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <GroundOverlay>
+      <name>monaro_runs_1848_1850 (1850)</name>
+      <description>Aligned to Cooma, Delegate, Corrowang/Currawang, and 1850 Cape Howe-Indi border line | 1-sigma ellipse: 751.1m x 165.9m @ 6.9 deg</description>
+      <Icon><href>../02_staging_extracted/plates/mcfarlane_omeo_gippsland_cartography_p18_monaro_runs_1848_1850.png</href></Icon>
+      <LatLonBox>
+        <north>-35.6</north>
+        <south>-37.25</south>
+        <east>149.65</east>
+        <west>148.1</west>
+        <rotation>0.0</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <GroundOverlay>
+      <name>bundian_route_maps (1843)</name>
+      <description>ICIP-governed corridor anchored to Targangal, Delegate, and Bilgalera (Twofold Bay) | 1-sigma ellipse: 470.8m x 125.0m @ 7.5 deg</description>
+      <Icon><href>../02_staging_extracted/plates/bundian_way_and_chains_of_ponds_ecology_p3_bundian_route_maps.png</href></Icon>
+      <LatLonBox>
+        <north>-36.3</north>
+        <south>-37.35</south>
+        <east>150.05</east>
+        <west>148.15</west>
+        <rotation>0.0</rotation>
+      </LatLonBox>
+    </GroundOverlay>
+    <Placemark>
+      <name>Yass Plains, NSW</name>
+      <Point><coordinates>148.9136,-34.8406,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Limestone Plains / Kembery (Canberra, ACT)</name>
+      <Point><coordinates>149.13,-35.2809,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cooma (Kuma), Monaro, NSW</name>
+      <Point><coordinates>149.1264,-36.2353,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mutong / Dalgety, Snowy River, NSW</name>
+      <Point><coordinates>148.8364,-36.5067,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mt Kosciuszko (Targangal), NSW</name>
+      <Point><coordinates>148.2633,-36.4559,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Mt Terrible / Rams Head spur (Lhotsky Mt King William IV candidate)</name>
+      <Point><coordinates>148.36,-36.54,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Pilot (6,005 ft), NSW-Vic watershed</name>
+      <Point><coordinates>148.205833,-36.754167,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>The Cobberas, Alpine National Park, Vic</name>
+      <Point><coordinates>148.075724,-36.882943,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Kariwon / Plato's Plains / Currawang (Carrwang), NSW</name>
+      <Point><coordinates>148.85,-36.98,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Delegate (Dziliket / Dillighett), NSW</name>
+      <Point><coordinates>148.9408,-37.0439,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Suggan Buggan, Vic</name>
+      <Point><coordinates>148.336198,-36.947398,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Macfarlane's Flat, upper Snowy borderland, Vic</name>
+      <Point><coordinates>148.262457,-36.85243,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Wulgulmerang (Ryrie's Coangillimbran), Vic</name>
+      <Point><coordinates>148.325435,-37.045208,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>McKillops Bridge, Snowy River gorge, Vic</name>
+      <Point><coordinates>148.413486,-37.084042,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Lake Omeo (Margongono) / Benambra, Vic</name>
+      <Point><coordinates>147.703423,-36.955242,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>McFarlanes / McFarlins Sn (KML historic pin), Vic</name>
+      <Point><coordinates>147.621178,-36.763647,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Nunniong Plateau, Vic</name>
+      <Point><coordinates>147.961714,-37.159853,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Twofold Bay / Tullemullerer / Bilgalera / Eden, NSW</name>
+      <Point><coordinates>149.9,-37.08,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Cape Howe (NSW-Vic coastal border anchor)</name>
+      <Point><coordinates>149.978,-37.505,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Corner Inlet, South Gippsland, Vic</name>
+      <Point><coordinates>146.3167,-38.75,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Western Port, Vic</name>
+      <Point><coordinates>145.25,-38.4,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Melbourne / Port Phillip, Vic</name>
+      <Point><coordinates>144.9631,-37.8136,0</coordinates></Point>
+    </Placemark>
+  </Document>
+</kml>

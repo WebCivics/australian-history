@@ -1,0 +1,101 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix civics:  <https://history.civics.au/ns#> .
+@prefix plate:   <https://history.civics.au/plate/> .
+
+plate:strzelecki1840_mcfarlins_sn a civics:GeoreferencedPlate ;
+    rdfs:label "Route from Yass Plains by the Australian Alps and Gipps Land, to Port Phillip (Strzelecki 1840 / HoC Paper 120, 9 Mar 1841)"@en ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p1_strzelecki1840_mcfarlins_sn.png" ;
+    civics:blake3 "3e1eed6f559dbc7d45aa27764442d4aaf8b0579d0561d5e39fb48ece8efaf2d7" ;
+    civics:epochYear "1840"^^xsd:integer ;
+    civics:magneticDeclinationDegE "9.8"^^xsd:decimal ;
+    civics:boundNorth "-34.5"^^xsd:decimal ;
+    civics:boundSouth "-39.0"^^xsd:decimal ;
+    civics:boundEast "150.0"^^xsd:decimal ;
+    civics:boundWest "145.0"^^xsd:decimal ;
+    civics:sigmaMajorM "5320.1"^^xsd:decimal ;
+    civics:sigmaMinorM "3176.9"^^xsd:decimal ;
+    civics:ellipseAzimuthDeg "131.4"^^xsd:decimal ;
+    civics:rmsErrorM "5956.6"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+plate:arrowsmith1842_omeo_twofold a civics:GeoreferencedPlate ;
+    rdfs:label "The South Eastern Portion of Australia (John Arrowsmith 1842 — Alps, Moneroo, Omeo & Twofold Bay Crop)"@en ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p1_arrowsmith1842_omeo_twofold.png" ;
+    civics:blake3 "7dc5c427069135d6a26d512eb53da6bef3fae254f36719b278621df9c373a073" ;
+    civics:epochYear "1842"^^xsd:integer ;
+    civics:magneticDeclinationDegE "10.33"^^xsd:decimal ;
+    civics:boundNorth "-35.0"^^xsd:decimal ;
+    civics:boundSouth "-38.5"^^xsd:decimal ;
+    civics:boundEast "150.5"^^xsd:decimal ;
+    civics:boundWest "146.5"^^xsd:decimal ;
+    civics:sigmaMajorM "3748.5"^^xsd:decimal ;
+    civics:sigmaMinorM "2478.1"^^xsd:decimal ;
+    civics:ellipseAzimuthDeg "123.9"^^xsd:decimal ;
+    civics:rmsErrorM "4283.3"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+plate:andrews1977_route_map a civics:GeoreferencedPlate ;
+    rdfs:label "Lhotsky 1834 Second Part Route Map (Limestone Plains to Mt King William IV & Pass Britannia, A. E. J. Andrews 1977)"@en ;
+    civics:filename "lhotsky_1834_alps_expedition_corpus_p16_andrews1977_route_map.png" ;
+    civics:blake3 "f8535f84f5ca9626464e60407232a770ff1261d3bd3d4ee7457d65548fb79901" ;
+    civics:epochYear "1834"^^xsd:integer ;
+    civics:magneticDeclinationDegE "9.5"^^xsd:decimal ;
+    civics:boundNorth "-35.2"^^xsd:decimal ;
+    civics:boundSouth "-37.35"^^xsd:decimal ;
+    civics:boundEast "150.1"^^xsd:decimal ;
+    civics:boundWest "147.55"^^xsd:decimal ;
+    civics:sigmaMajorM "1220.3"^^xsd:decimal ;
+    civics:sigmaMinorM "513.5"^^xsd:decimal ;
+    civics:ellipseAzimuthDeg "173.7"^^xsd:decimal ;
+    civics:rmsErrorM "1843.7"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+plate:andrews_lhotsky_townsend_route a civics:GeoreferencedPlate ;
+    rdfs:label "Lhotsky First Excursion (1-7 Mar 1834) & Surveyor Townsend Routes (1842 & 1846, Main Range)"@en ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p1_andrews_lhotsky_townsend_route.png" ;
+    civics:blake3 "dda93b51d91e006d56b622abb55001b0feea7532a366479ff592eba793437d19" ;
+    civics:epochYear "1846"^^xsd:integer ;
+    civics:magneticDeclinationDegE "9.8"^^xsd:decimal ;
+    civics:boundNorth "-36.35"^^xsd:decimal ;
+    civics:boundSouth "-36.7"^^xsd:decimal ;
+    civics:boundEast "148.95"^^xsd:decimal ;
+    civics:boundWest "148.15"^^xsd:decimal ;
+    civics:sigmaMajorM "400.6"^^xsd:decimal ;
+    civics:sigmaMinorM "125.0"^^xsd:decimal ;
+    civics:ellipseAzimuthDeg "161.8"^^xsd:decimal ;
+    civics:rmsErrorM "603.3"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+plate:monaro_runs_1848_1850 a civics:GeoreferencedPlate ;
+    rdfs:label "Monaro Squatting Runs 1848-1850 (William Bradley's Runs & NSW-Victoria Straight-Line Border)"@en ;
+    civics:filename "mcfarlane_omeo_gippsland_cartography_p18_monaro_runs_1848_1850.png" ;
+    civics:blake3 "bd04d046d61caca46b0849b215da9b11bdf525ec2f8c71ac79f787dc20b9fe5a" ;
+    civics:epochYear "1850"^^xsd:integer ;
+    civics:magneticDeclinationDegE "10.0"^^xsd:decimal ;
+    civics:boundNorth "-35.6"^^xsd:decimal ;
+    civics:boundSouth "-37.25"^^xsd:decimal ;
+    civics:boundEast "149.65"^^xsd:decimal ;
+    civics:boundWest "148.1"^^xsd:decimal ;
+    civics:sigmaMajorM "751.1"^^xsd:decimal ;
+    civics:sigmaMinorM "165.9"^^xsd:decimal ;
+    civics:ellipseAzimuthDeg "6.9"^^xsd:decimal ;
+    civics:rmsErrorM "1090.8"^^xsd:decimal ;
+    civics:icipFlag "references_first_peoples_history" .
+
+plate:bundian_route_maps a civics:GeoreferencedPlate ;
+    rdfs:label "Bundian Way Heritage & Touring Route (Targangal / Mt Kosciuszko to Bilgalera / Twofold Bay)"@en ;
+    civics:filename "bundian_way_and_chains_of_ponds_ecology_p3_bundian_route_maps.png" ;
+    civics:blake3 "6ac7a2d5bacc19a6a72152524c7f0f2c914d662034f627ba203d92cb29937b66" ;
+    civics:epochYear "1843"^^xsd:integer ;
+    civics:magneticDeclinationDegE "9.9"^^xsd:decimal ;
+    civics:boundNorth "-36.3"^^xsd:decimal ;
+    civics:boundSouth "-37.35"^^xsd:decimal ;
+    civics:boundEast "150.05"^^xsd:decimal ;
+    civics:boundWest "148.15"^^xsd:decimal ;
+    civics:sigmaMajorM "470.8"^^xsd:decimal ;
+    civics:sigmaMinorM "125.0"^^xsd:decimal ;
+    civics:ellipseAzimuthDeg "7.5"^^xsd:decimal ;
+    civics:rmsErrorM "657.6"^^xsd:decimal ;
+    civics:icipFlag "contains_cultural_material_requires_icip_review" .

@@ -1,0 +1,90 @@
+{
+  "schema": "synth.asset.changelog/v1",
+  "asset_id": "urn:qualia:synth:asset",
+  "head_rev": 1,
+  "total_effort_minutes": 0,
+  "revisions": [
+    {
+      "rev_number": 1,
+      "revision_id": "r1",
+      "predecessor_ids": [],
+      "action": "Commit",
+      "created_at_epoch_s": 1797851317,
+      "user": {
+        "did": "did:q42:person:timothy-charles-holborn",
+        "display_name": "Timothy Charles Holborn",
+        "role": "Steward",
+        "organization": "Webizen / Qualia",
+        "jurisdiction": "AU",
+        "work_status": "SelfFunded"
+      },
+      "agent": {
+        "agent_id": "agent-pid-22808",
+        "model_name": "Antigravity Agent",
+        "model_version": "2026-11",
+        "role": "authoring",
+        "within_validated_scope": true
+      },
+      "harness": {
+        "harness_name": "Webizen AI Synth MCP",
+        "synth_version": "0.0.41.32",
+        "synth_binary_sha256": "154065cb6edf9ff9ab4295f9c55dad01863f70573bba556229645b0e66e7971f",
+        "gpu_backend": "auto",
+        "quality_profile": "exhibit"
+      },
+      "source_vibe_sha256": "6cb44e82532c65df511f83e8cd682c8d7674b4cf7e645ceb04bcc77185965866",
+      "outputs_merkle_root": "4b905f95063e329831491bbb8a664733abcd3b2c8e3ce8a9066d77cbbd78d17b",
+      "hmc_sha256": "18099e3e2ed941c0edcdeeef13fe75fef02e5c5b0b03f0ee25235bc4f3d142f1",
+      "epistemic_horizon_q42_sha256": null,
+      "changed_resources": [
+        {
+          "key": "exhibit_01_constituency_assembly.10d",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "21147a73de602c51e0db4d834c40e27131ec5956933379c2aa335986a7e97af9",
+          "bytes": 30848
+        },
+        {
+          "key": "exhibit_01_world.10d",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "40235c8a898c3562f808a657f9feb88f7795093b5fd3e1875851d942be63e96e",
+          "bytes": 174592
+        },
+        {
+          "key": "exhibit_01_world_blueprint.svg",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "116e05768a7551ed42eb6e24f17b1022a48970a1d804f19c31f9a14f3fa4f264",
+          "bytes": 93053
+        },
+        {
+          "key": "exhibit_01_world_turntable.png",
+          "op": "Added",
+          "old_sha256": null,
+          "new_sha256": "f210241fe3581b181a498563a47138bd16a4c1f665fa87c72babaff612287c8f",
+          "bytes": 24042
+        }
+      ],
+      "economics": {
+        "human_effort_minutes": 0,
+        "capital_advanced_cents": 0,
+        "reimbursable_expense_cents": 0,
+        "currency": "AUD",
+        "work_status": "SelfFunded",
+        "input_tokens": null,
+        "output_tokens": null,
+        "reasoning_tokens": null,
+        "local_inference": false,
+        "wall_time_ms": 0,
+        "asset_work_units": 110396,
+        "peak_ram_bytes": 3532672,
+        "estimated_energy_joules": null
+      },
+      "license_contract_digest": "997b8dee2916981acce50defb060d10e45c9f4b293763267865389d626d0f1f3",
+      "revision_commitment_sha256": "047f13ae16fc980b0b53fab3b49454ba9530c7030e40787d33f385d9fc1c2385",
+      "attestation_kind": "host_build_attestation",
+      "summary": "Produced asset package via synth_produce_present"
+    }
+  ]
+}

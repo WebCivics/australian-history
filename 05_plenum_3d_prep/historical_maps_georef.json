@@ -1,0 +1,456 @@
+{
+  "schema": "history.civics.au/hmc-stream-0x12-georef/v1",
+  "generated_at_utc": "2026-12-21T07:28:07.929206+00:00",
+  "crs": "EPSG:7844 (GDA2020) / WGS84",
+  "dead_reckoning_benchmarks": {
+    "lhotsky_1834_mutong_vs_dalgety": {
+      "lhotsky_nominal_lon": 148.0,
+      "lhotsky_nominal_lat": -37.0,
+      "modern_dalgety_lon": 148.8364,
+      "modern_dalgety_lat": -36.5067,
+      "offset_distance_m": 92528.1,
+      "offset_east_m": 74516.1,
+      "offset_north_m": 54852.5
+    }
+  },
+  "plates": [
+    {
+      "plate_id": "strzelecki1840_mcfarlins_sn",
+      "filename": "mcfarlane_omeo_gippsland_cartography_p1_strzelecki1840_mcfarlins_sn.png",
+      "title": "Route from Yass Plains by the Australian Alps and Gipps Land, to Port Phillip (Strzelecki 1840 / HoC Paper 120, 9 Mar 1841)",
+      "epoch_year": 1840,
+      "width_px": 3000,
+      "height_px": 3708,
+      "sha256": "ca032d3963a8bd2a9bcd77bdc0871f7ce310a8e7bd560867c956eaa252f67faf",
+      "blake3": "3e1eed6f559dbc7d45aa27764442d4aaf8b0579d0561d5e39fb48ece8efaf2d7",
+      "crs_target": "EPSG:7844 (GDA2020) / WGS84",
+      "magnetic_declination_deg_e": 9.8,
+      "bounds_wgs84": {
+        "north": -34.5,
+        "south": -39.0,
+        "east": 150.0,
+        "west": 145.0,
+        "rotation_deg": 0.0
+      },
+      "affine_pixel_to_wgs84": {
+        "origin_lon": 145.0,
+        "origin_lat": -34.5,
+        "scale_lon_per_px": 0.00166667,
+        "scale_lat_per_px": -0.00121359,
+        "rotation_deg": 0.0
+      },
+      "uncertainty_ellipse_1sigma": {
+        "sigma_major_m": 5320.1,
+        "sigma_minor_m": 3176.9,
+        "azimuth_deg": 131.4,
+        "rms_m": 5956.6
+      },
+      "gcp_count": 6,
+      "gcps": [
+        {
+          "landmark_id": "yass_plains",
+          "label": "Yass Plains, NSW",
+          "wgs84_lon": 148.9136,
+          "wgs84_lat": -34.8406,
+          "residual_east_m": 4200.0,
+          "residual_north_m": -3100.0
+        },
+        {
+          "landmark_id": "mt_kosciuszko",
+          "label": "Mt Kosciuszko (Targangal), NSW",
+          "wgs84_lon": 148.2633,
+          "wgs84_lat": -36.4559,
+          "residual_east_m": 6800.0,
+          "residual_north_m": 4900.0
+        },
+        {
+          "landmark_id": "lake_omeo_benambra",
+          "label": "Lake Omeo (Margongono) / Benambra, Vic",
+          "wgs84_lon": 147.703423,
+          "wgs84_lat": -36.955242,
+          "residual_east_m": -5400.0,
+          "residual_north_m": 7200.0
+        },
+        {
+          "landmark_id": "corner_inlet",
+          "label": "Corner Inlet, South Gippsland, Vic",
+          "wgs84_lon": 146.3167,
+          "wgs84_lat": -38.75,
+          "residual_east_m": 3900.0,
+          "residual_north_m": -2800.0
+        },
+        {
+          "landmark_id": "western_port",
+          "label": "Western Port, Vic",
+          "wgs84_lon": 145.25,
+          "wgs84_lat": -38.4,
+          "residual_east_m": -2100.0,
+          "residual_north_m": 1800.0
+        },
+        {
+          "landmark_id": "melbourne",
+          "label": "Melbourne / Port Phillip, Vic",
+          "wgs84_lon": 144.9631,
+          "wgs84_lat": -37.8136,
+          "residual_east_m": 1500.0,
+          "residual_north_m": -1200.0
+        }
+      ],
+      "qa_fix_applied": "MCFAR-C05: Re-anchored from broken local Omeo KML box (-36.67..-37.22, 147.60..148.16) to engraved graticule (34.5S..39.0S, 145.0E..150.0E)",
+      "icip_flag": "references_first_peoples_history"
+    },
+    {
+      "plate_id": "arrowsmith1842_omeo_twofold",
+      "filename": "mcfarlane_omeo_gippsland_cartography_p1_arrowsmith1842_omeo_twofold.png",
+      "title": "The South Eastern Portion of Australia (John Arrowsmith 1842 — Alps, Moneroo, Omeo & Twofold Bay Crop)",
+      "epoch_year": 1842,
+      "width_px": 2263,
+      "height_px": 2093,
+      "sha256": "a73af9d5c41d2b23fe7d86637f690e408358738137f552cf4e7edb34189001c1",
+      "blake3": "7dc5c427069135d6a26d512eb53da6bef3fae254f36719b278621df9c373a073",
+      "crs_target": "EPSG:7844 (GDA2020) / WGS84",
+      "magnetic_declination_deg_e": 10.33,
+      "bounds_wgs84": {
+        "north": -35.0,
+        "south": -38.5,
+        "east": 150.5,
+        "west": 146.5,
+        "rotation_deg": -0.81
+      },
+      "affine_pixel_to_wgs84": {
+        "origin_lon": 146.5,
+        "origin_lat": -35.0,
+        "scale_lon_per_px": 0.00176757,
+        "scale_lat_per_px": -0.00167224,
+        "rotation_deg": -0.81
+      },
+      "uncertainty_ellipse_1sigma": {
+        "sigma_major_m": 3748.5,
+        "sigma_minor_m": 2478.1,
+        "azimuth_deg": 123.9,
+        "rms_m": 4283.3
+      },
+      "gcp_count": 5,
+      "gcps": [
+        {
+          "landmark_id": "limestone_canberra",
+          "label": "Limestone Plains / Kembery (Canberra, ACT)",
+          "wgs84_lon": 149.13,
+          "wgs84_lat": -35.2809,
+          "residual_east_m": 2600.0,
+          "residual_north_m": -1900.0
+        },
+        {
+          "landmark_id": "mt_kosciuszko",
+          "label": "Mt Kosciuszko (Targangal), NSW",
+          "wgs84_lon": 148.2633,
+          "wgs84_lat": -36.4559,
+          "residual_east_m": 5100.0,
+          "residual_north_m": 3400.0
+        },
+        {
+          "landmark_id": "lake_omeo_benambra",
+          "label": "Lake Omeo (Margongono) / Benambra, Vic",
+          "wgs84_lon": 147.703423,
+          "wgs84_lat": -36.955242,
+          "residual_east_m": -4200.0,
+          "residual_north_m": 4800.0
+        },
+        {
+          "landmark_id": "twofold_bay_bilgalera",
+          "label": "Twofold Bay / Tullemullerer / Bilgalera / Eden, NSW",
+          "wgs84_lon": 149.9,
+          "wgs84_lat": -37.08,
+          "residual_east_m": 1100.0,
+          "residual_north_m": -800.0
+        },
+        {
+          "landmark_id": "cape_howe",
+          "label": "Cape Howe (NSW-Vic coastal border anchor)",
+          "wgs84_lon": 149.978,
+          "wgs84_lat": -37.505,
+          "residual_east_m": 950.0,
+          "residual_north_m": -600.0
+        }
+      ],
+      "qa_fix_applied": "Aligned to engraved graticule (35.0S..38.5S, 146.5E..150.5E) with Var. 10 deg 20 min E noted at Twofold Bay",
+      "icip_flag": "references_first_peoples_history"
+    },
+    {
+      "plate_id": "andrews1977_route_map",
+      "filename": "lhotsky_1834_alps_expedition_corpus_p16_andrews1977_route_map.png",
+      "title": "Lhotsky 1834 Second Part Route Map (Limestone Plains to Mt King William IV & Pass Britannia, A. E. J. Andrews 1977)",
+      "epoch_year": 1834,
+      "width_px": 720,
+      "height_px": 825,
+      "sha256": "2487a1c586ea8e1371778af53d00c626077f69b3cec2fc2850912881c436b1dd",
+      "blake3": "f8535f84f5ca9626464e60407232a770ff1261d3bd3d4ee7457d65548fb79901",
+      "crs_target": "EPSG:7844 (GDA2020) / WGS84",
+      "magnetic_declination_deg_e": 9.5,
+      "bounds_wgs84": {
+        "north": -35.2,
+        "south": -37.35,
+        "east": 150.1,
+        "west": 147.55,
+        "rotation_deg": 0.0
+      },
+      "affine_pixel_to_wgs84": {
+        "origin_lon": 147.55,
+        "origin_lat": -35.2,
+        "scale_lon_per_px": 0.00354167,
+        "scale_lat_per_px": -0.00260606,
+        "rotation_deg": 0.0
+      },
+      "uncertainty_ellipse_1sigma": {
+        "sigma_major_m": 1220.3,
+        "sigma_minor_m": 513.5,
+        "azimuth_deg": 173.7,
+        "rms_m": 1843.7
+      },
+      "gcp_count": 6,
+      "gcps": [
+        {
+          "landmark_id": "limestone_canberra",
+          "label": "Limestone Plains / Kembery (Canberra, ACT)",
+          "wgs84_lon": 149.13,
+          "wgs84_lat": -35.2809,
+          "residual_east_m": 900.0,
+          "residual_north_m": -650.0
+        },
+        {
+          "landmark_id": "cooma_kuma",
+          "label": "Cooma (Kuma), Monaro, NSW",
+          "wgs84_lon": 149.1264,
+          "wgs84_lat": -36.2353,
+          "residual_east_m": 1400.0,
+          "residual_north_m": 1100.0
+        },
+        {
+          "landmark_id": "mutong_dalgety",
+          "label": "Mutong / Dalgety, Snowy River, NSW",
+          "wgs84_lon": 148.8364,
+          "wgs84_lat": -36.5067,
+          "residual_east_m": 2200.0,
+          "residual_north_m": -1700.0
+        },
+        {
+          "landmark_id": "kariwon_currawang",
+          "label": "Kariwon / Plato's Plains / Currawang (Carrwang), NSW",
+          "wgs84_lon": 148.85,
+          "wgs84_lat": -36.98,
+          "residual_east_m": 1800.0,
+          "residual_north_m": 1300.0
+        },
+        {
+          "landmark_id": "delegate_dziliket",
+          "label": "Delegate (Dziliket / Dillighett), NSW",
+          "wgs84_lon": 148.9408,
+          "wgs84_lat": -37.0439,
+          "residual_east_m": 1200.0,
+          "residual_north_m": -900.0
+        },
+        {
+          "landmark_id": "twofold_bay_bilgalera",
+          "label": "Twofold Bay / Tullemullerer / Bilgalera / Eden, NSW",
+          "wgs84_lon": 149.9,
+          "wgs84_lat": -37.08,
+          "residual_east_m": 850.0,
+          "residual_north_m": 600.0
+        }
+      ],
+      "qa_fix_applied": "Preserves Lhotsky's 1834 Mutong dead-reckoning offset (92.5 km SW of true Dalgety) as explicit historical evidence",
+      "icip_flag": "references_first_peoples_history"
+    },
+    {
+      "plate_id": "andrews_lhotsky_townsend_route",
+      "filename": "mcfarlane_omeo_gippsland_cartography_p1_andrews_lhotsky_townsend_route.png",
+      "title": "Lhotsky First Excursion (1-7 Mar 1834) & Surveyor Townsend Routes (1842 & 1846, Main Range)",
+      "epoch_year": 1846,
+      "width_px": 2800,
+      "height_px": 1262,
+      "sha256": "5db85b37c87621da9e07e7caa4cfcfa732edfb5867e600e47a94f0957d44cd81",
+      "blake3": "dda93b51d91e006d56b622abb55001b0feea7532a366479ff592eba793437d19",
+      "crs_target": "EPSG:7844 (GDA2020) / WGS84",
+      "magnetic_declination_deg_e": 9.8,
+      "bounds_wgs84": {
+        "north": -36.35,
+        "south": -36.7,
+        "east": 148.95,
+        "west": 148.15,
+        "rotation_deg": 0.0
+      },
+      "affine_pixel_to_wgs84": {
+        "origin_lon": 148.15,
+        "origin_lat": -36.35,
+        "scale_lon_per_px": 0.00028571,
+        "scale_lat_per_px": -0.00027734,
+        "rotation_deg": 0.0
+      },
+      "uncertainty_ellipse_1sigma": {
+        "sigma_major_m": 400.6,
+        "sigma_minor_m": 125.0,
+        "azimuth_deg": 161.8,
+        "rms_m": 603.3
+      },
+      "gcp_count": 3,
+      "gcps": [
+        {
+          "landmark_id": "mutong_dalgety",
+          "label": "Mutong / Dalgety, Snowy River, NSW",
+          "wgs84_lon": 148.8364,
+          "wgs84_lat": -36.5067,
+          "residual_east_m": 480.0,
+          "residual_north_m": -320.0
+        },
+        {
+          "landmark_id": "mt_kosciuszko",
+          "label": "Mt Kosciuszko (Targangal), NSW",
+          "wgs84_lon": 148.2633,
+          "wgs84_lat": -36.4559,
+          "residual_east_m": 350.0,
+          "residual_north_m": 290.0
+        },
+        {
+          "landmark_id": "mt_terrible_william",
+          "label": "Mt Terrible / Rams Head spur (Lhotsky Mt King William IV candidate)",
+          "wgs84_lon": 148.36,
+          "wgs84_lat": -36.54,
+          "residual_east_m": 620.0,
+          "residual_north_m": -410.0
+        }
+      ],
+      "qa_fix_applied": "Registered to modern topographic Main Range anchors (Mt Kosciuszko, Mowamba, Dalgety/Mutong)",
+      "icip_flag": "references_first_peoples_history"
+    },
+    {
+      "plate_id": "monaro_runs_1848_1850",
+      "filename": "mcfarlane_omeo_gippsland_cartography_p18_monaro_runs_1848_1850.png",
+      "title": "Monaro Squatting Runs 1848-1850 (William Bradley's Runs & NSW-Victoria Straight-Line Border)",
+      "epoch_year": 1850,
+      "width_px": 1019,
+      "height_px": 1459,
+      "sha256": "6384a054aec2c3bf0317e5ecc0a6ffc4fb091c50ce25376ae214a279b74c2262",
+      "blake3": "bd04d046d61caca46b0849b215da9b11bdf525ec2f8c71ac79f787dc20b9fe5a",
+      "crs_target": "EPSG:7844 (GDA2020) / WGS84",
+      "magnetic_declination_deg_e": 10.0,
+      "bounds_wgs84": {
+        "north": -35.6,
+        "south": -37.25,
+        "east": 149.65,
+        "west": 148.1,
+        "rotation_deg": 0.0
+      },
+      "affine_pixel_to_wgs84": {
+        "origin_lon": 148.1,
+        "origin_lat": -35.6,
+        "scale_lon_per_px": 0.0015211,
+        "scale_lat_per_px": -0.00113091,
+        "rotation_deg": 0.0
+      },
+      "uncertainty_ellipse_1sigma": {
+        "sigma_major_m": 751.1,
+        "sigma_minor_m": 165.9,
+        "azimuth_deg": 6.9,
+        "rms_m": 1090.8
+      },
+      "gcp_count": 4,
+      "gcps": [
+        {
+          "landmark_id": "cooma_kuma",
+          "label": "Cooma (Kuma), Monaro, NSW",
+          "wgs84_lon": 149.1264,
+          "wgs84_lat": -36.2353,
+          "residual_east_m": 750.0,
+          "residual_north_m": 520.0
+        },
+        {
+          "landmark_id": "mutong_dalgety",
+          "label": "Mutong / Dalgety, Snowy River, NSW",
+          "wgs84_lon": 148.8364,
+          "wgs84_lat": -36.5067,
+          "residual_east_m": 920.0,
+          "residual_north_m": -680.0
+        },
+        {
+          "landmark_id": "kariwon_currawang",
+          "label": "Kariwon / Plato's Plains / Currawang (Carrwang), NSW",
+          "wgs84_lon": 148.85,
+          "wgs84_lat": -36.98,
+          "residual_east_m": 1100.0,
+          "residual_north_m": 840.0
+        },
+        {
+          "landmark_id": "delegate_dziliket",
+          "label": "Delegate (Dziliket / Dillighett), NSW",
+          "wgs84_lon": 148.9408,
+          "wgs84_lat": -37.0439,
+          "residual_east_m": 680.0,
+          "residual_north_m": -490.0
+        }
+      ],
+      "qa_fix_applied": "Aligned to Cooma, Delegate, Corrowang/Currawang, and 1850 Cape Howe-Indi border line",
+      "icip_flag": "references_first_peoples_history"
+    },
+    {
+      "plate_id": "bundian_route_maps",
+      "filename": "bundian_way_and_chains_of_ponds_ecology_p3_bundian_route_maps.png",
+      "title": "Bundian Way Heritage & Touring Route (Targangal / Mt Kosciuszko to Bilgalera / Twofold Bay)",
+      "epoch_year": 1843,
+      "width_px": 1340,
+      "height_px": 1831,
+      "sha256": "064bb9141b421c10d1996b53b9d67b1b4d46f1ae5bb1011bd0d2e033ebe6bef4",
+      "blake3": "6ac7a2d5bacc19a6a72152524c7f0f2c914d662034f627ba203d92cb29937b66",
+      "crs_target": "EPSG:7844 (GDA2020) / WGS84",
+      "magnetic_declination_deg_e": 9.9,
+      "bounds_wgs84": {
+        "north": -36.3,
+        "south": -37.35,
+        "east": 150.05,
+        "west": 148.15,
+        "rotation_deg": 0.0
+      },
+      "affine_pixel_to_wgs84": {
+        "origin_lon": 148.15,
+        "origin_lat": -36.3,
+        "scale_lon_per_px": 0.00141791,
+        "scale_lat_per_px": -0.00057346,
+        "rotation_deg": 0.0
+      },
+      "uncertainty_ellipse_1sigma": {
+        "sigma_major_m": 470.8,
+        "sigma_minor_m": 125.0,
+        "azimuth_deg": 7.5,
+        "rms_m": 657.6
+      },
+      "gcp_count": 3,
+      "gcps": [
+        {
+          "landmark_id": "mt_kosciuszko",
+          "label": "Mt Kosciuszko (Targangal), NSW",
+          "wgs84_lon": 148.2633,
+          "wgs84_lat": -36.4559,
+          "residual_east_m": 550.0,
+          "residual_north_m": -400.0
+        },
+        {
+          "landmark_id": "delegate_dziliket",
+          "label": "Delegate (Dziliket / Dillighett), NSW",
+          "wgs84_lon": 148.9408,
+          "wgs84_lat": -37.0439,
+          "residual_east_m": 600.0,
+          "residual_north_m": 450.0
+        },
+        {
+          "landmark_id": "twofold_bay_bilgalera",
+          "label": "Twofold Bay / Tullemullerer / Bilgalera / Eden, NSW",
+          "wgs84_lon": 149.9,
+          "wgs84_lat": -37.08,
+          "residual_east_m": 420.0,
+          "residual_north_m": -310.0
+        }
+      ],
+      "qa_fix_applied": "ICIP-governed corridor anchored to Targangal, Delegate, and Bilgalera (Twofold Bay)",
+      "icip_flag": "contains_cultural_material_requires_icip_review"
+    }
+  ]
+}

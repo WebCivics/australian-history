@@ -1,0 +1,117 @@
+@context:
+  q42: "https://ns.webcivics.net/q42#"
+  episteme: "https://ns.webcivics.net/plenum/episteme#"
+  bio: "https://ns.webcivics.net/bio#"
+  qctx: "https://ns.webcivics.net/qctx#"
+  civics: "https://history.civics.au/ns#"
+  story: "https://history.civics.au/story/"
+  nexus: "https://history.civics.au/nexus/"
+  spdx: "http://spdx.org/rdf/terms#"
+schema_version: "yaml-ld-q42/v2"
+id: "urn:civics:history:exhibit:beyond-the-limits-lhotsky-mcfarlane"
+title: "Exhibit 01: Beyond the Limits — Lhotsky, McFarlane & Omeo (1834–1866)"
+subtitle: "4D Spatio-Temporal Open-World Exhibit & Multi-Story Navigator (history.civics.au)"
+author: "Timothy Charles Holborn"
+copyright: "Copyright (c) 2026 Timothy Charles Holborn"
+spdx_license: "CC-BY-NC-ND-4.0"
+permissive_commons_target: "https://github.com/mediaprophet/license"
+created_at: "2026-12-21"
+exhibit_number: 1
+work_packet: "WP-05"
+
+invariants:
+  no_ascii_policy: true
+  text_encoding: "UTF-8"
+  binary_semantic_format: "CBOR-LD (CBLD)"
+  prolog_sentinel_mib: 42
+  holographic_10d_v2_required: true
+  holographic_field_kind: "HOLO 0x0306"
+  two_tier_constituency:
+    - "AREF"
+    - "IOVR"
+    - "INST"
+  data_before_3d_synthesis: true
+  zero_raw_archive_duplication: true
+  photosensitive_flash_hz_max: 2.5
+  icip_governance:
+    mode: "fail_closed"
+    natural_person_shape: "bio:NaturalPersonShape"
+    human_belonging_continuum: "qctx:HumanBelongingContinuum"
+    protected_flag: "contains_cultural_material_requires_icip_review"
+    default_protected_visual_mode: "Symbolic_Origami_Silhouette"
+    protected_audio_muted_until_custodian_approval: true
+
+strata_hierarchy:
+  L0: "Continuum — SE Australia ELVIS DEM terrain tiles, atmospheric & thermometer weather shaders (129°F to 25°F, 28 Aug 1834 blizzard)"
+  L1: "Rigid/Articulated — PGA/XPBD/SKL2 rigged historical figures, horses, cattle, and AREF/INST made-world assemblies"
+  L2: "Soft-Body/Fluid — CSIRO TR 43/01 Chains-of-Ponds .m64 alluvial valley hydrology & post-1846 gully incision"
+  L3: "Molecular/Chemical — 1834 mineral specimens, alpine granite/slate & hydraulic sluicing sediment chemistry"
+  L4: "Cellular/Biological — Lhotsky Five Vegetation Systems, Eucalyptus pulvigera, Poa tussock, murnong & Bogong moth ecology"
+  L5: "Ecological/Geomorphic — Multi-epoch 1827–2026 Monaro–Alps–Omeo–Twofold Bay watershed & pastoral run transformation"
+  L6: "L6QuantumPhysics — Spectral .emf v4 reflectance/radiance calibration & quantum-chemistry pigment/mineral optics"
+
+canonical_graphs:
+  - id: "urn:civics:history:graph:australian-history-core-v1"
+    role: "Canonical epistemic claims (27+ claims with Subjective Logic b,d,u), natural persons, places, dossiers & plates"
+    uri: "qualia://history.civics.au/graph/australian_history_core_v1.q42"
+    relative_path: "../../04_semantic_geometry/australian_history_core_v1.q42"
+    format: "q42"
+    sentinel_budget_mib: 42
+    copy_policy: "reference_only_never_duplicate"
+  - id: "urn:civics:history:graph:georef-plates-v1"
+    role: "Georeferenced historical map plates with magnetic declination & TPS 2D uncertainty ellipses"
+    uri: "qualia://history.civics.au/graph/georef_plates_v1.q42"
+    relative_path: "../../04_semantic_geometry/georef_plates_v1.q42"
+    format: "q42"
+    sentinel_budget_mib: 42
+    copy_policy: "reference_only_never_duplicate"
+  - id: "urn:civics:history:graph:stories-registry-v1"
+    role: "Fable-style 4D Multi-Story / Mission Registry & Shared Spatio-Temporal Nexus Portals"
+    uri: "qualia://history.civics.au/exhibit/beyond_the_limits/stories_registry_v1.q42"
+    relative_path: "./stories_registry_v1.q42"
+    source_n3: "./stories_registry.n3"
+    format: "q42"
+    sentinel_budget_mib: 42
+
+permissive_commons_libraries:
+  policy: "Consume shared library assets strictly by content-addressed URI via AREF/IOVR/INST; upstream improvements live in poiesis/ and eco-intent/, never forked locally."
+  made_world_poiesis:
+    - id: "urn:qualia:poiesis:lhotsky-1834-cart"
+      uri: "qualia://poiesis/lhotsky-1834-cart"
+      repository_uri: "file:///C:/github/poiesis/lhotsky-1834-cart"
+      constituency_mode: "AREF/IOVR/INST"
+      role: "Lhotsky 1834 one-horse covered cart ('threemaster') decomposed into wheels, hood, specimen chests & expedition kit"
+      license: "PC-PAYDOWN-1.0"
+    - id: "urn:qualia:poiesis:monaro-slab-hut-1834"
+      uri: "qualia://poiesis/monaro-slab-hut-1834"
+      repository_uri: "file:///C:/github/poiesis/monaro-slab-hut-1834"
+      constituency_mode: "AREF/IOVR/INST"
+      role: "Epoch-swappable 1834 colonial slab-and-bark stockman hut archetype (Limestone, Mutong, Kariwon/Currawang, Delegate)"
+      license: "PC-PAYDOWN-1.0"
+  biosphere_eco_intent:
+    - id: "urn:qualia:eco-intent:eucalyptus-pulvigera"
+      uri: "qualia://eco-intent/eucalyptus-pulvigera"
+      repository_uri: "file:///C:/github/eco-intent/eucalyptus-pulvigera"
+      constituency_mode: "AREF/IOVR/INST"
+      evidence_q42_required: true
+      role: "Eucalyptus pulvigera botanical archetype (Lhotsky Vegetation System 4, Monaro & Tablelands)"
+      license: "PC-PAYDOWN-1.0"
+
+choreography:
+  navigator_vibe: "./spatio_temporal_navigator.vibe"
+  story_clock_flicks_per_sec: 705600000
+  epoch_range:
+    start_year: 1827
+    end_year: 2026
+    default_year: 1834
+  audience_profiles:
+    - "CivicsGeneralPublic"
+    - "AustralianSchools_Yr9_12"
+    - "ArchivalResearcher"
+    - "TraumaSafe_CalmClearing"
+  shared_nexus_portals:
+    - "nexus:limestone_kembery"
+    - "nexus:kariwon_currawang"
+    - "nexus:pass_britannia"
+    - "nexus:lake_omeo"
+    - "nexus:twofold_bay_bilgalera"

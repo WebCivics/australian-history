@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+# Large immutable binary archives are tracked via 01_raw_archives/acquisition_ledger.jsonl
+01_raw_archives/**/*.pdf
+01_raw_archives/**/*.tif
+01_raw_archives/**/*.tiff
+01_raw_archives/**/*.jp2
+01_raw_archives/**/*.png
+01_raw_archives/**/*.jpg
+# Re-downloadable Copernicus GLO-30 DEM GeoTIFFs
+05_plenum_3d_prep/dem_tiles/*.tif
+05_plenum_3d_prep/dem_tiles/*.tiff
+# Track processed dossiers & cropped plates; ignore temporary raw dumps
+02_staging_extracted/*
+!02_staging_extracted/dossiers/
+!02_staging_extracted/plates/
