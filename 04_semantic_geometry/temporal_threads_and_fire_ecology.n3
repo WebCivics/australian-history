@@ -1,0 +1,138 @@
+# Multi-Thread Spatio-Temporal & Fire-Ecology Lifecycle Ontology (.n3 -> .q42)
+# Encodes Historical Epoch, Seasonal Cycle, and Event-Relative (Cool Burn vs Hot Bushfire)
+# threads bound to geospatial areas/points and readable by VibeScript inside .hmc containers.
+# Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0 / Permissive Commons
+
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix geo:    <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix plenum: <https://ns.webcivics.net/plenum#> .
+@prefix time4d: <https://ns.webcivics.net/temporal-threads#> .
+@prefix fire:   <https://ns.webcivics.net/fire-ecology#> .
+@prefix civics: <https://history.civics.au/ns/history#> .
+
+<qualia://history.civics.au/temporal/registry> a time4d:TemporalThreadRegistry ;
+    dcterms:title "Multi-Thread Spatio-Temporal & Ecological Lifecycle Registry (SE Australian Highlands)" ;
+    dcterms:creator "Timothy Charles Holborn" ;
+    dcterms:license "CC-BY-NC-ND-4.0" ;
+    time4d:hasThread
+        <qualia://history.civics.au/temporal/thread-historical-1834-1866> ,
+        <qualia://history.civics.au/temporal/thread-seasonal-high-country> ,
+        <qualia://history.civics.au/temporal/thread-fire-cultural-cool-burn> ,
+        <qualia://history.civics.au/temporal/thread-fire-hot-crown-bushfire> .
+
+# 1. Extended Historical Epoch Thread (Multi-Decade)
+<qualia://history.civics.au/temporal/thread-historical-1834-1866> a time4d:HistoricalEpochThread ;
+    rdfs:label "1834–1866 High-Country Frontier, Pastoral Settlement & Gold Rush" ;
+    plenum:validFromYear 1834 ;
+    plenum:validToYear 1866 ;
+    plenum:forbidsModernProps "true"^^xsd:boolean ;
+    time4d:vibeEvaluator "evaluate_historical_epoch" ;
+    time4d:boundArea <qualia://history.civics.au/exhibit-01/world> .
+
+# 2. Cyclical Seasonal Thread (Annual High-Country Seasons)
+<qualia://history.civics.au/temporal/thread-seasonal-high-country> a time4d:SeasonalCycleThread ;
+    rdfs:label "SE Australian High-Country Seasonal Cycle (Snowpack, Cool-Burn Autumn, Spring Regrowth)" ;
+    time4d:cycleDays "365.25"^^xsd:double ;
+    time4d:vibeEvaluator "evaluate_seasonal_cycle" ;
+    time4d:boundArea <qualia://plenum/biome/snowy-high-country-alpine> ;
+    time4d:hasPhase
+        <qualia://history.civics.au/temporal/season-summer-dry> ,
+        <qualia://history.civics.au/temporal/season-autumn-cool-burn> ,
+        <qualia://history.civics.au/temporal/season-winter-snowpack> ,
+        <qualia://history.civics.au/temporal/season-spring-regrowth> .
+
+<qualia://history.civics.au/temporal/season-summer-dry> a time4d:SeasonalPhase ;
+    rdfs:label "Summer Dry (High Fuel Curing)" ;
+    time4d:dayOfYearStart 335 ; time4d:dayOfYearEnd 59 ;
+    fire:crownFireRisk "0.85"^^xsd:double ;
+    time4d:vibeAnimationTrigger "dry_tussock_wind_sway" .
+
+<qualia://history.civics.au/temporal/season-autumn-cool-burn> a time4d:SeasonalPhase ;
+    rdfs:label "Autumn Cool-Burn Window (Low Wind, Moist Duff)" ;
+    time4d:dayOfYearStart 60 ; time4d:dayOfYearEnd 151 ;
+    fire:coolBurnSuitable "true"^^xsd:boolean ;
+    time4d:vibeAnimationTrigger "autumn_mist_and_cool_burn_window" .
+
+<qualia://history.civics.au/temporal/season-winter-snowpack> a time4d:SeasonalPhase ;
+    rdfs:label "Winter Alpine Snowpack (>1400 m Kosciuszko Batholith)" ;
+    time4d:dayOfYearStart 152 ; time4d:dayOfYearEnd 243 ;
+    time4d:snowlineElevationMeters "1400.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "alpine_snow_accumulation" .
+
+<qualia://history.civics.au/temporal/season-spring-regrowth> a time4d:SeasonalPhase ;
+    rdfs:label "Spring Snowmelt & Fresh Herbaceous Regrowth" ;
+    time4d:dayOfYearStart 244 ; time4d:dayOfYearEnd 334 ;
+    time4d:vibeAnimationTrigger "spring_bloom_and_snowmelt_flow" .
+
+# 3A. Event-Relative Lifecycle Thread — Indigenous Cultural Cool Burn (Circular / Mosaic)
+<qualia://history.civics.au/temporal/thread-fire-cultural-cool-burn> a time4d:EventRelativeLifecycleThread , fire:CulturalCoolBurn ;
+    rdfs:label "Cultural Cool Burn Lifecycle (Circular Mosaic Burn -> Escape Corridors -> Fresh Regrowth -> Wildlife)" ;
+    fire:burnPattern "circular_mosaic_with_wildlife_escape_corridors" ;
+    fire:flameHeightMetersMax "1.2"^^xsd:double ;
+    fire:canopyScorch "false"^^xsd:boolean ;
+    civics:icipAttributionNote "Respects Indigenous cultural fire knowledge; ecological lifecycle model only—no restricted ceremonial depiction." ;
+    time4d:vibeEvaluator "evaluate_fire_lifecycle" ;
+    time4d:boundPoint <qualia://history.civics.au/place/kariwon> , <qualia://history.civics.au/place/bundian-way> ;
+    time4d:hasStage
+        <qualia://history.civics.au/temporal/cool-burn-stage-1-ignition> ,
+        <qualia://history.civics.au/temporal/cool-burn-stage-2-green-pick> ,
+        <qualia://history.civics.au/temporal/cool-burn-stage-3-wildlife-forage> .
+
+<qualia://history.civics.au/temporal/cool-burn-stage-1-ignition> a time4d:LifecycleStage ;
+    rdfs:label "Stage 1: Low-Intensity Circular Trickle Burn (Animals Escape Safely)" ;
+    time4d:daysAfterEventMin "0.0"^^xsd:double ; time4d:daysAfterEventMax "2.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "cool_burn_circular_low_ember_smoke" ;
+    time4d:groundAlbedoTint "light_grey_ash_mosaic" ;
+    time4d:wildlifeBehaviour "calm_exit_via_escape_corridor" .
+
+<qualia://history.civics.au/temporal/cool-burn-stage-2-green-pick> a time4d:LifecycleStage ;
+    rdfs:label "Stage 2: Fresh Native Herbs & Tussock Grass Regrowth (Green Pick)" ;
+    time4d:daysAfterEventMin "14.0"^^xsd:double ; time4d:daysAfterEventMax "45.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "fresh_green_herb_and_grass_sprout" ;
+    time4d:groundAlbedoTint "vibrant_fresh_green_pick" ;
+    time4d:wildlifeBehaviour "returning_foragers" .
+
+<qualia://history.civics.au/temporal/cool-burn-stage-3-wildlife-forage> a time4d:LifecycleStage ;
+    rdfs:label "Stage 3: Wildlife Grazing Concentration & Predictable Food Landscape" ;
+    time4d:daysAfterEventMin "45.0"^^xsd:double ; time4d:daysAfterEventMax "180.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "macropod_grazing_on_fresh_mosaic" ;
+    time4d:groundAlbedoTint "lush_mosaic_woodland_understory" ;
+    time4d:wildlifeBehaviour "sustained_grazing_on_fresh_herbs" .
+
+# 3B. Event-Relative Lifecycle Thread — Hot Crown Bushfire (Dense Unmanaged Fuel Load)
+<qualia://history.civics.au/temporal/thread-fire-hot-crown-bushfire> a time4d:EventRelativeLifecycleThread , fire:HotCrownBushfire ;
+    rdfs:label "Hot Crown Bushfire Lifecycle (Dense Combustible Fuel -> Crown Scorch -> Erosion -> Slow Epicormic Recovery)" ;
+    fire:burnPattern "uncontrolled_high_intensity_crown_fire" ;
+    fire:fuelDensityTriggerTreesPerHa "450.0"^^xsd:double ;
+    fire:flameHeightMetersMax "25.0"^^xsd:double ;
+    fire:canopyScorch "true"^^xsd:boolean ;
+    time4d:vibeEvaluator "evaluate_fire_lifecycle" ;
+    time4d:boundPoint <qualia://history.civics.au/place/pass-britannia> , <qualia://history.civics.au/place/omeo> ;
+    time4d:hasStage
+        <qualia://history.civics.au/temporal/hot-fire-stage-1-crown-blaze> ,
+        <qualia://history.civics.au/temporal/hot-fire-stage-2-blackened-erosion> ,
+        <qualia://history.civics.au/temporal/hot-fire-stage-3-epicormic-recovery> .
+
+<qualia://history.civics.au/temporal/hot-fire-stage-1-crown-blaze> a time4d:LifecycleStage ;
+    rdfs:label "Stage 1: High-Intensity Crown Bushfire & Ember Storm" ;
+    time4d:daysAfterEventMin "0.0"^^xsd:double ; time4d:daysAfterEventMax "5.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "crown_bushfire_plume_and_embers" ;
+    time4d:groundAlbedoTint "incandescent_char_and_ash" ;
+    time4d:wildlifeBehaviour "urgent_flee_habitat_loss" .
+
+<qualia://history.civics.au/temporal/hot-fire-stage-2-blackened-erosion> a time4d:LifecycleStage ;
+    rdfs:label "Stage 2: Blackened Trunks, Hydrophobic Ash & Hillslope Erosion" ;
+    time4d:daysAfterEventMin "5.0"^^xsd:double ; time4d:daysAfterEventMax "120.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "charred_stems_and_ash_runoff" ;
+    time4d:groundAlbedoTint "deep_charcoal_blackened_soil" ;
+    time4d:wildlifeBehaviour "vacated_burn_scar" .
+
+<qualia://history.civics.au/temporal/hot-fire-stage-3-epicormic-recovery> a time4d:LifecycleStage ;
+    rdfs:label "Stage 3: Slow Epicormic Trunk Sprouting & Lignotuber Recovery (0.3–5 Years)" ;
+    time4d:daysAfterEventMin "120.0"^^xsd:double ; time4d:daysAfterEventMax "1825.0"^^xsd:double ;
+    time4d:vibeAnimationTrigger "epicormic_eucalypt_trunk_sprouts" ;
+    time4d:groundAlbedoTint "recovering_bracken_and_epicormic_green" ;
+    time4d:wildlifeBehaviour "gradual_recolonization" .

@@ -100,3 +100,54 @@ pure fn observer_path(places: List, edges: List, purpose: String) budget(steps: 
     }
     return route;
 }
+
+// Multi-Thread Spatio-Temporal Evaluators (reading .q42 temporal threads inside .hmc)
+// 1. Extended Historical Epoch Thread (1834–1866; zero modern vehicles/props)
+pure fn evaluate_historical_epoch(year: f64) -> Record {
+    return {
+        year: year,
+        modern_props_allowed: false,
+        lhotsky_cart_visible: year >= 1834.0 && year <= 1835.0,
+        settler_stone_chimney_huts_visible: year >= 1836.0,
+        bilgalera_whaling_visible: year >= 1842.0,
+        omeo_alluvial_gold_visible: year >= 1851.0,
+        chains_of_ponds_incised: year >= 1852.0,
+        omeo_log_gaol_visible: year >= 1858.0
+    };
+}
+
+// 2. Cyclical Seasonal Thread (day_of_year 0..365)
+pure fn evaluate_seasonal_cycle(day_of_year: f64) -> Record {
+    if day_of_year >= 60.0 && day_of_year <= 151.0 {
+        return {season: "autumn_cool_burn", cool_burn_suitable: true, snowline_m: 2400.0, animation: "autumn_mist_and_cool_burn_window"};
+    }
+    if day_of_year >= 152.0 && day_of_year <= 243.0 {
+        return {season: "winter_snowpack", cool_burn_suitable: false, snowline_m: 1400.0, animation: "alpine_snow_accumulation"};
+    }
+    if day_of_year >= 244.0 && day_of_year <= 334.0 {
+        return {season: "spring_regrowth", cool_burn_suitable: false, snowline_m: 1950.0, animation: "spring_bloom_and_snowmelt_flow"};
+    }
+    return {season: "summer_dry", cool_burn_suitable: false, snowline_m: 2500.0, animation: "dry_tussock_wind_sway"};
+}
+
+// 3. Event-Relative Fire-Ecology Lifecycle Thread (days_after_event >= 0)
+//    regime == "cultural_cool_burn" (circular mosaic with wildlife escape corridors -> green pick -> wildlife forage)
+//    regime == "hot_crown_bushfire" (dense fuel crown blaze -> blackened erosion -> slow epicormic recovery)
+pure fn evaluate_fire_lifecycle(regime: String, days_after_event: f64) -> Record {
+    if regime == "cultural_cool_burn" {
+        if days_after_event <= 2.0 {
+            return {stage: "cool_burn_ignition", animation: "cool_burn_circular_low_ember_smoke", wildlife: "calm_exit_via_escape_corridor", canopy_scorched: false};
+        }
+        if days_after_event <= 45.0 {
+            return {stage: "fresh_green_pick", animation: "fresh_green_herb_and_grass_sprout", wildlife: "returning_foragers", canopy_scorched: false};
+        }
+        return {stage: "wildlife_forage_mosaic", animation: "macropod_grazing_on_fresh_mosaic", wildlife: "sustained_grazing_on_fresh_herbs", canopy_scorched: false};
+    }
+    if days_after_event <= 5.0 {
+        return {stage: "hot_crown_blaze", animation: "crown_bushfire_plume_and_embers", wildlife: "urgent_flee_habitat_loss", canopy_scorched: true};
+    }
+    if days_after_event <= 120.0 {
+        return {stage: "blackened_erosion", animation: "charred_stems_and_ash_runoff", wildlife: "vacated_burn_scar", canopy_scorched: true};
+    }
+    return {stage: "epicormic_recovery", animation: "epicormic_eucalypt_trunk_sprouts", wildlife: "gradual_recolonization", canopy_scorched: true};
+}
