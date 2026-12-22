@@ -1,0 +1,103 @@
+# Webizen Unified Plenum World Index Extension — history.civics.au Exhibit 01 (1834–1866)
+# Extends <qualia://plenum/world-index> (webizen.au / EWM) with 1834–1866 HistoricalEpochClock zones
+# Copyright (c) 2026 Timothy Charles Holborn — CC-BY-NC-ND-4.0 / Permissive Commons
+
+@prefix plenum: <https://ns.webcivics.net/plenum#> .
+@prefix geo:    <http://www.w3.org/2003/01/geo/wgs84_pos#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix civics: <https://history.civics.au/ns/history#> .
+
+<qualia://plenum/epoch-clock/HistoricalEpochClock>
+    plenum:epochBand "1834-1866" ;
+    plenum:storyBinding <qualia://history.civics.au/exhibit-01/webizen-world-story-binding.vibe> .
+
+<qualia://plenum/zone/history-kariwon-1834-camp> a plenum:SpatialZone ;
+    plenum:zoneId "history-kariwon-1834-camp" ;
+    rdfs:label "Kariwon 1834 Expedition Camp (Delegate / Southern Monaro)" ;
+    plenum:zoneCategory "historical_story_zone" ;
+    plenum:regionGroup "NSW / VIC Australian Alps" ;
+    plenum:biome <qualia://plenum/biome/snowy-high-country-alpine> ;
+    plenum:relativeDir "/poiesis/lhotsky-1834-cart" , "/poiesis/monaro-slab-hut-1834" , "/intenteco/eucalyptus-pulvigera" ;
+    geo:lat -37.040 ;
+    geo:long 148.945 ;
+    geo:alt 764.3 ;
+    plenum:epochBand "1834-1866" ;
+    civics:storyArc "lhotsky" .
+
+<qualia://plenum/zone/history-kosciuszko-alpine-ridge> a plenum:SpatialZone ;
+    plenum:zoneId "history-kosciuszko-alpine-ridge" ;
+    rdfs:label "Mt Kosciuszko / Snowy Alpine Ridge & Granite Tors" ;
+    plenum:zoneCategory "historical_story_zone" ;
+    plenum:regionGroup "NSW / VIC Australian Alps" ;
+    plenum:biome <qualia://plenum/biome/snowy-high-country-alpine> ;
+    plenum:relativeDir "/intenteco/eucalyptus-pauciflora" ;
+    geo:lat -36.456 ;
+    geo:long 148.263 ;
+    geo:alt 2102.3 ;
+    plenum:epochBand "1834-1866" ;
+    civics:storyArc "lhotsky" .
+
+<qualia://plenum/zone/history-pass-britannia-mutong-offset> a plenum:SpatialZone ;
+    plenum:zoneId "history-pass-britannia-mutong-offset" ;
+    rdfs:label "Pass Britannia & 92.53 km Mutong Dead-Reckoning Offset" ;
+    plenum:zoneCategory "historical_story_zone" ;
+    plenum:regionGroup "NSW / VIC Australian Alps" ;
+    plenum:biome <qualia://plenum/biome/snowy-high-country-alpine> ;
+    plenum:relativeDir "/poiesis/lhotsky-brass-pocket-watch-1834" , "/intenteco/eucalyptus-pauciflora" ;
+    geo:lat -36.710 ;
+    geo:long 148.430 ;
+    geo:alt 671.9 ;
+    plenum:epochBand "1834-1866" ;
+    civics:storyArc "lhotsky" .
+
+<qualia://plenum/zone/history-bilgalera-twofold-bay-1842> a plenum:SpatialZone ;
+    plenum:zoneId "history-bilgalera-twofold-bay-1842" ;
+    rdfs:label "Bilgalera / Twofold Bay (1834 Bourke Despatch #59 & 1842 Whaling Station)" ;
+    plenum:zoneCategory "historical_story_zone" ;
+    plenum:regionGroup "NSW South Coast & Tasman Sea" ;
+    plenum:relativeDir "/poiesis/bilgalera-whaling-cottage-1842" ;
+    geo:lat -37.080 ;
+    geo:long 149.905 ;
+    geo:alt 0.0 ;
+    plenum:epochBand "1834-1866" ;
+    civics:storyArc "twofold" .
+
+<qualia://plenum/zone/history-omeo-mcfarlane-goldfields-1836-1858> a plenum:SpatialZone ;
+    plenum:zoneId "history-omeo-mcfarlane-goldfields-1836-1858" ;
+    rdfs:label "Omeo Settlement (1836+ McFarlane), Livingstone Creek Goldfields (1851+) & 1858 Log Gaol" ;
+    plenum:zoneCategory "historical_story_zone" ;
+    plenum:regionGroup "Victorian High Country / Omeo" ;
+    plenum:biome <qualia://plenum/biome/snowy-high-country-alpine> ;
+    plenum:relativeDir "/poiesis/omeo-log-gaol-1858" , "/poiesis/monaro-slab-hut-1834" ;
+    geo:lat -37.100 ;
+    geo:long 147.600 ;
+    geo:alt 672.8 ;
+    plenum:epochBand "1834-1866" ;
+    civics:storyArc "omeo" .
+
+<qualia://plenum/zone/history-monaro-chains-of-ponds> a plenum:SpatialZone ;
+    plenum:zoneId "history-monaro-chains-of-ponds" ;
+    rdfs:label "Monaro Chains of Ponds (CSIRO TR 43/01: 1834 Ponds vs 1855 Incised Gully)" ;
+    plenum:zoneCategory "historical_ecology_zone" ;
+    plenum:regionGroup "Monaro Volcanic Province" ;
+    plenum:biome <qualia://plenum/biome/canberra-basin-temperate-woodland> ;
+    plenum:relativeDir "/intenteco/eucalyptus-pulvigera" ;
+    geo:lat -36.420 ;
+    geo:long 149.020 ;
+    geo:alt 1015.4 ;
+    plenum:epochBand "1834-1866" ;
+    civics:storyArc "omeo" .
+
+<qualia://plenum/zone/history-bundian-way-icip> a plenum:SpatialZone ;
+    plenum:zoneId "history-bundian-way-icip" ;
+    rdfs:label "Bundian Way & Menero Cultural Corridor (Fail-Closed ICIP Custody Gate)" ;
+    plenum:zoneCategory "icip_protected_corridor" ;
+    plenum:regionGroup "Twofold Bay to Targangal (Mt Kosciuszko)" ;
+    geo:lat -37.060 ;
+    geo:long 149.380 ;
+    geo:alt 829.4 ;
+    plenum:epochBand "1834-1866" ;
+    civics:icipGate "fail_closed_custodian_review_required" ;
+    civics:storyArc "omeo" .

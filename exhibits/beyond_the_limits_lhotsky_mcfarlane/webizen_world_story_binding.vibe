@@ -1,0 +1,74 @@
+// Webizen World Spatio-Temporal Story & Earth Geospatial Binding (VibeScript)
+// Copyright (c) 2026 Timothy Charles Holborn — CC BY-NC-ND 4.0 transitioning to Permissive Commons (PC-PAYDOWN-1.0)
+
+let world_binding = {
+  world_id: "qualia://webizen/earth/au-se-highlands/history-civics-au",
+  crs: "EPSG:7844 (GDA2020 / WGS84 Earth Geodetic)",
+  hilbert_cell_prefix: "au-se-lachlan-36S-148E",
+  terrain_source: "Copernicus GLO-30 Public Domain DEM (upgradable to ELVIS 5m LiDAR)",
+  geology_vault: "regional_geology_lachlan_fold_belt_v1.q42",
+  bounds: { lon_min: 147.30, lon_max: 150.10, lat_min: -37.55, lat_max: -35.20 }
+};
+
+let stories = [
+  {
+    id: "lhotsky",
+    title: "Dr. John Lhotsky's 1834 Australian Alps Expedition",
+    start_year: 1834,
+    end_year: 1836,
+    default_year: 1834,
+    focus_site: "kariwon",
+    geospatial_region: "Limestone Plains (Canberra) -> Cooma -> Kariwon -> Pass Britannia -> Mt Kosciuszko",
+    bound_assets: [
+      "qualia://poiesis/lhotsky-1834-cart/v2-pbr-clean",
+      "qualia://poiesis/monaro-slab-hut-1834/v2-pbr-clean",
+      "qualia://poiesis/lhotsky-brass-pocket-watch-1834/v2-pbr-clean",
+      "qualia://eco-intent/eucalyptus-pulvigera/v2-pbr-clean",
+      "qualia://eco-intent/eucalyptus-pauciflora/v2-pbr-clean"
+    ],
+    capacities: [
+      "4D Expedition Route Replay",
+      "92.53 km Dead-Reckoning Discrepancy Arc",
+      "Subjective Logic Epistemic Audit",
+      "Close-Up PBR Camp Inspection",
+      "Free-Fly WASD Exploration"
+    ]
+  },
+  {
+    id: "twofold",
+    title: "Twofold Bay: Bourke's Despatch #59 & Bilgalera (1834–1842)",
+    start_year: 1834,
+    end_year: 1848,
+    default_year: 1842,
+    focus_site: "bilgalera",
+    geospatial_region: "Twofold Bay / Bilgalera / Red Point / Towamba River (149.4°E–150.1°E)",
+    bound_assets: [
+      "qualia://poiesis/bilgalera-whaling-cottage-1842/v2-pbr-clean",
+      "qualia://eco-intent/eucalyptus-pulvigera/v2-pbr-clean"
+    ],
+    capacities: [
+      "HRA Vol. XVII–XXVI Primary Audit (250 Ulster Families vs Refuted 10,000 Claim)",
+      "1834 -> 1842 Coastal Settlement Timeline",
+      "Close-Up PBR Whaling Station Inspection"
+    ]
+  },
+  {
+    id: "omeo",
+    title: "James McFarlane, Omeo Goldfields & Bundian Way (1835–1866)",
+    start_year: 1835,
+    end_year: 1866,
+    default_year: 1858,
+    focus_site: "omeo",
+    geospatial_region: "Lake Omeo & Livingstone Creek Goldfields -> Bundian Way -> Monaro Chains of Ponds",
+    bound_assets: [
+      "qualia://poiesis/omeo-log-gaol-1858/v2-pbr-clean",
+      "qualia://eco-intent/eucalyptus-pauciflora/v2-pbr-clean",
+      "qualia://eco-intent/eucalyptus-pulvigera/v2-pbr-clean"
+    ],
+    capacities: [
+      "1851–1858 Alluvial Gold & Riverbed Inspection",
+      "1834 <-> 1855 Chains of Ponds Hydrology Morph",
+      "Fail-Closed ICIP / TK-BC Custody Gate (Bundian Way & Menero)"
+    ]
+  }
+];

@@ -1,0 +1,54 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix civics: <https://history.civics.au/ns/history#> .
+@prefix geo:    <https://ns.webcivics.net/geology#> .
+
+<https://history.civics.au/geology/lachlan-orogen-se-highlands>
+    rdf:type geo:RegionalGeologyVault ;
+    dcterms:title "Lachlan Orogen (Lachlan Fold Belt) Regional Geology — SE Australian Highlands & Twofold Bay" ;
+    dcterms:creator "Timothy Charles Holborn / history.civics.au" ;
+    dcterms:license <https://creativecommons.org/licenses/by-nc-nd/4.0/> ;
+    geo:crs "EPSG:7844" ;
+    geo:hasProvince
+        <https://history.civics.au/geology/kosciuszko-batholith> ,
+        <https://history.civics.au/geology/monaro-volcanic-province> ,
+        <https://history.civics.au/geology/snowy-river-gorge> ,
+        <https://history.civics.au/geology/omeo-metamorphic-complex> ,
+        <https://history.civics.au/geology/boyd-volcanic-merimbula-group> .
+
+<https://history.civics.au/geology/kosciuszko-batholith>
+    rdf:type geo:GeologicalProvince ;
+    rdfs:label "Kosciuszko Batholith & Alpine Granite Tors" ;
+    geo:age "Silurian-Devonian (Paleozoic)" ;
+    geo:lithology "Siliceous granite and granodiorite with two-stage weathered corestone granite tors and boulder fields" ;
+    geo:sourceCitation "Geoscience Australia 1:250,000 Geological Map Series (Kosciusko); Australian Alps National Parks Geomorphology" .
+
+<https://history.civics.au/geology/monaro-volcanic-province>
+    rdf:type geo:GeologicalProvince ;
+    rdfs:label "Monaro Volcanic Province (Monaro Tablelands)" ;
+    geo:age "Paleogene-Neogene (Tertiary, 60-2 Ma)" ;
+    geo:lithology "Basaltic lava flows, ferrosol soils, localized basalt plugs, escarpment caps, and Chains of Ponds valleys" ;
+    geo:sourceCitation "Geoscience Australia Monaro Volcanic Province; CSIRO Technical Report 43/01" .
+
+<https://history.civics.au/geology/snowy-river-gorge>
+    rdf:type geo:GeologicalProvince ;
+    rdfs:label "Snowy River Gorge Escarpments" ;
+    geo:age "Neogene-Quaternary landscape rejuvenation cutting Paleozoic granite and metasediments" ;
+    geo:lithology "Steep incised granitic and metasedimentary gorge walls with dark slate/granite river-pebble beds" ;
+    geo:sourceCitation "Geoscience Australia 1:250,000 Geological Map Series (Bega / Kosciusko)" .
+
+<https://history.civics.au/geology/omeo-metamorphic-complex>
+    rdf:type geo:GeologicalProvince ;
+    rdfs:label "Omeo Metamorphic Complex & Livingstone Creek Alluvial Gold" ;
+    geo:age "Mid-Paleozoic (Benambran & Tabberabberan orogenies) with Cenozoic alluvial gold-bearing gravel beds" ;
+    geo:lithology "Amphibolite-facies schists, gneisses, migmatites, dark river cobbles, and alluvial gold deposits (1851-1858 rush)" ;
+    geo:sourceCitation "Geological Survey of Victoria — Omeo Metamorphic Complex" .
+
+<https://history.civics.au/geology/boyd-volcanic-merimbula-group>
+    rdf:type geo:GeologicalProvince ;
+    rdfs:label "Boyd Volcanic Complex & Merimbula Group (Twofold Bay)" ;
+    geo:age "Late Devonian (~380-360 Ma) overlying Ordovician folded marine turbidites" ;
+    geo:lithology "Columnar rhyolite/ignimbrite (Middle Head) and terracotta-red quartzose sandstones & mudstones (Red Point, Mt Imlay)" ;
+    geo:sourceCitation "NSW Geological Survey — Boyd Volcanic Complex & Merimbula Group" .

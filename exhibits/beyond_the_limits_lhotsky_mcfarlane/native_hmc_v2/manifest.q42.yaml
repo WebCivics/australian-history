@@ -1,0 +1,20 @@
+schema: yaml-ld-q42/v2
+id: qualia://history.civics.au/exhibit-01/native-hmc-v2
+title: "Beyond the Limits — Dr. John Lhotsky, James McFarlane & Omeo (1834–1866)"
+creator: "Timothy Charles Holborn"
+license: "CC-BY-NC-ND-4.0"
+commons_transition: "PC-PAYDOWN-1.0"
+javascript_policy: "forbidden_fail_closed"
+strata:
+  L0: "12-tile Copernicus GLO-30 DEM (S36E147..S38E150, cliff-preserving, 0 fake inland ocean)"
+  L1: "Two-Tier .10d v2 Constituency (7 Permissive Commons PBR Open Masters + LOD2 Eucalyptus bushland + 6x8 ft local-stone fireplaces)"
+  L2: "5 Geospatial Rivers (Snowy, Murrumbidgee, Delegate, Livingstone Creek, Towamba) + dark river-pebble beds + 1834 vs 1855 Chains of Ponds"
+  L3: "Lachlan Orogen Geology (Kosciuszko Batholith granite tors, Monaro basalt, Omeo metamorphic alluvial gold, Boyd Volcanic red cliffs)"
+  L4: "Eco-Intent Biosphere Evidence Vaults (Eucalyptus pulvigera & Eucalyptus pauciflora)"
+  L5: "4D HistoricalEpochClock (1834->1836->1842->1851->1855->1858->1866) + Fail-Closed ICIP/TK-BC Custody Gates"
+  L6QuantumPhysics: "Q42EMF64 v4 spectral observer standpoint (HumanPhotopicD65, fail-closed VIS_ONLY)"
+artifacts:
+  living_world_vibe: living-world.vibe
+  world_n3: exhibit_01_world.n3
+  world_q42: exhibit_01_world.q42
+  hmc_bundle: exhibit_01_native_v2.hmc
